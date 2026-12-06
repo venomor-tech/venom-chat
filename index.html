@@ -424,6 +424,8 @@ let unsubs = [], unsubMessages = null, unsubReceipts = null, unsubTyping = null;
 
 let directory = {}, myNicknames = {}, chatPrefs = {}, myBlocks = new Set();
 let groupsCache = [], dmsCache = [], groupInvites = [], usersCache = [], reportsCache = [];
+let invitedCache = [];
+const pendingAll = () => { const m = new Map(); usersCache.concat(invitedCache).forEach((u) => { if (u.status === "pending") m.set(u.id, u); }); return [...m.values()]; };
 let recoveryCache = [], deviceReqsAll = [], myDeviceReqs = [], invitesCache = [];
 let generalMeta = {}, publicOpen = true;
 let presence = {}, typingMap = {}, receipts = {}, storiesCache = [];
@@ -476,7 +478,8 @@ const havePerm = (p) => isOwnerMe() || (isPriv() && !!myGender() && !!(currentUs
 const canSupervise = () => havePerm("chats");
 const GN = { m: "ولد", f: "بنت" }, GICON = { m: "👦", f: "👧" };
 const adminKind = (g) => (g === "f" ? "أدمن بنات" : g === "m" ? "أدمن أولاد" : "أدمن");
-const PERMS = [["members", "👥 إدارة الأعضاء (موافقة وإيقاف)", "يشوف أعضاء جنسه بس"], ["chats", "👁 الإشراف على المحادثات", "يشوف المحادثات اللي فيها حد من جنسه (ولد/بنت مع بعض بيشوفها الاتنين)، ومايشوفش محادثات الجنس التاني مع بعضه"], ["reports", "⚑ البلاغات", "بلاغات عن أعضاء جنسه"], ["mod", "🗑 حذف الرسائل وإدارة الجروب العام", "حذف أي رسالة لجنسه"]];
+const PERMS = [["members", "👥 إدارة الأعضاء (موافقة وإيقاف)", "يشوف أعضاء جنسه بس"], ["chats", "👁 الإشراف على المحادثات", "يشوف المحادثات اللي فيها حد من جنسه (ولد/بنت مع بعض بيشوفها الاتنين)، ومايشوفش محادثات الجنس التاني مع بعضه"], ["reports", "⚑ البلاغات", "بلاغات عن أعضاء جنسه"], ["mod", "🗑 حذف الرسائل وإدارة الجروب العام", "حذف أي رسالة لجنسه"], ["promote", "🛡 تعيين أدمن", "يعيّن أدمن من نفس جنسه بصلاحيات مش أكتر من صلاحياته، ويعدّل أو يشيل اللي عيّنهم هو بس"], ["invites", "🎟 إضافة أعضاء (أكواد الدعوة)", "يعمل أكواد دعوة (حد أقصى 50 استخدام للكود) ويدير أكوده هو بس"]];
+const canSeeUsers = () => havePerm("members") || havePerm("promote");
 const myUid = () => currentUserDoc.uid;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* تنفيذ batch: لو مفيش نت الكتابة بتتحط في الطابور وبتتبعت لوحدها لما النت يرجع */
@@ -726,9 +729,11 @@ window.handleAuth = async function () {
     registering = true;
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     const user = cred.user;
+    let invitedBy = "";
+    if (!isOwner) { try { const inv = await getDoc(doc(db, "invites", code)); invitedBy = (inv.exists() && inv.data().createdBy) || ""; } catch (_) {} }
     const data = isOwner
       ? { email, name: OWNER_NAME, role: "owner", status: "approved", createdAt: serverTimestamp() }
-      : { email, name, role: "member", status: "pending", inviteCode: code, gender: gsel.value, createdAt: serverTimestamp() };
+      : { email, name, role: "member", status: "pending", inviteCode: code, gender: gsel.value, createdAt: serverTimestamp(), ...(invitedBy ? { invitedBy } : {}) };
     try {
       const batch = writeBatch(db);
       batch.set(doc(db, "users", user.uid), data);
@@ -932,9 +937,10 @@ function startApp() {
   watchGroupInvites();
   watchStories();
   watchMyDeviceReqs();
-  if (isOwnerMe() || havePerm("members")) watchAllUsers();
+  if (isOwnerMe() || canSeeUsers()) watchAllUsers();
   if (isOwnerMe() || havePerm("reports")) watchReports();
   if (isOwnerMe()) { watchInvites(); watchRecovery(); watchAllDeviceReqs(); }
+  else if (havePerm("invites")) { watchInvites(); watchInvitedUsers(); }
 
   setupTabs();
   renderMeHeader();
@@ -1089,7 +1095,7 @@ function watchRecovery() {
   });
 }
 function updateAdminBadge() {
-  const n = (usersCache.filter((u) => u.status === "pending").length) + reportsCache.length + recoveryCache.length + deviceReqsAll.length;
+  const n = pendingAll().length + reportsCache.length + recoveryCache.length + deviceReqsAll.length;
   const b = $("admin-badge");
   b.innerText = n; b.classList.toggle("hidden", !n);
 }
@@ -2873,10 +2879,12 @@ let wallTarget = { scope: "all", roomId: null };
 
 const SET_TABS = [["profile", "👤 الملف الشخصي"], ["appearance", "🎨 المظهر"], ["wall", "🖼 الخلفيات"], ["privacy", "🔒 الخصوصية"], ["notif", "🔔 الإشعارات"], ["security", "🛡 الأمان"]];
 function adminTabs() {
-  const pend = usersCache.filter((u) => u.status === "pending").length;
+  const pend = pendingAll().length;
   const t = [];
-  if (havePerm("members")) t.push(["members", "👥 الأعضاء"], ["pending", "⏳ الطلبات", pend]);
+  if (canSeeUsers()) t.push(["members", "👥 الأعضاء"]);
+  if (havePerm("members") || (!isOwnerMe() && havePerm("invites"))) t.push(["pending", "⏳ الطلبات", pend]);
   if (havePerm("reports")) t.push(["reports", "⚑ البلاغات", reportsCache.length]);
+  if (!isOwnerMe() && havePerm("invites")) t.push(["invites", "🎟 الدعوات"]);
   if (!t.length) t.push(["noperm", "ℹ صلاحياتي"]);
   if (isOwnerMe()) t.push(["invites", "🎟 الدعوات"], ["recovery", "🔑 الاسترداد", recoveryCache.length], ["devices", "📱 الأجهزة", deviceReqsAll.length], ["control", "🎛 تحكم عام"]);
   return t;
@@ -3144,7 +3152,7 @@ function genCode() {
   return Array.from(bytes, (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
 }
 function watchInvites() {
-  listen(collection(db, "invites"), (snap) => {
+  listen(isOwnerMe() ? collection(db, "invites") : query(collection(db, "invites"), where("createdBy", "==", myUid())), (snap) => {
     invitesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
     refreshPageIfOpen("admin");
   });
@@ -3153,6 +3161,12 @@ function watchPendingUsers() {}
 function watchAllUsers() {
   listen(isOwnerMe() ? collection(db, "users") : query(collection(db, "users"), where("gender", "==", myGender())), (snap) => {
     usersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    updateAdminBadge(); refreshPageIfOpen("admin");
+  });
+}
+function watchInvitedUsers() {
+  listen(query(collection(db, "users"), where("invitedBy", "==", myUid())), (snap) => {
+    invitedCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
     updateAdminBadge(); refreshPageIfOpen("admin");
   });
 }
@@ -3169,11 +3183,15 @@ function openPermsModal(u) {
   const m = $("modal-perms");
   const body = $("perms-body");
   body.innerHTML = `<div class="text-sm font-bold mb-1">${esc(u.name)}</div><div class="text-[12px] text-amber-400 mb-3">${esc(adminKind(u.gender))} — شغله على ${u.gender === "f" ? "البنات" : "الأولاد"} بس</div>`;
-  PERMS.forEach(([k, label, hint]) => body.appendChild(toggleRow(label, !!cur[k], (v) => { cur[k] = v; }, hint)));
+  const allowedPerms = PERMS.filter(([k]) => isOwnerMe() || (k !== "promote" && havePerm(k)));
+  if (!isOwnerMe()) { const w = document.createElement("div"); w.className = "text-[11px] text-zinc-400 mb-2"; w.textContent = "تقدر تدّي بس الصلاحيات اللي معاك."; body.appendChild(w); }
+  allowedPerms.forEach(([k, label, hint]) => body.appendChild(toggleRow(label, !!cur[k], (v) => { cur[k] = v; }, hint)));
   const bar = document.createElement("div"); bar.className = "flex gap-2 mt-4";
   bar.appendChild(mkBtn("حفظ", "btn-gold flex-1", () => {
-    const perms = {}; PERMS.forEach(([k]) => { perms[k] = !!cur[k]; });
-    updateDoc(doc(db, "users", u.id), { role: "admin", perms }).then(() => { m.classList.add("hidden"); toast("اتحفظت صلاحيات الأدمن"); }).catch(showErr);
+    const perms = {}; allowedPerms.forEach(([k]) => { perms[k] = !!cur[k]; });
+    const payload = { role: "admin", perms };
+    if (!isOwnerMe()) payload.appointedBy = myUid(); else if (u.role !== "admin") payload.appointedBy = deleteField();
+    updateDoc(doc(db, "users", u.id), payload).then(() => { m.classList.add("hidden"); toast("اتحفظت صلاحيات الأدمن"); }).catch(showErr);
   }));
   bar.appendChild(mkBtn("إلغاء", "btn-gray", () => m.classList.add("hidden")));
   body.appendChild(bar);
@@ -3197,14 +3215,21 @@ const ADMIN = {
       usersCache.filter((u) => u.role !== "owner" && (!q || normalize(u.name).includes(q) || normalize(u.email).includes(q) || (u.phone || "").includes(adminQ.trim()))).forEach((u) => {
         const c = card(`<div class="flex items-center gap-2 mb-2">${avatarHtml(u.id, 36, true)}<div class="flex-1 min-w-0"><div class="text-sm font-bold truncate">${esc(u.name)} <span class="text-[10px] text-zinc-500 font-normal">${u.role === "admin" ? adminKind(u.gender) : "عضو"} · ${u.gender ? GICON[u.gender] + " " + GN[u.gender] : "جنس غير محدد"} · ${statusAr[u.status] || u.status}</span></div><div class="text-[11px] text-zinc-500 truncate" dir="ltr" style="text-align:right">${esc(u.email || "")}</div>${u.phone ? `<div class="text-[11px] text-zinc-300" dir="ltr" style="text-align:right">📞 ${esc(u.phone)} ${phoneVerified(u) ? "✅ موثّق" : "⏳ غير موثّق"}</div>` : ""}</div></div><div class="flex flex-wrap gap-2"></div>`);
         const a = c.lastChild;
+        const canPromoteHim = !isOwnerMe() && havePerm("promote") && u.status === "approved" && u.gender && u.gender === myGender() && (u.role !== "admin" || u.appointedBy === myUid());
+        if (canPromoteHim) {
+          if (u.role === "admin") {
+            a.appendChild(mkBtn("⚙ صلاحيات الأدمن", "btn-gold", () => openPermsModal(u)));
+            a.appendChild(mkBtn("إلغاء الأدمن", "btn-gray", () => updateDoc(doc(db, "users", u.id), { role: "member", perms: deleteField(), appointedBy: deleteField() }).catch(showErr)));
+          } else a.appendChild(mkBtn("تعيين أدمن", "btn-gray", () => openPermsModal(u)));
+        }
         if (isOwnerMe() && u.status === "approved") {
           if (u.role === "admin") {
             a.appendChild(mkBtn("⚙ صلاحيات الأدمن", "btn-gold", () => openPermsModal(u)));
-            a.appendChild(mkBtn("إلغاء الأدمن", "btn-gray", () => updateDoc(doc(db, "users", u.id), { role: "member", perms: deleteField() }).catch(showErr)));
+            a.appendChild(mkBtn("إلغاء الأدمن", "btn-gray", () => updateDoc(doc(db, "users", u.id), { role: "member", perms: deleteField(), appointedBy: deleteField() }).catch(showErr)));
           } else a.appendChild(mkBtn("تعيين أدمن", "btn-gray", () => { if (!u.gender) { alert("حدد جنس العضو الأول (زر تحديد الجنس)."); return; } openPermsModal(u); }));
         }
         if (isOwnerMe()) a.appendChild(mkBtn(u.gender ? "تغيير الجنس" : "تحديد الجنس", "btn-gray", () => { const v = prompt("اكتب m للولد أو f للبنت", u.gender || ""); if (v === "m" || v === "f") updateDoc(doc(db, "users", u.id), { gender: v }).then(() => toast("اتحدد")).catch(showErr); else if (v !== null) alert("اكتب m أو f بس"); }));
-        if (u.status === "approved" || u.status === "suspended") { const susp = u.status === "suspended"; a.appendChild(mkBtn(susp ? "إعادة تفعيل" : "إيقاف للمراجعة", susp ? "btn-green" : "btn-red", () => updateDoc(doc(db, "users", u.id), { status: susp ? "approved" : "suspended" }).catch(showErr))); }
+        if (havePerm("members") && (u.status === "approved" || u.status === "suspended")) { const susp = u.status === "suspended"; a.appendChild(mkBtn(susp ? "إعادة تفعيل" : "إيقاف للمراجعة", susp ? "btn-green" : "btn-red", () => updateDoc(doc(db, "users", u.id), { status: susp ? "approved" : "suspended" }).catch(showErr))); }
         if (isOwnerMe() && u.phone) a.appendChild(mkBtn(phoneVerified(u) ? "إلغاء توثيق الرقم" : "✅ توثيق الرقم", "btn-gray", () => updateDoc(doc(db, "users", u.id), phoneVerified(u) ? { verifiedPhone: deleteField() } : { verifiedPhone: u.phone }).catch(showErr)));
         if (isOwnerMe()) a.appendChild(mkBtn("📱 تصفير الأجهزة", "btn-gray", () => { if (confirm("هيتسجل أول جهاز يدخل بعد كده؟")) updateDoc(doc(db, "users", u.id), { devices: [] }).then(() => toast("اتصفّرت")).catch(showErr); }));
         a.appendChild(mkBtn("💬 محادثة", "btn-gray", () => { closePage("admin"); startDm(u.id); }));
@@ -3217,7 +3242,7 @@ const ADMIN = {
   },
   pending(body) {
     const s = sect("طلبات الأعضاء الجدد");
-    const p = usersCache.filter((u) => u.status === "pending");
+    const p = pendingAll();
     if (!p.length) s.appendChild(card(`<span class="text-sm text-zinc-500">لا توجد طلبات معلقة.</span>`));
     p.forEach((u) => { const c = card(`<div class="flex items-center gap-2"><span class="flex-1 text-sm">${esc(u.name)} <span class="text-zinc-500 text-xs" dir="ltr">(${esc(u.email)})</span></span></div>`, "mb-2"); c.firstChild.appendChild(mkBtn("موافقة", "btn-green", () => updateDoc(doc(db, "users", u.id), { status: "approved" }).catch(showErr))); s.appendChild(c); });
     body.appendChild(s);
@@ -3242,8 +3267,10 @@ const ADMIN = {
       const type = $("inv-type").value; let maxUses = 0;
       if (type === "once") maxUses = 1;
       if (type === "limited") { maxUses = parseInt($("inv-max").value, 10); if (!maxUses || maxUses < 2) { alert("اكتب عدد صحيح 2 أو أكتر."); return; } }
-      try { await setDoc(doc(db, "invites", genCode()), { maxUses, uses: 0, active: true, createdAt: serverTimestamp() }); } catch (e) { showErr(e); }
+      try { if (!isOwnerMe() && (maxUses < 1 || maxUses > 50)) { alert("الحد الأقصى 50 استخدام للكود."); return; }
+      await setDoc(doc(db, "invites", genCode()), { maxUses, uses: 0, active: true, createdAt: serverTimestamp(), createdBy: myUid() }); } catch (e) { showErr(e); }
     }));
+    if (!isOwnerMe()) bar.querySelector("#inv-type option[value=unlimited]")?.remove();
     s.appendChild(bar);
     bar.querySelector("#inv-type").onchange = (e) => bar.querySelector("#inv-max").classList.toggle("hidden", e.target.value !== "limited");
     if (!invitesCache.length) s.appendChild(card(`<span class="text-sm text-zinc-500">مفيش أكواد. اعمل كود جديد.</span>`));
