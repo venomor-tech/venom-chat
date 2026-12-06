@@ -1053,7 +1053,9 @@ function mergeWatch(col, cacheName, after) {
   qs.forEach((q, i) => listen(q, (snap) => {
     parts[i] = snap.docs.map((d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }));
     const seen = new Map();
-    parts.forEach((a) => a.forEach((x) => seen.set(x.id, x)));
+    // الأدمن ما يشوفش محادثات أدمن/رئيس تاني (إلا لو هو طرف فيها)
+    const staff = (u) => { const r = directory[u] && directory[u].role; return r === "admin" || r === "owner"; };
+    parts.forEach((a) => a.forEach((x) => { if (isOwnerMe() || (x.members || []).includes(myUid()) || !(x.members || []).some(staff)) seen.set(x.id, x); }));
     const arr = [...seen.values()];
     if (cacheName === "groups") groupsCache = arr; else dmsCache = arr;
     after();
