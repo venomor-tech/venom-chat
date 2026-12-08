@@ -2194,6 +2194,7 @@ function openMsgMenu(m, anchor) {
   if (!deleted && can) items.push({ label: "↩ رد", fn: () => setReply(m) });
   if (!deleted && m.kind === "csticker") items.push({ label: "💾 حفظ الملصق عندي", fn: () => saveStickerFromMsg(m) });
   if (!deleted && m.text && m.kind !== "sticker") items.push({ label: "📋 نسخ", fn: () => navigator.clipboard && navigator.clipboard.writeText(m.text).then(() => toast("اتنسخت")) });
+  if (!deleted && xo().remind) items.push({ label: "⏰ ذكّرني بالرسالة", fn: () => addReminder(m) });
   if (!deleted && (m.text || m.media)) items.push({ label: isStarred(m.id) ? "⭐ إلغاء الحفظ" : "⭐ حفظ الرسالة", fn: () => toggleStar(m) });
   if (!deleted && Object.keys(m.reactions || {}).length) items.push({ label: "😀 مين تفاعل", fn: () => openReactionWho(m) });
   if (!deleted && (mine || isOwnerMe()) && currentRoomType !== "public") items.push({ label: "ℹ معلومات (مين شاف)", fn: () => openMsgInfo(m) });
@@ -2339,7 +2340,7 @@ async function sendMessage(kind, stickerEmoji) {
     return;
   }
 
-  const text = kind === "sticker" ? stickerEmoji : inp.value.trim();
+  const text = kind === "sticker" ? stickerEmoji : expandSlash(inp.value.trim());
   if (!text) return;
   const msg = { text: text.slice(0, 2999), senderUid: me, senderName: currentUserDoc.name, createdAt: serverTimestamp() };
   if (kind === "sticker") msg.kind = "sticker";
@@ -3080,7 +3081,7 @@ function adminTabs() {
   if (havePerm("reports")) t.push(["reports", "⚑ البلاغات", reportsCache.length]);
   if (!isOwnerMe() && havePerm("invites")) t.push(["invites", "🎟 الدعوات"]);
   if (!t.length) t.push(["noperm", "ℹ صلاحياتي"]);
-  if (isOwnerMe()) t.push(["invites", "🎟 الدعوات"], ["recovery", "🔑 الاسترداد", recoveryCache.length], ["devices", "📱 الأجهزة", deviceReqsAll.length], ["control", "🎛 تحكم عام"]);
+  if (isOwnerMe()) t.push(["invites", "🎟 الدعوات"], ["recovery", "🔑 الاسترداد", recoveryCache.length], ["devices", "📱 الأجهزة", deviceReqsAll.length], ["control", "🎛 تحكم عام"], ["ownerkit", "👑 أدوات الرئيس"]);
   return t;
 }
 const isPageOpen = (n) => !$("page-" + n).classList.contains("hidden");
@@ -3092,6 +3093,435 @@ function refreshPageIfOpen(name) {
   renderPage(name);
 }
 window.openPage = (name) => { $("page-" + name).classList.remove("hidden"); if (name === "settings") pendingPhoto = undefined; renderPage(name); };
+
+/* ================= إضافات 2: أوامر سريعة / أدوات / خصوصية / مظهر ================= */
+const XDEF = { compact: 0, amoled: 0, hideAv: 0, noAnim: 0, font: "", lh: "", enterNl: 0, escClose: 1, lockMin: 0, counter: 1, tabLock: 0, panicKey: 0, inFont: "", uiZoom: "", hideMic: 0, hideEmojiBtn: 0, square: 0, maxW: "", chatBg: "", accent: "", hiContrast: 0, bigTouch: 0, dir: "", digits: "", smileys: 0, collapse: 0, trimLines: 0, sig: "", tashkeel: 0, remind: 1 };
+const xo = () => Object.assign({}, XDEF, lsGet("venom_x", {}));
+const xset = (k, v) => { const o = xo(); o[k] = v; lsSet("venom_x", o); applyX(); };
+const styleEl = document.createElement("style"); document.head.appendChild(styleEl);
+function applyX() {
+  const o = xo(); let c = "";
+  if (o.compact) c += "#chat-messages{padding:.35rem!important}#chat-messages>*+*{margin-top:2px!important}";
+  if (o.amoled) c += ".bg-zinc-950,.bg-zinc-900,body{background-color:#000!important}";
+  if (o.hideAv) c += "#chat-messages .shrink-0.mb-1{display:none!important}";
+  if (o.noAnim) c += "*{transition:none!important;animation:none!important;scroll-behavior:auto!important}";
+  if (o.font) c += "#chat-messages{font-family:" + o.font + "!important}";
+  if (o.lh) c += "#chat-messages{line-height:" + o.lh + "!important}";
+  if (o.inFont) c += "#message-input{font-size:" + o.inFont + "!important}";
+  if (o.uiZoom) c += "body{zoom:" + o.uiZoom + "}";
+  if (o.hideMic) c += "#mic-btn{display:none!important}";
+  if (o.hideEmojiBtn) c += "#emoji-btn{display:none!important}";
+  if (o.square) c += "#chat-messages *{border-radius:4px!important}";
+  if (o.maxW) c += "#chat-messages{max-width:" + o.maxW + ";margin-inline:auto;width:100%}";
+  if (o.chatBg) c += "#chat-messages{background:" + o.chatBg + "!important}";
+  if (o.hiContrast) c += "#chat-messages{color:#fff!important}.text-zinc-500,.text-zinc-400{color:#d4d4d8!important}";
+  if (o.bigTouch) c += ".btn{min-height:44px}";
+  if (o.dir) c += "#message-input{direction:" + o.dir + "!important;text-align:" + (o.dir === "ltr" ? "left" : "right") + "!important}";
+  if (o.accent) c += ".btn-gold{background:" + o.accent + "!important;border-color:" + o.accent + "!important}.text-amber-400{color:" + o.accent + "!important}.border-amber-400{border-color:" + o.accent + "!important}";
+  styleEl.textContent = c;
+}
+applyX();
+
+// أوامر سريعة في الكتابة
+const SLASH = {
+  shrug: "¯\\_(ツ)_/¯", tableflip: "(╯°□°）╯︵ ┻━┻", unflip: "┬─┬ ノ( ゜-゜ノ)", lenny: "( ͡° ͜ʖ ͡°)", flower: "🌹🌹🌹",
+  bsm: "بسم الله الرحمن الرحيم", salam: "السلام عليكم ورحمة الله وبركاته", wa: "وعليكم السلام ورحمة الله وبركاته",
+  sala: "ﷺ", jazak: "جزاك الله خيرًا", mabrouk: "مبروك 🎉🎉", sabah: "صباح الخير ☀️", masa: "مساء الخير 🌙",
+  thanks: "شكرًا جدًا 🙏", sorry: "آسف جدًا 🙏", afwan: "عفوًا", hello: "أهلًا وسهلًا 👋", bye: "في أمان الله 👋", nice: "تمام التمام 👌",
+};
+const SLASH_FN = {
+  time: () => new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }),
+  date: () => new Date().toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+  hijri: () => new Date().toLocaleDateString("ar-SA-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }),
+  coin: () => (Math.random() < 0.5 ? "🪙 صورة" : "🪙 كتابة"),
+};
+const SMILEYS = { ":)": "🙂", ":(": "🙁", ":D": "😃", "<3": "❤️", ":P": "😛", ";)": "😉", ":*": "😘", "xD": "😆", ":'(": "😢", ":O": "😮", ":/": "😕", "B)": "😎" };
+function xform(t) {
+  const o = xo();
+  if (o.digits === "w") t = t.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+  if (o.digits === "h") t = t.replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
+  if (o.smileys) Object.keys(SMILEYS).forEach((k) => { t = t.replace(new RegExp("(^|\\s)" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=\\s|$)", "g"), (m, sp) => sp + SMILEYS[k]); });
+  if (o.collapse) t = t.replace(/(.)\1{7,}/g, (m, c) => c.repeat(5));
+  if (o.trimLines) t = t.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n");
+  if (o.tashkeel) t = t.replace(/[\u064B-\u065F\u0670]/g, "");
+  if (o.sig && t && t.length + o.sig.length < 2900) t += "\n" + o.sig;
+  return t;
+}
+function expandSlash(t) { return xform(expandSlash0(t)); }
+function expandSlash0(t) {
+  if (!t || t.indexOf("/") < 0) return t;
+  let m;
+  if ((m = /^\/dice(?:\s+(\d{1,4}))?$/.exec(t))) return "🎲 " + (1 + Math.floor(Math.random() * Math.max(2, +m[1] || 6)));
+  if ((m = /^\/rand\s+(\d+)\s+(\d+)$/.exec(t))) { const a = +m[1], b = +m[2], lo = Math.min(a, b), hi = Math.max(a, b); return "🎯 " + (lo + Math.floor(Math.random() * (hi - lo + 1))); }
+  if ((m = /^\/pick\s+(.+)$/.exec(t))) { const xs = m[1].split(/[,،]/).map((x) => x.trim()).filter(Boolean); if (xs.length > 1) return "🎯 الاختيار: " + xs[Math.floor(Math.random() * xs.length)]; }
+  return t.replace(/(^|\s)\/([a-z]+)(?=\s|$)/g, (all, sp, k) => (SLASH[k] != null ? sp + SLASH[k] : SLASH_FN[k] ? sp + SLASH_FN[k]() : all));
+}
+
+// Enter بينزل سطر / Esc يقفل المحادثة / عداد حروف
+(function () {
+  const inp = $("message-input");
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && xo().enterNl && !e.isComposing) {
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); e.stopImmediatePropagation(); sendMessage(); }
+      else if (!e.shiftKey) e.stopImmediatePropagation();     // سطر جديد عادي
+    }
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && xo().escClose && currentRoomId && !document.querySelector(".modal:not(.hidden)") && document.activeElement !== inp) { const b = $("ch-close-btn"); if (b) b.click(); }
+    if (e.altKey && e.key.toLowerCase() === "h" && xo().panicKey) { e.preventDefault(); togglePanic(); }
+    if (e.altKey && e.key.toLowerCase() === "c" && currentRoomId) { const ms = visibleMessages().filter((m) => !m.deleted && m.text); if (ms.length && navigator.clipboard) navigator.clipboard.writeText(ms[ms.length - 1].text).then(() => toast("اتنسخت آخر رسالة")); }
+  });
+  const cnt = document.createElement("div");
+  cnt.className = "hidden text-[10px] text-zinc-500 px-3 text-left"; cnt.dir = "ltr";
+  $("composer-row").before(cnt);
+  inp.addEventListener("input", () => { const n = inp.value.length; cnt.textContent = n + " / 2999"; cnt.classList.toggle("hidden", !xo().counter || n < 200); cnt.classList.toggle("text-red-400", n > 2800); });
+})();
+
+// إخفاء سريع Alt+H
+let panicEl = null;
+function togglePanic() {
+  if (panicEl) { panicEl.remove(); panicEl = null; return; }
+  panicEl = document.createElement("div");
+  panicEl.style.cssText = "position:fixed;inset:0;background:#000;z-index:9998;display:flex;align-items:center;justify-content:center;color:#333;font:14px sans-serif;cursor:pointer";
+  panicEl.textContent = "اضغط في أي مكان أو Alt+H للرجوع";
+  panicEl.onclick = togglePanic; document.body.appendChild(panicEl);
+}
+
+// قفل بـ PIN
+const sha = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("venom:" + t))), (b) => b.toString(16).padStart(2, "0")).join("");
+let lockEl = null, idleT = null;
+function lockNow() {
+  if (lockEl || !lsGet("venom_pin", "")) return;
+  lockEl = document.createElement("div");
+  lockEl.style.cssText = "position:fixed;inset:0;background:#09090b;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-family:inherit";
+  lockEl.innerHTML = `<div style="font-size:42px">🔒</div><div>الموقع مقفول — اكتب الرقم السري</div>`;
+  const i = document.createElement("input"); i.type = "password"; i.inputMode = "numeric"; i.className = "inp"; i.style.cssText = "max-width:12rem;text-align:center"; i.autocomplete = "off";
+  const e = document.createElement("div"); e.style.color = "#f87171"; e.style.fontSize = "13px";
+  i.onkeydown = async (ev) => { if (ev.key !== "Enter") return; if ((await sha(i.value)) === lsGet("venom_pin", "")) { lockEl.remove(); lockEl = null; armIdle(); } else { e.textContent = "الرقم غلط"; i.value = ""; } };
+  lockEl.appendChild(i); lockEl.appendChild(e); document.body.appendChild(lockEl); setTimeout(() => i.focus(), 50);
+}
+function armIdle() {
+  clearTimeout(idleT);
+  const m = +xo().lockMin;
+  if (m > 0 && lsGet("venom_pin", "")) idleT = setTimeout(lockNow, m * 60000);
+}
+["click", "keydown", "touchstart", "mousemove"].forEach((ev) => document.addEventListener(ev, () => { if (!lockEl) armIdle(); }, { passive: true }));
+document.addEventListener("visibilitychange", () => { if (document.hidden && xo().tabLock) lockNow(); });
+if (lsGet("venom_pin", "") && (+xo().lockMin > 0 || xo().tabLock)) lockNow();
+
+// ردود سريعة (عندك على الجهاز)
+function openQuickReplies() {
+  const list = lsGet("venom_qr", ["تمام", "ثواني وأرجعلك", "شكرًا 🙏", "إن شاء الله", "تحت أمرك"]);
+  const box = document.createElement("div"); box.className = "space-y-1";
+  const draw = () => {
+    box.innerHTML = "";
+    list.forEach((t, i) => {
+      const r = document.createElement("div"); r.className = "flex gap-1";
+      const b = mkBtn(t, "btn-gray flex-1 !text-right", () => { const inp = $("message-input"); inp.value = (inp.value ? inp.value + " " : "") + t; autosize(); closePanel("gen"); inp.focus(); });
+      const d = mkBtn("✕", "btn-red !px-2", () => { list.splice(i, 1); lsSet("venom_qr", list); draw(); });
+      r.appendChild(b); r.appendChild(d); box.appendChild(r);
+    });
+    const add = document.createElement("div"); add.className = "flex gap-1 mt-2";
+    const ai = document.createElement("input"); ai.className = "inp flex-1"; ai.placeholder = "رد جديد..."; ai.maxLength = 200;
+    add.appendChild(ai); add.appendChild(mkBtn("＋", "btn-gold", () => { const v = ai.value.trim(); if (v && list.length < 30) { list.push(v); lsSet("venom_qr", list); draw(); } }));
+    box.appendChild(add);
+  };
+  draw(); openGen("💬 ردود سريعة", box);
+}
+(function () {
+  const _cm2 = chatMenuItems;
+  chatMenuItems = function (id, type) { const it = _cm2(id, type); if (type !== "ai") it.push({ label: "💬 ردود سريعة", fn: openQuickReplies }); return it; };
+})();
+
+// تبويب "إضافات" في الإعدادات
+function calcSafe(src) {
+  const t = src.replace(/\s+/g, "").replace(/[×x]/g, "*").replace(/÷/g, "/").replace(/،/g, ".").replace(/\^/g, "**");
+  if (!/^[0-9+\-*/().%]+$/.test(t)) throw new Error("bad");
+  const r = Function('"use strict";return (' + t + ")")();
+  if (typeof r !== "number" || !isFinite(r)) throw new Error("bad");
+  return Math.round(r * 1e10) / 1e10;
+}
+setTimeout(() => {
+  SET_TABS.push(["extras", "🧰 إضافات"]);
+  SETTINGS.extras = function (body) {
+    const o = xo();
+    const tog = (label, key, hint) => body.appendChild(toggleRow(label, !!o[key], (v) => { xset(key, v ? 1 : 0); }, hint));
+    const sel = (label, key, opts) => {
+      const w = document.createElement("div"); w.className = "flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl p-3 mb-2";
+      const l = document.createElement("span"); l.className = "flex-1 text-sm"; l.textContent = label;
+      const se = document.createElement("select"); se.className = "bg-zinc-800 border border-zinc-700 rounded-lg p-2 text-sm";
+      opts.forEach(([v, t]) => { const op = document.createElement("option"); op.value = v; op.textContent = t; if (String(o[key]) === String(v)) op.selected = true; se.appendChild(op); });
+      se.onchange = () => { xset(key, se.value); armIdle(); };
+      w.appendChild(l); w.appendChild(se); body.appendChild(w);
+    };
+    const h = (t) => { const d = document.createElement("h3"); d.className = "font-bold text-sm text-zinc-300 mt-5 mb-2"; d.textContent = t; body.appendChild(d); };
+    h("🎨 المظهر (على جهازك بس)");
+    tog("وضع مضغوط للرسايل", "compact"); tog("أسود كامل (AMOLED)", "amoled"); tog("إخفاء صور الأعضاء جنب الرسايل", "hideAv"); tog("تقليل الحركة والأنيميشن", "noAnim");
+    sel("خط الرسايل", "font", [["", "الافتراضي"], ["Georgia,serif", "Serif"], ["ui-monospace,Menlo,monospace", "Monospace"], ["Tahoma,sans-serif", "Tahoma"]]);
+    sel("تباعد الأسطر", "lh", [["", "عادي"], ["1.4", "ضيّق"], ["1.8", "واسع"], ["2.1", "واسع جدًا"]]);
+    h("⌨ الكتابة");
+    tog("Enter ينزل سطر (Ctrl+Enter للإرسال)", "enterNl"); tog("عداد الحروف", "counter"); tog("Esc يقفل المحادثة", "escClose");
+    extrasMore(body, tog, sel, h, o);
+    h("🔒 الأمان (اختياري — كله مقفول افتراضيًا)");
+    sel("قفل تلقائي بعد خمول", "lockMin", [[0, "مقفول"], [1, "دقيقة"], [5, "5 دقايق"], [15, "15 دقيقة"]]);
+    tog("قفل فوري لما أبدّل التبويب أو أخرج من الصفحة", "tabLock"); tog("اختصار Alt+H للإخفاء السريع", "panicKey");
+    const pr = document.createElement("div"); pr.className = "flex gap-2 mb-1";
+    const pi = document.createElement("input"); pi.className = "inp flex-1"; pi.type = "password"; pi.inputMode = "numeric"; pi.placeholder = "رقم سري جديد (4 أرقام أو أكتر)"; pi.maxLength = 12;
+    pr.appendChild(pi);
+    pr.appendChild(mkBtn("حفظ الرقم", "btn-gold", async () => { if (!/^\d{4,12}$/.test(pi.value)) { alert("اكتب 4 أرقام على الأقل."); return; } lsSet("venom_pin", await sha(pi.value)); pi.value = ""; toast("اتحفظ الرقم السري على الجهاز ده"); armIdle(); }));
+    pr.appendChild(mkBtn("مسح", "btn-gray", () => { lsSet("venom_pin", ""); toast("اتمسح الرقم السري"); }));
+    body.appendChild(pr);
+    const note = document.createElement("p"); note.className = "text-[11px] text-zinc-500"; note.textContent = "القفل ده لشاشة الموقع على جهازك بس، مش بديل لكلمة سر الحساب. لازم تحفظ رقم سري الأول عشان أي قفل يشتغل.";
+    body.appendChild(note);
+    h("🧮 آلة حاسبة");
+    const ci = document.createElement("input"); ci.className = "inp mb-1"; ci.dir = "ltr"; ci.placeholder = "مثال: (25+5)*3/2";
+    const co = document.createElement("div"); co.className = "text-lg font-bold text-amber-400 mb-2 min-h-[1.5rem]";
+    ci.oninput = () => { try { co.textContent = ci.value.trim() ? "= " + calcSafe(ci.value) : ""; } catch (_) { co.textContent = "…"; } };
+    body.appendChild(ci); body.appendChild(co);
+    h("🎲 أدوات سريعة");
+    const out = document.createElement("div"); out.className = "text-sm text-amber-400 min-h-[1.5rem] mb-2";
+    const row = document.createElement("div"); row.className = "flex flex-wrap gap-2 mb-2";
+    row.appendChild(mkBtn("🪙 عملة", "btn-gray", () => { out.textContent = SLASH_FN.coin(); }));
+    row.appendChild(mkBtn("🎲 زهرة", "btn-gray", () => { out.textContent = "🎲 " + (1 + Math.floor(Math.random() * 6)); }));
+    row.appendChild(mkBtn("📅 التاريخ", "btn-gray", () => { out.textContent = SLASH_FN.date() + " — " + SLASH_FN.hijri(); }));
+    row.appendChild(mkBtn("⛶ ملء الشاشة", "btn-gray", () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (_) {} }));
+    body.appendChild(row); body.appendChild(out);
+    h("⚡ أوامر الكتابة السريعة");
+    const cmd = document.createElement("div"); cmd.className = "text-[12px] text-zinc-400 leading-7";
+    cmd.textContent = "اكتبها في الرسالة وهتتحول: " + Object.keys(SLASH).map((k) => "/" + k).concat(["/time", "/date", "/hijri", "/coin"]).join(" ") + " — وكمان: /dice أو /dice 20 · /rand 1 100 · /pick شاي,قهوة,عصير";
+    body.appendChild(cmd);
+    h("⌨ اختصارات الكيبورد");
+    const ks = document.createElement("div"); ks.className = "text-[12px] text-zinc-400 leading-7";
+    ks.textContent = "Ctrl+K بحث في المحادثة · Alt+H إخفاء سريع · Alt+C نسخ آخر رسالة · Esc يقفل المحادثة · Shift+Enter سطر جديد";
+    body.appendChild(ks);
+  };
+}, 0);
+
+function extrasMore(body, tog, sel, h, o) {
+  h("🎨 تخصيص إضافي");
+  sel("لون التمييز", "accent", [["", "الذهبي (افتراضي)"], ["#38bdf8", "أزرق"], ["#34d399", "أخضر"], ["#f472b6", "وردي"], ["#a78bfa", "بنفسجي"], ["#fb923c", "برتقالي"], ["#f87171", "أحمر"]]);
+  sel("خلفية المحادثة", "chatBg", [["", "الافتراضية"], ["#000", "أسود"], ["#0f172a", "كحلي"], ["#052e16", "أخضر غامق"], ["#2a0a18", "عنابي"], ["#1c1917", "بني غامق"]]);
+  sel("تكبير الواجهة كلها", "uiZoom", [["", "100%"], ["0.9", "90%"], ["1.1", "110%"], ["1.2", "120%"], ["1.3", "130%"]]);
+  sel("عرض المحادثة", "maxW", [["", "كامل"], ["560px", "ضيّق"], ["760px", "متوسط"], ["960px", "عريض"]]);
+  sel("حجم خط الكتابة", "inFont", [["", "عادي"], ["13px", "صغير"], ["17px", "كبير"], ["20px", "كبير جدًا"]]);
+  sel("اتجاه الكتابة", "dir", [["", "تلقائي"], ["rtl", "من اليمين"], ["ltr", "من الشمال"]]);
+  tog("حواف حادة بدل المستديرة", "square"); tog("تباين عالي للنص", "hiContrast"); tog("أزرار أكبر للمس", "bigTouch");
+  tog("إخفاء زر الميكروفون", "hideMic"); tog("إخفاء زر الإيموجي", "hideEmojiBtn");
+  h("✍ تحسين الرسايل قبل الإرسال");
+  sel("الأرقام", "digits", [["", "زي ما كتبتها"], ["w", "أرقام إنجليزي (123)"], ["h", "أرقام هندي (١٢٣)"]]);
+  tog("تحويل :) :D <3 لإيموجي", "smileys", "بيتحول بس لو منفصل بمسافة");
+  tog("اختصار التكرار الزايد (هههههههه)", "collapse"); tog("تنظيف المسافات والأسطر الفاضية", "trimLines"); tog("حذف التشكيل", "tashkeel");
+  const sg = document.createElement("div"); sg.className = "flex gap-2 mb-2";
+  const si = document.createElement("input"); si.className = "inp flex-1"; si.maxLength = 60; si.placeholder = "توقيع يتضاف آخر كل رسالة (اختياري)"; si.value = o.sig || "";
+  sg.appendChild(si); sg.appendChild(mkBtn("حفظ", "btn-gold", () => { xset("sig", si.value.trim()); toast(si.value.trim() ? "اتحفظ التوقيع" : "اتشال التوقيع"); }));
+  body.appendChild(sg);
+  tog("تفعيل تذكيرات الرسايل ⏰", "remind");
+}
+
+/* ---- تذكير برسالة ---- */
+function remList() { return lsGet("venom_rem", []); }
+function addReminder(m) {
+  const v = prompt("ذكّرني بعد كام دقيقة؟", "30"); const mins = parseInt(v, 10);
+  if (!mins || mins < 1 || mins > 10080) return;
+  const l = remList(); l.push({ at: Date.now() + mins * 60000, text: (m.text || "[وسائط]").slice(0, 120), room: currentRoomId });
+  lsSet("venom_rem", l.slice(-50)); toast("⏰ هفكرك بعد " + mins + " دقيقة (والموقع مفتوح)");
+}
+setInterval(() => {
+  const l = remList(); if (!l.length) return;
+  const now = Date.now(), due = l.filter((r) => r.at <= now);
+  if (!due.length) return;
+  lsSet("venom_rem", l.filter((r) => r.at > now));
+  due.forEach((r) => { toast("⏰ تذكير: " + r.text, 12000); try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); if ("Notification" in window && Notification.permission === "granted") new Notification("⏰ تذكير", { body: r.text }); } catch (_) {} });
+}, 15000);
+
+/* ---- ملاحظة خاصة بكل محادثة ---- */
+function openChatNote() {
+  const all = lsGet("venom_notes", {});
+  const ta = document.createElement("textarea"); ta.className = "inp w-full"; ta.rows = 8; ta.maxLength = 3000; ta.value = all[currentRoomId] || ""; ta.placeholder = "ملاحظاتك الخاصة عن المحادثة دي (محدش يشوفها)";
+  const box = document.createElement("div"); box.appendChild(ta);
+  box.appendChild(mkBtn("حفظ", "btn-gold mt-2", () => { const a = lsGet("venom_notes", {}); if (ta.value.trim()) a[currentRoomId] = ta.value; else delete a[currentRoomId]; lsSet("venom_notes", a); closePanel("gen"); toast("اتحفظت"); }));
+  openGen("📝 ملاحظتي الخاصة", box);
+}
+(function () {
+  const _cm3 = chatMenuItems;
+  chatMenuItems = function (id, type) { const it = _cm3(id, type); if (type !== "ai") it.push({ label: "📝 ملاحظتي الخاصة", fn: openChatNote }); return it; };
+})();
+
+/* ---- أدوات ---- */
+const dlText = (name, text, mime) => { const b = new Blob(["\ufeff" + text], { type: (mime || "text/plain") + ";charset=utf-8" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+const copyTxt = (t) => (navigator.clipboard ? navigator.clipboard.writeText(t).then(() => toast("اتنسخ")) : Promise.resolve());
+const csvCell = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+let cdEnd = 0, cdTimer = null, swStart = 0, swAcc = 0, swTimer = null;
+function toolCard(body, title) { const d = document.createElement("div"); d.className = "bg-zinc-900 border border-zinc-800 rounded-xl p-3 mb-3"; const t = document.createElement("div"); t.className = "font-bold text-sm mb-2"; t.textContent = title; d.appendChild(t); body.appendChild(d); return d; }
+const fmtHMS = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, "0")).join(":"); };
+function mkInput(ph, extra) { const i = document.createElement("input"); i.className = "inp " + (extra || ""); i.placeholder = ph; return i; }
+setTimeout(() => {
+  SET_TABS.push(["tools", "🛠 أدوات"]);
+  SETTINGS.tools = function (body) {
+    // 1) مؤقت تنازلي
+    let c = toolCard(body, "⏳ مؤقت تنازلي");
+    const cdOut = document.createElement("div"); cdOut.className = "text-2xl font-mono text-amber-400 mb-2"; cdOut.dir = "ltr";
+    const cdIn = mkInput("بالدقايق (مثال 10)", "mb-2"); cdIn.type = "number"; cdIn.min = 1; cdIn.max = 600;
+    const cdTick = () => { if (!cdOut.isConnected) return; const left = cdEnd - Date.now(); cdOut.textContent = cdEnd ? fmtHMS(left) : "00:00:00"; };
+    c.appendChild(cdOut); c.appendChild(cdIn);
+    const cdRow = document.createElement("div"); cdRow.className = "flex gap-2";
+    cdRow.appendChild(mkBtn("ابدأ", "btn-gold", () => { const m = parseFloat(cdIn.value); if (!m || m <= 0 || m > 600) return; cdEnd = Date.now() + m * 60000; clearInterval(cdTimer); cdTimer = setInterval(() => { cdTick(); if (cdEnd && Date.now() >= cdEnd) { clearInterval(cdTimer); cdEnd = 0; toast("⏳ خلص الوقت!", 10000); try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (_) {} } }, 500); cdTick(); }));
+    cdRow.appendChild(mkBtn("إيقاف", "btn-gray", () => { clearInterval(cdTimer); cdEnd = 0; cdTick(); }));
+    c.appendChild(cdRow); cdTick();
+    // 2) ستوب واتش
+    c = toolCard(body, "⏱ ستوب واتش");
+    const swOut = document.createElement("div"); swOut.className = "text-2xl font-mono text-amber-400 mb-2"; swOut.dir = "ltr";
+    const swTick = () => { if (!swOut.isConnected) return; swOut.textContent = fmtHMS(swAcc + (swStart ? Date.now() - swStart : 0)); };
+    c.appendChild(swOut);
+    const swRow = document.createElement("div"); swRow.className = "flex gap-2";
+    swRow.appendChild(mkBtn("ابدأ/وقّف", "btn-gold", () => { if (swStart) { swAcc += Date.now() - swStart; swStart = 0; clearInterval(swTimer); } else { swStart = Date.now(); clearInterval(swTimer); swTimer = setInterval(swTick, 250); } swTick(); }));
+    swRow.appendChild(mkBtn("تصفير", "btn-gray", () => { swStart = 0; swAcc = 0; clearInterval(swTimer); swTick(); }));
+    c.appendChild(swRow); swTick(); if (swStart) { clearInterval(swTimer); swTimer = setInterval(swTick, 250); }
+    // 3) مسبحة
+    c = toolCard(body, "📿 مسبحة / عدّاد");
+    let tally = lsGet("venom_tally", 0);
+    const tOut = document.createElement("div"); tOut.className = "text-3xl font-bold text-amber-400 mb-2"; tOut.textContent = tally;
+    c.appendChild(tOut);
+    const tRow = document.createElement("div"); tRow.className = "flex gap-2";
+    tRow.appendChild(mkBtn("＋ 1", "btn-gold flex-1 !py-4 text-lg", () => { tally++; lsSet("venom_tally", tally); tOut.textContent = tally; if (navigator.vibrate) navigator.vibrate(10); }));
+    tRow.appendChild(mkBtn("تصفير", "btn-gray", () => { tally = 0; lsSet("venom_tally", 0); tOut.textContent = 0; }));
+    c.appendChild(tRow);
+    // 4) ملاحظات
+    c = toolCard(body, "🗒 ملاحظات سريعة");
+    const nt = document.createElement("textarea"); nt.className = "inp w-full"; nt.rows = 5; nt.maxLength = 5000; nt.value = lsGet("venom_pad", ""); nt.placeholder = "اكتب أي حاجة، بتتحفظ تلقائي على جهازك";
+    nt.oninput = () => lsSet("venom_pad", nt.value); c.appendChild(nt);
+    // 5) مهام
+    c = toolCard(body, "✅ قايمة مهام");
+    const todos = lsGet("venom_todo", []); const tl = document.createElement("div"); tl.className = "space-y-1 mb-2";
+    const tdraw = () => { tl.innerHTML = ""; todos.forEach((t, i) => { const r = document.createElement("label"); r.className = "flex items-center gap-2 text-sm bg-zinc-800 rounded-lg px-2 py-1.5"; const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!t.d; cb.onchange = () => { t.d = cb.checked; lsSet("venom_todo", todos); tdraw(); }; const sp = document.createElement("span"); sp.className = "flex-1" + (t.d ? " line-through text-zinc-500" : ""); sp.textContent = t.t; const x = document.createElement("button"); x.textContent = "✕"; x.className = "text-red-400 px-1"; x.onclick = (e) => { e.preventDefault(); todos.splice(i, 1); lsSet("venom_todo", todos); tdraw(); }; r.appendChild(cb); r.appendChild(sp); r.appendChild(x); tl.appendChild(r); }); };
+    const ti = mkInput("مهمة جديدة...", "flex-1"); ti.maxLength = 120;
+    const ta = document.createElement("div"); ta.className = "flex gap-2";
+    ta.appendChild(ti); ta.appendChild(mkBtn("＋", "btn-gold", () => { const v = ti.value.trim(); if (v && todos.length < 100) { todos.push({ t: v, d: 0 }); lsSet("venom_todo", todos); ti.value = ""; tdraw(); } }));
+    c.appendChild(tl); c.appendChild(ta); tdraw();
+    // 6) محوّل وحدات
+    c = toolCard(body, "📏 محوّل وحدات");
+    const UN = { "كم → ميل": (x) => x * 0.621371, "ميل → كم": (x) => x / 0.621371, "كجم → رطل": (x) => x * 2.20462, "رطل → كجم": (x) => x / 2.20462, "°م → °ف": (x) => x * 9 / 5 + 32, "°ف → °م": (x) => (x - 32) * 5 / 9, "متر → قدم": (x) => x * 3.28084, "قدم → متر": (x) => x / 3.28084, "لتر → جالون": (x) => x * 0.264172, "سم → بوصة": (x) => x / 2.54, "بوصة → سم": (x) => x * 2.54 };
+    const us = document.createElement("select"); us.className = "bg-zinc-800 border border-zinc-700 rounded-lg p-2 text-sm mb-2 w-full"; Object.keys(UN).forEach((k) => { const op = document.createElement("option"); op.textContent = k; us.appendChild(op); });
+    const ui = mkInput("الرقم", "mb-1"); ui.type = "number"; ui.dir = "ltr"; const uo = document.createElement("div"); uo.className = "text-amber-400 font-bold min-h-[1.5rem]";
+    const ucalc = () => { const v = parseFloat(ui.value); uo.textContent = isFinite(v) ? "= " + Math.round(UN[us.value](v) * 1e4) / 1e4 : ""; };
+    ui.oninput = ucalc; us.onchange = ucalc; c.appendChild(us); c.appendChild(ui); c.appendChild(uo);
+    // 7) كلمة سر
+    c = toolCard(body, "🔑 مولّد كلمات سر");
+    const pl = mkInput("الطول (8-64)", "mb-2"); pl.type = "number"; pl.value = 16; pl.min = 8; pl.max = 64;
+    const po = document.createElement("div"); po.className = "font-mono text-sm break-all text-amber-400 mb-2 min-h-[1.5rem]"; po.dir = "ltr";
+    const pr2 = document.createElement("div"); pr2.className = "flex gap-2";
+    pr2.appendChild(mkBtn("ولّد", "btn-gold", () => { const n = Math.min(64, Math.max(8, parseInt(pl.value, 10) || 16)); const cs = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%^&*-_"; const a = new Uint32Array(n); crypto.getRandomValues(a); po.textContent = Array.from(a, (x) => cs[x % cs.length]).join(""); }));
+    pr2.appendChild(mkBtn("نسخ", "btn-gray", () => { if (po.textContent) copyTxt(po.textContent); }));
+    c.appendChild(pl); c.appendChild(po); c.appendChild(pr2);
+    // 8) تواريخ
+    c = toolCard(body, "📅 حاسبة التواريخ والعمر");
+    const di = mkInput("", "mb-2"); di.type = "date"; di.dir = "ltr"; const dout = document.createElement("div"); dout.className = "text-sm text-amber-400 leading-7";
+    di.oninput = () => {
+      if (!di.value) { dout.textContent = ""; return; }
+      const d = new Date(di.value + "T00:00:00"), now = new Date(); now.setHours(0, 0, 0, 0);
+      const days = Math.round((d - now) / 864e5);
+      let y = now.getFullYear() - d.getFullYear(), mo = now.getMonth() - d.getMonth(), dd = now.getDate() - d.getDate();
+      if (dd < 0) { mo--; dd += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); } if (mo < 0) { y--; mo += 12; }
+      dout.textContent = (days >= 0 ? "باقي " + days + " يوم" : "فات " + (-days) + " يوم") + (days < 0 ? " · العمر/المدة: " + y + " سنة و" + mo + " شهر و" + dd + " يوم" : "");
+    };
+    c.appendChild(di); c.appendChild(dout);
+    // 9) تقسيم فرق / قرعة
+    c = toolCard(body, "🎯 قرعة وتقسيم فرق");
+    const ni = document.createElement("textarea"); ni.className = "inp w-full mb-2"; ni.rows = 3; ni.placeholder = "الأسماء (كل اسم في سطر أو بفاصلة)";
+    const nt2 = mkInput("عدد الفرق", "mb-2"); nt2.type = "number"; nt2.min = 2; nt2.value = 2; const no = document.createElement("div"); no.className = "text-sm text-amber-400 whitespace-pre-wrap mb-2";
+    const names = () => ni.value.split(/[\n,،]+/).map((x) => x.trim()).filter(Boolean);
+    const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const r9 = document.createElement("div"); r9.className = "flex gap-2";
+    r9.appendChild(mkBtn("🎲 اسحب اسم", "btn-gold", () => { const a = names(); no.textContent = a.length ? "🏆 " + a[Math.floor(Math.random() * a.length)] : "اكتب أسماء الأول"; }));
+    r9.appendChild(mkBtn("👥 قسّم فرق", "btn-gray", () => { const a = shuf(names()), k = Math.min(Math.max(2, parseInt(nt2.value, 10) || 2), 20); if (a.length < 2) { no.textContent = "اكتب أسماء الأول"; return; } const t = Array.from({ length: k }, () => []); a.forEach((x, i) => t[i % k].push(x)); no.textContent = t.map((g, i) => "فريق " + (i + 1) + ": " + g.join("، ")).join("\n"); }));
+    c.appendChild(ni); c.appendChild(nt2); c.appendChild(no); c.appendChild(r9);
+    // 10) أدوات نصوص
+    c = toolCard(body, "🔤 أدوات النصوص");
+    const xi = document.createElement("textarea"); xi.className = "inp w-full mb-2"; xi.rows = 4; xi.placeholder = "الصق النص هنا";
+    const xo2 = document.createElement("div"); xo2.className = "text-xs text-zinc-400 mb-2";
+    const xcnt = () => { const t = xi.value; xo2.textContent = t.length + " حرف · " + (t.trim() ? t.trim().split(/\s+/).length : 0) + " كلمة · " + (t ? t.split("\n").length : 0) + " سطر"; }; xi.oninput = xcnt; xcnt();
+    const xr = document.createElement("div"); xr.className = "flex flex-wrap gap-2";
+    xr.appendChild(mkBtn("عكس", "btn-gray", () => { xi.value = Array.from(xi.value).reverse().join(""); xcnt(); }));
+    xr.appendChild(mkBtn("حذف التشكيل", "btn-gray", () => { xi.value = xi.value.replace(/[\u064B-\u065F\u0670]/g, ""); }));
+    xr.appendChild(mkBtn("أرقام إنجليزي", "btn-gray", () => { xi.value = xi.value.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632)); }));
+    xr.appendChild(mkBtn("أرقام هندي", "btn-gray", () => { xi.value = xi.value.replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]); }));
+    xr.appendChild(mkBtn("ترتيب الأسطر", "btn-gray", () => { xi.value = xi.value.split("\n").sort((a, b) => a.localeCompare(b, "ar")).join("\n"); }));
+    xr.appendChild(mkBtn("حذف المكرر", "btn-gray", () => { xi.value = [...new Set(xi.value.split("\n"))].join("\n"); xcnt(); }));
+    xr.appendChild(mkBtn("نسخ", "btn-gold", () => copyTxt(xi.value)));
+    c.appendChild(xi); c.appendChild(xo2); c.appendChild(xr);
+  };
+
+  /* ---- أدوات الرئيس (10) ---- */
+  const ownerTab = () => {
+    const keep = adminTabs; // adminTabs معدّلة في مكانها
+  };
+  ADMIN.ownerkit = function (body) {
+    if (!isOwnerMe()) return;
+    const now = Date.now(), U = usersCache.filter((u) => u.role !== "owner");
+    const cnt = (f) => U.filter(f).length;
+    const age = (u, d) => now - tsMs(u.createdAt) < d * 864e5;
+    // 1+10) إحصائيات ونمو
+    let c = toolCard(body, "📊 إحصائيات الموقع");
+    const lines = [
+      "👥 الأعضاء: " + U.length + " (مفعّل " + cnt((u) => u.status === "approved") + " · منتظر " + cnt((u) => u.status === "pending") + " · موقوف " + cnt((u) => u.status === "suspended") + ")",
+      "🛡 الأدمنز: " + cnt((u) => u.role === "admin") + "   👦 أولاد: " + cnt((u) => u.gender === "m") + "   👧 بنات: " + cnt((u) => u.gender === "f") + "   ❔ غير محدد: " + cnt((u) => !u.gender),
+      "📈 انضمّوا آخر 24 ساعة: " + cnt((u) => age(u, 1)) + " · آخر 7 أيام: " + cnt((u) => age(u, 7)) + " · آخر 30 يوم: " + cnt((u) => age(u, 30)),
+      "🎟 أكواد: " + invitesCache.length + " (شغّالة " + invitesCache.filter((v) => v.active && (v.maxUses === 0 || v.uses < v.maxUses)).length + ") · إجمالي الاستخدامات: " + invitesCache.reduce((a, v) => a + (v.uses || 0), 0),
+      "⚑ بلاغات مفتوحة: " + reportsCache.length,
+    ];
+    lines.forEach((t) => { const d = document.createElement("div"); d.className = "text-sm leading-7"; d.textContent = t; c.appendChild(d); });
+    // 4) موافقة على الكل
+    c = toolCard(body, "⏳ طلبات الانضمام");
+    const pend = U.filter((u) => u.status === "pending");
+    const pd = document.createElement("div"); pd.className = "text-sm mb-2"; pd.textContent = pend.length ? pend.length + " طلب منتظر" : "مفيش طلبات منتظرة"; c.appendChild(pd);
+    if (pend.length) c.appendChild(mkBtn("✅ وافق على الكل (" + pend.length + ")", "btn-green", async () => {
+      if (!confirm("توافق على " + pend.length + " عضو؟")) return;
+      try { for (let i = 0; i < pend.length; i += 400) { const b = writeBatch(db); pend.slice(i, i + 400).forEach((u) => b.update(doc(db, "users", u.id), { status: "approved" })); await b.commit(); } toast("اتوافق على الكل"); } catch (e) { showErr(e); }
+    }));
+    // 2) تصدير الأعضاء
+    c = toolCard(body, "📤 تصدير");
+    const r1 = document.createElement("div"); r1.className = "flex flex-wrap gap-2";
+    r1.appendChild(mkBtn("قايمة الأعضاء CSV", "btn-gray", () => { dlText("members.csv", ["الاسم,الإيميل,الرقم,الجنس,الدور,الحالة,تاريخ الانضمام"].concat(U.map((u) => [u.name, u.email, u.phone, u.gender === "m" ? "ولد" : u.gender === "f" ? "بنت" : "", u.role, u.status, u.createdAt ? new Date(tsMs(u.createdAt)).toISOString().slice(0, 10) : ""].map(csvCell).join(","))).join("\n"), "text/csv"); }));
+    // 3) تصدير الأكواد
+    r1.appendChild(mkBtn("الأكواد CSV", "btn-gray", () => { dlText("invites.csv", ["الكود,الاستخدامات,الحد,شغّال"].concat(invitesCache.map((v) => [v.id, v.uses || 0, v.maxUses === 0 ? "لا نهائي" : v.maxUses, v.active ? "نعم" : "لا"].map(csvCell).join(","))).join("\n"), "text/csv"); }));
+    // 8) نسخ كل الأكواد الشغالة
+    r1.appendChild(mkBtn("نسخ الأكواد الشغّالة", "btn-gray", () => { const a = invitesCache.filter((v) => v.active && (v.maxUses === 0 || v.uses < v.maxUses)).map((v) => v.id); if (!a.length) { toast("مفيش أكواد شغّالة"); return; } copyTxt(a.join("\n")); }));
+    c.appendChild(r1);
+    // 5+6+7) إدارة الأكواد
+    c = toolCard(body, "🎟 إدارة الأكواد بالجملة");
+    const r2 = document.createElement("div"); r2.className = "flex flex-wrap gap-2";
+    r2.appendChild(mkBtn("➕ ولّد كذا كود", "btn-gold", async () => {
+      const n = parseInt(prompt("كام كود؟ (1-30)", "10"), 10); if (!n || n < 1 || n > 30) return;
+      const u = parseInt(prompt("كل كود يتستخدم كام مرة؟ (1 = مرة واحدة)", "1"), 10); if (!u || u < 1 || u > 1000) return;
+      try { const b = writeBatch(db), made = []; for (let i = 0; i < n; i++) { const code = genCode(); made.push(code); b.set(doc(db, "invites", code), { maxUses: u, uses: 0, active: true, createdAt: serverTimestamp(), createdBy: myUid() }); } await b.commit(); copyTxt(made.join("\n")); toast("اتعملوا " + n + " كود واتنسخوا"); } catch (e) { showErr(e); }
+    }));
+    r2.appendChild(mkBtn("🧹 احذف المنتهي والمتوقف", "btn-gray", async () => {
+      const dead = invitesCache.filter((v) => !v.active || (v.maxUses !== 0 && v.uses >= v.maxUses)); if (!dead.length) { toast("مفيش حاجة تتحذف"); return; }
+      if (!confirm("تحذف " + dead.length + " كود؟")) return;
+      try { for (let i = 0; i < dead.length; i += 400) { const b = writeBatch(db); dead.slice(i, i + 400).forEach((v) => b.delete(doc(db, "invites", v.id))); await b.commit(); } toast("اتحذفوا"); } catch (e) { showErr(e); }
+    }));
+    r2.appendChild(mkBtn("⛔ وقّف كل الأكواد", "btn-red", async () => {
+      const on = invitesCache.filter((v) => v.active); if (!on.length) { toast("كلها موقوفة"); return; }
+      if (!confirm("توقف " + on.length + " كود؟ محدش هيقدر يسجّل لحد ما تفعّل تاني.")) return;
+      try { for (let i = 0; i < on.length; i += 400) { const b = writeBatch(db); on.slice(i, i + 400).forEach((v) => b.update(doc(db, "invites", v.id), { active: false })); await b.commit(); } toast("اتوقفت"); } catch (e) { showErr(e); }
+    }));
+    c.appendChild(r2);
+    // 9) تقرير الأدمنز
+    c = toolCard(body, "🛡 تقرير الأدمنز");
+    const admins = U.filter((u) => u.role === "admin");
+    if (!admins.length) { const d = document.createElement("div"); d.className = "text-sm text-zinc-500"; d.textContent = "مفيش أدمنز."; c.appendChild(d); }
+    admins.forEach((u) => {
+      const r = document.createElement("div"); r.className = "bg-zinc-800 rounded-lg p-2 mb-2";
+      const on = PERMS.filter((p) => u.perms && u.perms[p[0]]).map((p) => p[1].replace(/^\S+\s/, "")).join("، ") || "من غير صلاحيات";
+      const t = document.createElement("div"); t.className = "text-sm"; t.textContent = u.name + " — " + adminKind(u.gender) + " · عيّنه: " + (u.appointedBy ? nameOf(u.appointedBy) : "الرئيس"); r.appendChild(t);
+      const t2 = document.createElement("div"); t2.className = "text-[11px] text-zinc-400 mb-1"; t2.textContent = on; r.appendChild(t2);
+      const rr = document.createElement("div"); rr.className = "flex gap-2";
+      rr.appendChild(mkBtn("⚙ صلاحيات", "btn-gold", () => openPermsModal(u)));
+      rr.appendChild(mkBtn("إلغاء الأدمن", "btn-gray", () => { if (confirm("تلغي أدمن " + u.name + "؟")) updateDoc(doc(db, "users", u.id), { role: "member", perms: deleteField(), appointedBy: deleteField() }).catch(showErr); }));
+      r.appendChild(rr); c.appendChild(r);
+    });
+  };
+}, 0);
 window.closePage = (name) => $("page-" + name).classList.add("hidden");
 function renderPage(name) {
   const tabs = name === "settings" ? SET_TABS : name === "access" ? ACCESS_TABS : adminTabs();
