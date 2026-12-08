@@ -3522,6 +3522,216 @@ setTimeout(() => {
     });
   };
 }, 0);
+
+/* ================= 🎮 ركن الترفيه: سلسلة دخول يومية، نقاط ومستويات، ألعاب، تحدي اليوم، إنجازات ================= */
+(function () {
+  const KEY = "venom_fun";
+  const F = () => Object.assign({ xp: 0, streak: 0, last: "", best: {}, wins: {}, trivia: 0, daily: "", played: {} }, lsGet(KEY, {}));
+  const save = (f) => lsSet(KEY, f);
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const dayNum = (s) => Math.floor(new Date(s + "T00:00:00").getTime() / 864e5);
+  const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const LEVELS = ["مبتدئ", "متحمس", "نشيط", "محترف", "خبير", "أسطورة", "ملك الموقع"];
+  const levelOf = (xp) => Math.min(LEVELS.length - 1, Math.floor(Math.sqrt(xp / 30)));
+  const nextAt = (lv) => (lv + 1) * (lv + 1) * 30;
+  function addXp(n, why) { if (!n) return; const f = F(); f.xp += n; save(f); toast("⭐ +" + n + " نقطة" + (why ? " — " + why : "")); refreshChip(); }
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const timers = []; const clearTimers = () => { while (timers.length) { const t = timers.pop(); clearInterval(t); clearTimeout(t); } };
+
+  // ---- سلسلة الدخول اليومية ----
+  function checkin(silent) {
+    const f = F(), t = today();
+    if (f.last === t) return f;
+    const gap = f.last ? dayNum(t) - dayNum(f.last) : 0;
+    f.streak = gap === 1 ? f.streak + 1 : 1;
+    f.last = t; f.xp += 10 + Math.min(f.streak, 7) * 2; save(f);
+    if (!silent) toast("🔥 سلسلة دخولك " + f.streak + " يوم · +" + (10 + Math.min(f.streak, 7) * 2) + " نقطة", 6000);
+    return f;
+  }
+
+  // ---- زر + شارة ----
+  const chip = el("button", "text-zinc-300 hover:text-white text-sm px-1 whitespace-nowrap"); chip.title = "ركن الترفيه";
+  function refreshChip() { const f = F(); chip.textContent = "🎮" + (f.streak ? " 🔥" + f.streak : ""); }
+  const anchor = document.querySelector('#sidebar header button[title="الإعدادات"]');
+  if (anchor) anchor.before(chip);
+  refreshChip();
+
+  // ---- الصفحة ----
+  const pg = el("div", "page hidden"); pg.id = "page-fun";
+  pg.innerHTML = `<header class="bg-zinc-950 border-b border-zinc-800 px-3 py-3 flex items-center gap-3 shrink-0"><button id="fun-close" class="btn btn-gray !px-3">✕</button><h2 class="font-bold text-lg flex-1">🎮 ركن الترفيه</h2><span id="fun-xp" class="text-xs text-amber-400"></span></header><div id="fun-tabs" class="flex gap-1 px-3 py-2 overflow-x-auto bg-zinc-950 border-b border-zinc-800 shrink-0 text-sm"></div><div class="flex-1 overflow-y-auto"><div id="fun-body" class="max-w-2xl mx-auto p-4"></div></div>`;
+  document.body.appendChild(pg);
+  let tab = "home";
+  const open = () => { pg.classList.remove("hidden"); render(); };
+  const close = () => { clearTimers(); pg.classList.add("hidden"); };
+  chip.onclick = open; pg.querySelector("#fun-close").onclick = close;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pg.classList.contains("hidden")) close(); });
+
+  function render() {
+    clearTimers();
+    const f = F(), lv = levelOf(f.xp);
+    pg.querySelector("#fun-xp").textContent = "⭐ " + f.xp + " · " + LEVELS[lv];
+    const tb = pg.querySelector("#fun-tabs"); tb.innerHTML = "";
+    [["home", "🏠 النهاردة"], ["games", "🎮 الألعاب"], ["ach", "🏆 إنجازاتي"]].forEach(([id, l]) => { const b = el("button", "btn tabbtn " + (tab === id ? "btn-gold" : "btn-gray"), l); b.onclick = () => { tab = id; render(); }; tb.appendChild(b); });
+    const body = pg.querySelector("#fun-body"); body.innerHTML = "";
+    ({ home: renderHome, games: renderGames, ach: renderAch })[tab](body);
+    refreshChip();
+  }
+  const card = (body, title) => { const c = el("div", "bg-zinc-900 border border-zinc-800 rounded-xl p-3 mb-3"); if (title) c.appendChild(el("div", "font-bold text-sm mb-2", title)); body.appendChild(c); return c; };
+
+  // ---- الرئيسية ----
+  const QUOTES = [
+    "من جدّ وجد، ومن زرع حصد.", "الوقت كالسيف، إن لم تقطعه قطعك.", "القناعة كنز لا يفنى.", "اطلبوا العلم من المهد إلى اللحد.", "لا تؤجل عمل اليوم إلى الغد.",
+    "الصبر مفتاح الفرج.", "خير الكلام ما قلّ ودلّ.", "ما ضاع حق وراءه مطالب.", "الصديق وقت الضيق.", "رُبّ كلمةٍ طيبة غيّرت يومًا كاملًا.",
+    "العقل زينة، والأدب تاج.", "اعمل لدنياك كأنك تعيش أبدًا، واعمل لآخرتك كأنك تموت غدًا.", "من لا يشكر الناس لا يشكر الله.", "الابتسامة صدقة.", "التعلّم في الصغر كالنقش على الحجر.",
+    "إذا كان الكلام من فضة فالسكوت من ذهب.", "العمل عبادة.", "كل يوم فرصة جديدة.", "الخطوة الصغيرة كل يوم أفضل من قفزة مرة في السنة.", "ابدأ الآن، فالكمال يأتي بالتجربة.",
+    "من سار على الدرب وصل.", "الكلمة الطيبة صدقة.", "الحياة موقف، وأنت من تختار رد فعلك.", "لا تقارن بدايتك بنهاية غيرك.", "أحسن إلى الناس تملك قلوبهم.",
+    "الأمانة أساس الثقة.", "التواضع يرفع صاحبه.", "العلم نور.", "من حفر حفرة لأخيه وقع فيها.", "الجار قبل الدار.",
+  ];
+  const FACTS = [
+    "القلب البشري ينبض حوالي 100 ألف مرة يوميًا.", "العسل لا يفسد إذا حُفظ جيدًا.", "الأخطبوط له ثلاثة قلوب.", "الأهرامات بُنيت منذ أكثر من 4500 سنة.", "الضوء يستغرق حوالي 8 دقائق ليصل من الشمس للأرض.",
+    "الفيل هو أكبر حيوان بري على الأرض.", "النيل من أطول أنهار أفريقيا ويمر بمصر.", "جسم الإنسان فيه حوالي 206 عظمة عند البالغ.", "الزرافة أطول حيوان في العالم.", "أكثر من 70% من سطح الأرض مغطى بالماء.",
+    "الدلفين من الثدييات وليس من الأسماك.", "قارة آسيا هي الأكبر مساحة وسكانًا.", "الكتابة الهيروغليفية من أقدم أنواع الكتابة.", "الفراشة تتذوق بقدميها.", "القمر يبتعد عن الأرض بضعة سنتيمترات كل عام.",
+  ];
+  function renderHome(body) {
+    const f = checkin(true), lv = levelOf(f.xp), t = today();
+    let c = card(body);
+    c.appendChild(el("div", "text-lg font-bold", "أهلًا " + ((currentUserDoc && currentUserDoc.name) || "") + " 👋"));
+    c.appendChild(el("div", "text-sm text-amber-400 mt-1", "🔥 سلسلة الدخول: " + f.streak + " يوم  ·  ⭐ " + f.xp + " نقطة  ·  " + LEVELS[lv]));
+    const bar = el("div", "h-2 bg-zinc-800 rounded-full mt-2 overflow-hidden"); const fill = el("div", "h-full bg-amber-400"); const lo = lv * lv * 30; fill.style.width = Math.min(100, Math.round((f.xp - lo) / (nextAt(lv) - lo) * 100)) + "%"; bar.appendChild(fill); c.appendChild(bar);
+    c.appendChild(el("div", "text-[11px] text-zinc-500 mt-1", "باقي " + Math.max(0, nextAt(lv) - f.xp) + " نقطة للمستوى الجاي. ادخل كل يوم عشان السلسلة متقطعش."));
+    c = card(body, "💬 حكمة اليوم"); c.appendChild(el("div", "text-sm leading-7", QUOTES[hash(t + "q") % QUOTES.length]));
+    c = card(body, "💡 هل تعلم؟"); c.appendChild(el("div", "text-sm leading-7", FACTS[hash(t + "f") % FACTS.length]));
+    // تحدي اليوم
+    c = card(body, "⚡ تحدي اليوم (+10 نقاط)");
+    const h = hash(t + "c"), a = 11 + (h % 38), b = 3 + ((h >> 8) % 9), ans = a * b;
+    c.appendChild(el("div", "text-lg font-bold mb-2", a + " × " + b + " = ؟"));
+    if (f.daily === t) c.appendChild(el("div", "text-sm text-emerald-400", "✅ خلّصت تحدي النهاردة. تعالى بكرة!"));
+    else {
+      const i = el("input", "inp mb-2"); i.type = "number"; i.inputMode = "numeric"; i.placeholder = "الإجابة"; const m = el("div", "text-sm text-red-400 mb-2");
+      const go = () => { if (parseInt(i.value, 10) === ans) { const g = F(); g.daily = t; save(g); addXp(10, "تحدي اليوم"); render(); } else { m.textContent = "إجابة غلط، جرّب تاني 🙂"; } };
+      i.onkeydown = (e) => { if (e.key === "Enter") go(); };
+      c.appendChild(i); c.appendChild(m); c.appendChild(mkBtn("تأكيد", "btn-gold", go));
+    }
+    c = card(body, "🎮 جرّب لعبة"); c.appendChild(mkBtn("افتح الألعاب", "btn-gray", () => { tab = "games"; render(); }));
+  }
+
+  // ---- الألعاب ----
+  const GAMES = [["ttt", "❌⭕ إكس أو", "ضد الكمبيوتر"], ["mem", "🧠 الذاكرة", "اقلب الكروت وطابقها"], ["guess", "🔢 خمّن الرقم", "من 1 لـ 100"], ["math", "➗ سباق الحساب", "30 ثانية"], ["react", "⚡ سرعة ردّ الفعل", "اضغط أول ما يخضّر"], ["hang", "🔤 المشنقة", "خمّن الكلمة"], ["quiz", "❓ أسئلة وأجوبة", "ثقافة عامة"]];
+  function renderGames(body) {
+    const f = F(), g = el("div", "grid grid-cols-2 gap-2");
+    GAMES.forEach(([id, t, d]) => { const b = el("button", "bg-zinc-900 border border-zinc-800 hover:border-amber-400 rounded-xl p-3 text-right"); b.appendChild(el("div", "font-bold text-sm", t)); b.appendChild(el("div", "text-[11px] text-zinc-500", d)); if (f.best[id] != null) b.appendChild(el("div", "text-[11px] text-amber-400 mt-1", "أفضل: " + f.best[id])); b.onclick = () => startGame(id); g.appendChild(b); });
+    body.appendChild(g);
+  }
+  function startGame(id) {
+    clearTimers();
+    const body = pg.querySelector("#fun-body"); body.innerHTML = "";
+    const top = el("div", "flex items-center gap-2 mb-3"); top.appendChild(mkBtn("➜ رجوع", "btn-gray", () => { tab = "games"; render(); })); top.appendChild(el("div", "font-bold", GAMES.find((x) => x[0] === id)[1])); body.appendChild(top);
+    const box = el("div"); body.appendChild(box);
+    const played = F(); played.played[id] = 1; save(played);
+    ({ ttt, mem, guess, math, react, hang, quiz })[id](box);
+  }
+  const setBest = (id, v, lowerBetter) => { const f = F(); if (f.best[id] == null || (lowerBetter ? v < f.best[id] : v > f.best[id])) { f.best[id] = v; save(f); return true; } return false; };
+  const win = (id) => { const f = F(); f.wins[id] = (f.wins[id] || 0) + 1; save(f); };
+  const again = (box, id) => box.appendChild(mkBtn("🔄 العب تاني", "btn-gold mt-3", () => startGame(id)));
+
+  // إكس أو
+  function ttt(box) {
+    const B = Array(9).fill(""), L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const winner = (b) => { for (const [x, y, z] of L) if (b[x] && b[x] === b[y] && b[x] === b[z]) return b[x]; return b.every(Boolean) ? "T" : ""; };
+    const mm = (b, p) => { const w = winner(b); if (w === "O") return 1; if (w === "X") return -1; if (w === "T") return 0; let best = p === "O" ? -2 : 2; for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = p; const s = mm(b, p === "O" ? "X" : "O"); b[i] = ""; best = p === "O" ? Math.max(best, s) : Math.min(best, s); } return best; };
+    const st = el("div", "text-sm mb-2", "دورك (❌). الكمبيوتر بيلعب كويس 😉"); const grid = el("div", "grid grid-cols-3 gap-2 max-w-[15rem] mx-auto"); box.appendChild(st); box.appendChild(grid);
+    let over = false;
+    const draw = () => { grid.innerHTML = ""; B.forEach((v, i) => { const c = el("button", "bg-zinc-800 rounded-xl h-20 text-3xl", v === "X" ? "❌" : v === "O" ? "⭕" : ""); c.onclick = () => { if (over || B[i]) return; B[i] = "X"; if (!fin()) { let bs = -3, bi = -1; for (let k = 0; k < 9; k++) if (!B[k]) { B[k] = "O"; const s = mm(B, "X"); B[k] = ""; if (s > bs) { bs = s; bi = k; } } B[bi] = "O"; fin(); } draw(); }; grid.appendChild(c); }); };
+    const fin = () => { const w = winner(B); if (!w) return false; over = true; if (w === "X") { st.textContent = "🎉 كسبت!"; win("ttt"); addXp(15, "فوز إكس أو"); } else if (w === "O") st.textContent = "الكمبيوتر كسب 😅"; else { st.textContent = "تعادل 🤝"; addXp(3, "تعادل"); } again(box, "ttt"); return true; };
+    draw();
+  }
+  // الذاكرة
+  function mem(box) {
+    const em = ["🐱", "🌹", "⚽", "🚗", "🍕", "🎧", "🌙", "🔥"], cards = em.concat(em).sort(() => Math.random() - 0.5);
+    let open = [], moves = 0, matched = 0, lock = false;
+    const st = el("div", "text-sm mb-2", "الحركات: 0"), grid = el("div", "grid grid-cols-4 gap-2 max-w-sm mx-auto"); box.appendChild(st); box.appendChild(grid);
+    const btns = cards.map((v, i) => { const b = el("button", "bg-zinc-800 rounded-xl h-16 text-2xl", "❔"); b.onclick = () => {
+      if (lock || b.dataset.on) return; b.textContent = v; b.dataset.on = "1"; open.push(i);
+      if (open.length === 2) { moves++; st.textContent = "الحركات: " + moves; const [x, y] = open; if (cards[x] === cards[y]) { matched++; open = []; btns[x].classList.add("bg-emerald-800"); btns[y].classList.add("bg-emerald-800"); if (matched === 8) { st.textContent = "🎉 خلّصت في " + moves + " حركة"; const nb = setBest("mem", moves, true); win("mem"); addXp(moves <= 12 ? 15 : 10, nb ? "رقم قياسي!" : "لعبة الذاكرة"); again(box, "mem"); } } else { lock = true; timers.push(setTimeout(() => { [x, y].forEach((k) => { btns[k].textContent = "❔"; delete btns[k].dataset.on; }); open = []; lock = false; }, 700)); } }
+    }; grid.appendChild(b); return b; });
+  }
+  // خمّن الرقم
+  function guess(box) {
+    const n = 1 + Math.floor(Math.random() * 100); let tries = 0;
+    const st = el("div", "text-sm mb-2", "أنا مفكر في رقم من 1 لـ 100. خمّن!"), i = el("input", "inp mb-2"); i.type = "number"; i.inputMode = "numeric"; i.min = 1; i.max = 100;
+    const go = () => { const v = parseInt(i.value, 10); if (!v) return; tries++; i.value = ""; if (v === n) { st.textContent = "🎉 صح! الرقم " + n + " في " + tries + " محاولة"; const nb = setBest("guess", tries, true); win("guess"); addXp(Math.max(3, 12 - tries), nb ? "رقم قياسي!" : "خمّن الرقم"); i.disabled = true; again(box, "guess"); } else st.textContent = (v < n ? "⬆ أكبر" : "⬇ أصغر") + " (محاولة " + tries + ")"; };
+    i.onkeydown = (e) => { if (e.key === "Enter") go(); };
+    box.appendChild(st); box.appendChild(i); box.appendChild(mkBtn("خمّن", "btn-gold", go)); i.focus();
+  }
+  // سباق الحساب
+  function math(box) {
+    let score = 0, left = 30, a, b, op, ans;
+    const info = el("div", "flex justify-between text-sm mb-2"), tm = el("span", "", "⏱ 30"), sc = el("span", "text-amber-400", "النتيجة: 0"); info.appendChild(tm); info.appendChild(sc);
+    const q = el("div", "text-3xl font-bold text-center my-4"), i = el("input", "inp"); i.type = "number"; i.inputMode = "numeric"; i.dir = "ltr";
+    const next = () => { op = ["+", "-", "×"][Math.floor(Math.random() * 3)]; a = 2 + Math.floor(Math.random() * (op === "×" ? 11 : 49)); b = 2 + Math.floor(Math.random() * (op === "×" ? 11 : 49)); if (op === "-" && b > a) [a, b] = [b, a]; ans = op === "+" ? a + b : op === "-" ? a - b : a * b; q.textContent = a + " " + op + " " + b; i.value = ""; };
+    i.oninput = () => { if (parseInt(i.value, 10) === ans) { score++; sc.textContent = "النتيجة: " + score; next(); } };
+    box.appendChild(info); box.appendChild(q); box.appendChild(i); next(); i.focus();
+    const t = setInterval(() => { left--; tm.textContent = "⏱ " + left; if (left <= 0) { clearInterval(t); i.disabled = true; q.textContent = "خلص الوقت! نتيجتك " + score; const nb = setBest("math", score); if (score >= 8) win("math"); addXp(Math.min(30, score * 2), nb ? "رقم قياسي!" : "سباق الحساب"); again(box, "math"); } }, 1000); timers.push(t);
+  }
+  // رد الفعل
+  function react(box) {
+    const pad = el("button", "w-full h-44 rounded-2xl bg-zinc-800 text-lg font-bold", "اضغط عشان تبدأ"); box.appendChild(pad); const out = el("div", "text-sm mt-2 text-center", ""); box.appendChild(out);
+    let state = "idle", t0 = 0, to = 0;
+    pad.onclick = () => {
+      if (state === "idle") { state = "wait"; pad.textContent = "استنى الأخضر..."; pad.className = "w-full h-44 rounded-2xl bg-red-700 text-lg font-bold"; to = setTimeout(() => { state = "go"; t0 = performance.now(); pad.textContent = "دوس!"; pad.className = "w-full h-44 rounded-2xl bg-emerald-600 text-lg font-bold"; }, 1000 + Math.random() * 3000); timers.push(to); }
+      else if (state === "wait") { clearTimeout(to); state = "idle"; pad.textContent = "بدري! اضغط تبدأ من جديد"; pad.className = "w-full h-44 rounded-2xl bg-zinc-800 text-lg font-bold"; }
+      else if (state === "go") { const ms = Math.round(performance.now() - t0); state = "idle"; pad.textContent = ms + " ملّي ثانية — اضغط للإعادة"; pad.className = "w-full h-44 rounded-2xl bg-zinc-800 text-lg font-bold"; const nb = setBest("react", ms, true); out.textContent = nb ? "🏆 رقم قياسي جديد!" : "أفضل رقم ليك: " + F().best.react + " ملّي ثانية"; if (ms < 400) win("react"); addXp(ms < 300 ? 5 : 2, "رد الفعل"); }
+    };
+  }
+  // المشنقة
+  function hang(box) {
+    const W = ["مدرسة", "سيارة", "شجرة", "حديقة", "سمكة", "قاهرة", "رياضة", "كتاب", "موبايل", "مفتاح", "جبل", "بحر", "قلم", "نهر", "عصفور", "طيارة", "مكتبة", "شمس"];
+    const w = W[Math.floor(Math.random() * W.length)], got = new Set(); let wrong = 0; const MAX = 6;
+    const st = el("div", "text-2xl tracking-widest text-center my-3 font-bold"), info = el("div", "text-sm text-center mb-3"), kb = el("div", "flex flex-wrap gap-1 justify-center"); box.appendChild(st); box.appendChild(info); box.appendChild(kb);
+    const upd = () => { st.textContent = Array.from(w).map((c) => (got.has(c) ? c : "＿")).join(" "); info.textContent = "محاولات غلط: " + wrong + " / " + MAX; if (Array.from(w).every((c) => got.has(c))) end(true); else if (wrong >= MAX) end(false); };
+    const end = (ok) => { kb.querySelectorAll("button").forEach((b) => (b.disabled = true)); info.textContent = ok ? "🎉 كسبت!" : "خسرت 😅 الكلمة كانت: " + w; if (ok) { win("hang"); addXp(8, "المشنقة"); } again(box, "hang"); };
+    "ابتثجحخدذرزسشصضطظعغفقكلمنهوية".split("").concat(["ة"]).forEach((c) => { const b = el("button", "bg-zinc-800 rounded-lg w-9 h-9", c); b.onclick = () => { b.disabled = true; b.classList.add("opacity-40"); if (w.includes(c)) got.add(c); else wrong++; upd(); }; kb.appendChild(b); });
+    upd();
+  }
+  // أسئلة
+  const QS = [
+    ["عاصمة مصر؟", "القاهرة", ["الإسكندرية", "الجيزة", "أسوان"]], ["أكبر كوكب في المجموعة الشمسية؟", "المشتري", ["زحل", "المريخ", "الأرض"]], ["الكوكب الأحمر هو؟", "المريخ", ["الزهرة", "عطارد", "المشتري"]],
+    ["كم عدد قارات العالم؟", "7", ["5", "6", "8"]], ["أين تقع الأهرامات الكبرى؟", "الجيزة", ["الأقصر", "أسوان", "سيناء"]], ["عاصمة السعودية؟", "الرياض", ["جدة", "مكة", "الدمام"]],
+    ["أكبر محيط في العالم؟", "الهادئ", ["الأطلسي", "الهندي", "المتجمد الشمالي"]], ["لغة البرازيل الرسمية؟", "البرتغالية", ["الإسبانية", "الإنجليزية", "الفرنسية"]], ["عاصمة اليابان؟", "طوكيو", ["أوساكا", "كيوتو", "بكين"]],
+    ["كم لاعب في فريق كرة القدم داخل الملعب؟", "11", ["9", "10", "12"]], ["الغاز الذي نحتاجه للتنفس؟", "الأكسجين", ["النيتروجين", "الهيدروجين", "الهيليوم"]], ["ناتج 12 × 12؟", "144", ["124", "134", "154"]],
+    ["أكبر دولة عربية مساحة؟", "الجزائر", ["السعودية", "السودان", "مصر"]], ["أصغر كوكب في المجموعة الشمسية؟", "عطارد", ["المريخ", "الزهرة", "نبتون"]], ["عاصمة فرنسا؟", "باريس", ["ليون", "مارسيليا", "بروكسل"]],
+    ["كم دقيقة في الساعة؟", "60", ["30", "90", "100"]], ["أطول حيوان في العالم؟", "الزرافة", ["الفيل", "الجمل", "النعامة"]], ["عاصمة المغرب؟", "الرباط", ["الدار البيضاء", "مراكش", "فاس"]],
+    ["أكبر صحراء حارة في العالم؟", "الصحراء الكبرى", ["صحراء جوبي", "صحراء النقب", "صحراء كالاهاري"]], ["مدينة فيها مكتبة قديمة شهيرة على البحر المتوسط؟", "الإسكندرية", ["أسوان", "الفيوم", "دمياط"]],
+    ["الدلفين من؟", "الثدييات", ["الأسماك", "الزواحف", "الطيور"]], ["كم عدد ألوان قوس قزح؟", "7", ["5", "6", "8"]], ["عاصمة الإمارات؟", "أبوظبي", ["دبي", "الشارقة", "العين"]],
+  ];
+  function quiz(box) {
+    const qs = QS.slice().sort(() => Math.random() - 0.5).slice(0, 8); let i = 0, ok = 0;
+    const show = () => {
+      box.innerHTML = ""; if (i >= qs.length) { box.appendChild(el("div", "text-lg font-bold mb-2", "نتيجتك: " + ok + " / " + qs.length)); const nb = setBest("quiz", ok); if (ok >= 6) win("quiz"); const f = F(); f.trivia += ok; save(f); if (nb) box.appendChild(el("div", "text-amber-400 text-sm", "🏆 رقم قياسي!")); again(box, "quiz"); return; }
+      const [q, a, ws] = qs[i]; box.appendChild(el("div", "text-xs text-zinc-500 mb-1", "سؤال " + (i + 1) + " من " + qs.length)); box.appendChild(el("div", "text-lg font-bold mb-3", q));
+      const opts = [a].concat(ws).sort(() => Math.random() - 0.5);
+      opts.forEach((o) => { const b = el("button", "btn btn-gray w-full mb-2 !text-right", o); b.onclick = () => { const right = o === a; if (right) { ok++; addXp(2); } box.querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === a) x.className = "btn w-full mb-2 !text-right bg-emerald-700"; else if (x === b && !right) x.className = "btn w-full mb-2 !text-right bg-red-700"; }); timers.push(setTimeout(() => { i++; show(); }, 900)); }; box.appendChild(b); });
+    };
+    show();
+  }
+
+  // ---- الإنجازات ----
+  const ACH = [
+    ["🔥 3 أيام متتالية", (f) => f.streak >= 3], ["🔥🔥 أسبوع كامل", (f) => f.streak >= 7], ["🏅 شهر كامل", (f) => f.streak >= 30],
+    ["⭐ 100 نقطة", (f) => f.xp >= 100], ["🌟 500 نقطة", (f) => f.xp >= 500], ["💫 2000 نقطة", (f) => f.xp >= 2000],
+    ["🎮 جرّبت كل الألعاب", (f) => GAMES.every((g) => f.played[g[0]])], ["❌ هزمت الكمبيوتر 3 مرات", (f) => (f.wins.ttt || 0) >= 3],
+    ["🧠 ذاكرة حديدية (≤ 12 حركة)", (f) => f.best.mem != null && f.best.mem <= 12], ["⚡ ريفلكس (أقل من 300ms)", (f) => f.best.react != null && f.best.react < 300],
+    ["➗ سريع الحساب (10+)", (f) => (f.best.math || 0) >= 10], ["🎓 عبقري (8/8 في الأسئلة)", (f) => (f.best.quiz || 0) >= 8],
+  ];
+  function renderAch(body) {
+    const f = F(), done = ACH.filter((a) => a[1](f)).length;
+    body.appendChild(el("div", "text-sm text-zinc-400 mb-3", "خلّصت " + done + " من " + ACH.length));
+    ACH.forEach(([t, fn]) => { const ok = fn(f), r = el("div", "flex items-center gap-2 bg-zinc-900 border " + (ok ? "border-amber-400" : "border-zinc-800 opacity-60") + " rounded-xl p-3 mb-2"); r.appendChild(el("span", "flex-1 text-sm", t)); r.appendChild(el("span", "text-lg", ok ? "✅" : "🔒")); body.appendChild(r); });
+  }
+
+  // دخول يومي تلقائي بعد تحميل الموقع
+  setTimeout(() => { if (currentUserDoc) { const before = F().last; checkin(false); if (before !== F().last) refreshChip(); } }, 4000);
+})();
 window.closePage = (name) => $("page-" + name).classList.add("hidden");
 function renderPage(name) {
   const tabs = name === "settings" ? SET_TABS : name === "access" ? ACCESS_TABS : adminTabs();
