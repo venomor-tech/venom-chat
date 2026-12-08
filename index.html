@@ -1947,6 +1947,7 @@ function buildMsg(m) {
       const c = document.createElement("button");
       c.className = "text-xs px-1.5 py-0.5 rounded-full border " + (rx[me] === e ? "bg-amber-500/30 border-amber-400" : "bg-zinc-900 border-zinc-700");
       c.innerText = n > 1 ? `${e} ${n}` : e;
+      c.title = Object.keys(rx).filter((u) => rx[u] === e).map((u) => nameOf(u)).join("، ");
       c.onclick = () => toggleReaction(m, e);
       r.appendChild(c);
     });
@@ -1980,6 +1981,18 @@ function toggleReaction(m, emoji) {
   const has = (m.reactions || {})[me] === emoji;
   updateDoc(doc(db, "rooms", currentRoomId, "messages", m.id), { [`reactions.${me}`]: has ? deleteField() : emoji }).catch(showErr);
 }
+function openReactionWho(m) {
+  const g = document.createElement("div");
+  g.className = "space-y-1";
+  Object.entries(m.reactions || {}).forEach(([uid, e]) => {
+    const r = document.createElement("div");
+    r.className = "flex items-center gap-2 bg-zinc-800 rounded-lg px-3 py-2 text-sm";
+    const em = document.createElement("span"); em.className = "text-xl"; em.textContent = e;
+    const nm = document.createElement("span"); nm.className = "flex-1"; nm.textContent = uid === myUid() ? "أنت" : nameOf(uid);
+    r.appendChild(em); r.appendChild(nm); g.appendChild(r);
+  });
+  openGen("اللي تفاعلوا", g);
+}
 function openReactionPicker(m) {
   const g = document.createElement("div");
   g.className = "grid gap-1";
@@ -2011,6 +2024,7 @@ function openMsgMenu(m, anchor) {
   if (!deleted && can) items.push({ label: "↩ رد", fn: () => setReply(m) });
   if (!deleted && m.kind === "csticker") items.push({ label: "💾 حفظ الملصق عندي", fn: () => saveStickerFromMsg(m) });
   if (!deleted && m.text && m.kind !== "sticker") items.push({ label: "📋 نسخ", fn: () => navigator.clipboard && navigator.clipboard.writeText(m.text).then(() => toast("اتنسخت")) });
+  if (!deleted && Object.keys(m.reactions || {}).length) items.push({ label: "😀 مين تفاعل", fn: () => openReactionWho(m) });
   if (!deleted && (mine || isOwnerMe()) && currentRoomType !== "public") items.push({ label: "ℹ معلومات (مين شاف)", fn: () => openMsgInfo(m) });
   if (mine && !deleted && (!m.kind || m.kind === "text") && can) items.push({ label: "✎ تعديل", fn: () => startEdit(m) });
   if (!deleted && (mine || havePerm("mod"))) items.push({ label: "🗑 حذف", danger: true, fn: () => deleteMsg(m) });
