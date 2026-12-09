@@ -2397,6 +2397,7 @@ function uploadCloud(blob, name, onp, res) {
   });
 }
 async function uploadMedia(blob, room, ext, vault, onp, fname) {
+  if (!navigator.onLine) throw new Error("مفيش نت: رفع الوسائط محتاج إنترنت (الملفات الصغيرة بتتبعت مع الرسالة وتوصل لما النت يرجع)");
   if (useCloud()) return fname ? uploadCloud(blob, `${Date.now()}_${fname.replace(/[^\w.\u0600-\u06FF-]+/g, "_").slice(-60)}`, onp, "raw") : uploadCloud(blob, `${Date.now()}.${ext}`, onp);
   if (!storage) throw new Error("storage-unavailable");
   const name = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
@@ -3261,6 +3262,7 @@ setTimeout(() => {
     sel("تباعد الأسطر", "lh", [["", "عادي"], ["1.4", "ضيّق"], ["1.8", "واسع"], ["2.1", "واسع جدًا"]]);
     h("⌨ الكتابة");
     tog("Enter ينزل سطر (Ctrl+Enter للإرسال)", "enterNl"); tog("عداد الحروف", "counter"); tog("Esc يقفل المحادثة", "escClose");
+    offlineCard(body, h);
     extrasMore(body, tog, sel, h, o);
     h("🔒 الأمان (اختياري — كله مقفول افتراضيًا)");
     sel("قفل تلقائي بعد خمول", "lockMin", [[0, "مقفول"], [1, "دقيقة"], [5, "5 دقايق"], [15, "15 دقيقة"]]);
@@ -3297,6 +3299,28 @@ setTimeout(() => {
   };
 }, 0);
 
+let installEv = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEv = e; });
+function offlineCard(body, h) {
+  h("📴 العمل بدون نت");
+  const c = document.createElement("div"); c.className = "bg-zinc-900 border border-zinc-800 rounded-xl p-3 mb-3 text-[13px] leading-7";
+  const ok = (t) => { const d = document.createElement("div"); d.textContent = t; c.appendChild(d); };
+  ok("✅ بيفتح الموقع وبتشوف آخر رسايلك المحفوظة على جهازك.");
+  ok("✅ بتكتب وتبعت رسايل، وبتتخزّن وتتبعت لوحدها لما النت يرجع.");
+  ok("✅ الصور اللي شفتها قبل كده بتفتح، والملفات الصغيرة (حوالي 450 كيلو) بتتبعت مع الرسالة.");
+  ok("✅ الألعاب بتشتغل: الشطرنج ضد الكمبيوتر والزجاجة والعجلة والأدوات.");
+  ok("❌ محتاج نت: الشطرنج أونلاين، رفع الصور والفيديو الكبيرة، وتحميل رسايل جديدة.");
+  const st = document.createElement("div"); st.className = "mt-2 text-amber-400"; st.textContent = navigator.onLine ? "🟢 متصل دلوقتي" : "🔴 أوفلاين دلوقتي"; c.appendChild(st);
+  const row = document.createElement("div"); row.className = "flex flex-wrap gap-2 mt-2";
+  row.appendChild(mkBtn("📲 ثبّت التطبيق على جهازك", "btn-gold", async () => {
+    if (installEv) { installEv.prompt(); try { await installEv.userChoice; } catch (_) {} installEv = null; }
+    else toast("من قايمة المتصفح اختار 'إضافة إلى الشاشة الرئيسية' أو 'تثبيت التطبيق'", 7000);
+  }));
+  row.appendChild(mkBtn("🔄 حدّث النسخة المحفوظة", "btn-gray", async () => {
+    try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.update())); toast("اتحدّثت. افتح الموقع مرة تانية وإنت متصل."); } catch (_) { toast("مقدرتش أحدّث"); }
+  }));
+  c.appendChild(row); body.appendChild(c);
+}
 function extrasMore(body, tog, sel, h, o) {
   h("🎨 تخصيص إضافي");
   sel("لون التمييز", "accent", [["", "الذهبي (افتراضي)"], ["#38bdf8", "أزرق"], ["#34d399", "أخضر"], ["#f472b6", "وردي"], ["#a78bfa", "بنفسجي"], ["#fb923c", "برتقالي"], ["#f87171", "أحمر"]]);
@@ -3536,6 +3560,7 @@ setTimeout(() => {
   const nextAt = (lv) => (lv + 1) * (lv + 1) * 30;
   function addXp(n, why) { if (!n) return; const f = F(); f.xp += n; save(f); toast("⭐ +" + n + " نقطة" + (why ? " — " + why : "")); refreshChip(); }
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  window.__fun = { addXp, F, today };
   const timers = []; const clearTimers = () => { while (timers.length) { const t = timers.pop(); clearInterval(t); clearTimeout(t); } };
 
   // ---- سلسلة الدخول اليومية ----
@@ -3732,6 +3757,552 @@ setTimeout(() => {
   // دخول يومي تلقائي بعد تحميل الموقع
   setTimeout(() => { if (currentUserDoc) { const before = F().last; checkin(false); if (before !== F().last) refreshChip(); } }, 4000);
 })();
+/* ---- محرك الشطرنج: حركات قانونية كاملة (تبييت، أنباساون، ترقية، كش/مات، تعادل) + ذكاء اصطناعي ---- */
+const CHESS = (() => {
+  const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
+  const NM = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]], KM = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+  const col = (p) => (p ? (p === p.toUpperCase() ? "w" : "b") : "");
+  function init() {
+    const b = [];
+    for (const row of START.split("/")) for (const ch of row) { if (/\d/.test(ch)) for (let k = 0; k < +ch; k++) b.push(""); else b.push(ch); }
+    return { b, t: "w", c: { K: 1, Q: 1, k: 1, q: 1 }, ep: -1, hm: 0, fm: 1 };
+  }
+  function attacked(b, sq, by) {
+    const r = sq >> 3, c = sq & 7;
+    const pr = by === "w" ? r + 1 : r - 1, pp = by === "w" ? "P" : "p";
+    if (pr >= 0 && pr < 8) for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < 8 && b[pr * 8 + cc] === pp) return true; }
+    const kn = by === "w" ? "N" : "n", ki = by === "w" ? "K" : "k", bi = by === "w" ? "B" : "b", ro = by === "w" ? "R" : "r", qu = by === "w" ? "Q" : "q";
+    for (const [dr, dc] of NM) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === kn) return true; }
+    for (const [dr, dc] of KM) {
+      let rr = r + dr, cc = c + dc;
+      if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === ki) return true;
+      const diag = dr !== 0 && dc !== 0;
+      while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { const p = b[rr * 8 + cc]; if (p) { if (p === qu || (diag && p === bi) || (!diag && p === ro)) return true; break; } rr += dr; cc += dc; }
+    }
+    return false;
+  }
+  function pseudo(s) {
+    const b = s.b, me = s.t, opp = me === "w" ? "b" : "w", out = [];
+    for (let i = 0; i < 64; i++) {
+      const p = b[i]; if (!p || col(p) !== me) continue;
+      const r = i >> 3, c = i & 7, u = p.toUpperCase();
+      if (u === "P") {
+        const d = me === "w" ? -1 : 1, start = me === "w" ? 6 : 1, last = me === "w" ? 0 : 7, r1 = r + d;
+        const add = (to, cap) => { if ((to >> 3) === last) for (const pr of ["q", "r", "b", "n"]) out.push({ f: i, t: to, p: pr, x: cap }); else out.push({ f: i, t: to, x: cap }); };
+        if (r1 >= 0 && r1 < 8) {
+          if (!b[r1 * 8 + c]) { add(r1 * 8 + c, 0); if (r === start && !b[(r + 2 * d) * 8 + c]) out.push({ f: i, t: (r + 2 * d) * 8 + c }); }
+          for (const dc of [-1, 1]) { const cc = c + dc; if (cc < 0 || cc > 7) continue; const to = r1 * 8 + cc; if (b[to] && col(b[to]) === opp) add(to, 1); else if (to === s.ep) out.push({ f: i, t: to, e: 1, x: 1 }); }
+        }
+      } else if (u === "N" || u === "K") {
+        for (const [dr, dc] of (u === "N" ? NM : KM)) { const rr = r + dr, cc = c + dc; if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue; const q = b[rr * 8 + cc]; if (!q || col(q) === opp) out.push({ f: i, t: rr * 8 + cc, x: q ? 1 : 0 }); }
+        if (u === "K") {
+          if (me === "w" && i === 60 && !attacked(b, 60, opp)) {
+            if (s.c.K && !b[61] && !b[62] && b[63] === "R" && !attacked(b, 61, opp) && !attacked(b, 62, opp)) out.push({ f: 60, t: 62, ca: 1 });
+            if (s.c.Q && !b[59] && !b[58] && !b[57] && b[56] === "R" && !attacked(b, 59, opp) && !attacked(b, 58, opp)) out.push({ f: 60, t: 58, ca: 1 });
+          }
+          if (me === "b" && i === 4 && !attacked(b, 4, opp)) {
+            if (s.c.k && !b[5] && !b[6] && b[7] === "r" && !attacked(b, 5, opp) && !attacked(b, 6, opp)) out.push({ f: 4, t: 6, ca: 1 });
+            if (s.c.q && !b[3] && !b[2] && !b[1] && b[0] === "r" && !attacked(b, 3, opp) && !attacked(b, 2, opp)) out.push({ f: 4, t: 2, ca: 1 });
+          }
+        }
+      } else {
+        for (const [dr, dc] of KM) {
+          const diag = dr !== 0 && dc !== 0;
+          if (u === "B" && !diag) continue; if (u === "R" && diag) continue;
+          let rr = r + dr, cc = c + dc;
+          while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { const q = b[rr * 8 + cc]; if (!q) out.push({ f: i, t: rr * 8 + cc, x: 0 }); else { if (col(q) === opp) out.push({ f: i, t: rr * 8 + cc, x: 1 }); break; } rr += dr; cc += dc; }
+        }
+      }
+    }
+    return out;
+  }
+  function make(s, m) {
+    const b = s.b.slice(), p = b[m.f], me = s.t;
+    b[m.f] = ""; let hm = s.hm + 1; if (s.b[m.t] || p.toUpperCase() === "P") hm = 0;
+    if (m.e) b[me === "w" ? m.t + 8 : m.t - 8] = "";
+    b[m.t] = m.p ? (me === "w" ? m.p.toUpperCase() : m.p) : p;
+    if (m.ca) { if (m.t === 62) { b[63] = ""; b[61] = "R"; } else if (m.t === 58) { b[56] = ""; b[59] = "R"; } else if (m.t === 6) { b[7] = ""; b[5] = "r"; } else if (m.t === 2) { b[0] = ""; b[3] = "r"; } }
+    const c = Object.assign({}, s.c);
+    if (p === "K") { c.K = 0; c.Q = 0; } if (p === "k") { c.k = 0; c.q = 0; }
+    for (const q of [m.f, m.t]) { if (q === 63) c.K = 0; if (q === 56) c.Q = 0; if (q === 7) c.k = 0; if (q === 0) c.q = 0; }
+    const ep = p.toUpperCase() === "P" && Math.abs(m.t - m.f) === 16 ? (m.f + m.t) >> 1 : -1;
+    return { b, t: me === "w" ? "b" : "w", c, ep, hm, fm: s.fm + (me === "b" ? 1 : 0) };
+  }
+  const kingSq = (s, color) => s.b.indexOf(color === "w" ? "K" : "k");
+  const inCheck = (s, color) => { const k = kingSq(s, color); return k >= 0 && attacked(s.b, k, color === "w" ? "b" : "w"); };
+  function legal(s) { return pseudo(s).filter((m) => { const n = make(s, m); return !inCheck(n, s.t); }); }
+  function insufficient(s) {
+    const ps = s.b.filter((x) => x && x.toUpperCase() !== "K");
+    if (!ps.length) return true;
+    if (ps.length === 1 && /[nbNB]/.test(ps[0])) return true;
+    if (ps.every((x) => /[bB]/.test(x))) { const sq = []; s.b.forEach((x, i) => { if (/[bB]/.test(x)) sq.push(((i >> 3) + (i & 7)) & 1); }); return sq.every((v) => v === sq[0]); }
+    return false;
+  }
+  // حالة: {over, result:'w'|'b'|'d', why}
+  function status(s, repCount) {
+    const ms = legal(s);
+    if (!ms.length) return inCheck(s, s.t) ? { over: 1, result: s.t === "w" ? "b" : "w", why: "كش مات" } : { over: 1, result: "d", why: "ستالميت (تعادل)" };
+    if (insufficient(s)) return { over: 1, result: "d", why: "تعادل: مفيش قطع كفاية" };
+    if (s.hm >= 100) return { over: 1, result: "d", why: "تعادل: قاعدة الـ50 حركة" };
+    if (repCount >= 3) return { over: 1, result: "d", why: "تعادل: تكرار الوضع 3 مرات" };
+    return { over: 0, check: inCheck(s, s.t) };
+  }
+  const SQ = (i) => "abcdefgh"[i & 7] + (8 - (i >> 3));
+  const toStr = (m) => SQ(m.f) + SQ(m.t) + (m.p || "");
+  const fromSq = (n) => (8 - +n[1]) * 8 + "abcdefgh".indexOf(n[0]);
+  function parse(s, str) { const f = fromSq(str.slice(0, 2)), t = fromSq(str.slice(2, 4)), p = str[4] || ""; return legal(s).find((m) => m.f === f && m.t === t && (m.p || "") === p) || null; }
+  const posKey = (s) => s.b.join(",") + s.t + (s.c.K ? "K" : "") + (s.c.Q ? "Q" : "") + (s.c.k ? "k" : "") + (s.c.q ? "q" : "") + s.ep;
+  // إعادة لعب قايمة حركات: يرجع {states, keys, bad}
+  function replay(moves) {
+    let s = init(); const states = [s], seen = {}; seen[posKey(s)] = 1; let rep = 1;
+    for (let i = 0; i < moves.length; i++) {
+      const m = parse(s, moves[i]); if (!m) return { states, bad: i, rep };
+      s = make(s, m); states.push(s); const k = posKey(s); seen[k] = (seen[k] || 0) + 1; rep = seen[k];
+    }
+    return { states, bad: -1, rep };
+  }
+  // ---- ذكاء اصطناعي ----
+  const VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+  function evalW(s) {
+    let sc = 0;
+    for (let i = 0; i < 64; i++) {
+      const p = s.b[i]; if (!p) continue; const u = p.toLowerCase(), w = p === p.toUpperCase(), r = i >> 3, c = i & 7;
+      let v = VAL[u];
+      const cen = 3.5 - Math.max(Math.abs(r - 3.5), Math.abs(c - 3.5)) + 0.5; // 0.5..3.5 (مركز أعلى)
+      if (u === "n" || u === "b") v += cen * 8;
+      else if (u === "p") v += (w ? 6 - r : r - 1) * 6 + (c > 1 && c < 6 ? cen * 2 : 0);
+      else if (u === "q") v += cen * 2;
+      else if (u === "k") v += (w ? (r === 7 ? 10 : 0) : (r === 0 ? 10 : 0));
+      sc += w ? v : -v;
+    }
+    return sc;
+  }
+  function order(s, ms) { return ms.map((m) => ({ m, k: (m.x ? 10 + (VAL[(s.b[m.t] || "p").toLowerCase()] || 100) / 100 : 0) + (m.p ? 8 : 0) })).sort((a, z) => z.k - a.k).map((o) => o.m); }
+  function negamax(s, d, a, b, ply) {
+    const ms = legal(s);
+    if (!ms.length) return inCheck(s, s.t) ? -100000 + ply : 0;
+    if (d === 0) { const e = evalW(s); return s.t === "w" ? e : -e; }
+    let best = -Infinity;
+    for (const m of order(s, ms)) { const v = -negamax(make(s, m), d - 1, -b, -a, ply + 1); if (v > best) best = v; if (v > a) a = v; if (a >= b) break; }
+    return best;
+  }
+  function aiMove(s, level) {
+    const ms = legal(s); if (!ms.length) return null;
+    if (level <= 1) return ms[Math.floor(Math.random() * ms.length)];
+    const depth = level === 2 ? 1 : level === 3 ? 2 : 3, noise = level === 2 ? 40 : level === 3 ? 12 : 3;
+    let best = null, bv = -Infinity;
+    for (const m of order(s, ms)) { const v = -negamax(make(s, m), depth - 1, -Infinity, Infinity, 1) + Math.random() * noise; if (v > bv) { bv = v; best = m; } }
+    return best;
+  }
+  return { init, legal, make, inCheck, kingSq, status, replay, parse, toStr, aiMove, col, SQ, posKey };
+})();
+
+
+/* ================= 🏟 الساحة: شطرنج (ضد الكمبيوتر وأونلاين) + زجاجة حقيقة/تحدي + عجلة الحظ + لوحة الترتيب ================= */
+(function () {
+  const C = CHESS;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const FUN = () => window.__fun;
+  const rnd = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  const rndf = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const GL = { K: "♚︎", Q: "♛︎", R: "♜︎", B: "♝︎", N: "♞︎", P: "♟︎" };
+  const TITLES = [[0, "🪖 بيدق"], [100, "🐴 فارس"], [300, "🐘 فيل"], [500, "🏰 قلعة"], [700, "👸 وزير"], [900, "👑 ملك"], [1100, "🎖 أستاذ كبير"], [1300, "🌟 أسطورة"]];
+  const titleOf = (r) => { let t = TITLES[0][1]; TITLES.forEach(([m, n]) => { if (r >= m) t = n; }); return t; };
+  const AI_NAMES = ["", "🟢 مبتدئ", "🟡 متوسط", "🟠 قوي", "🔴 خبير"];
+  const weekId = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const w1 = new Date(d.getFullYear(), 0, 4); return d.getFullYear() + "-W" + String(1 + Math.round(((d - w1) / 864e5 - 3 + ((w1.getDay() + 6) % 7)) / 7)).padStart(2, "0"); };
+  const CS = () => Object.assign({ beat: {}, ai: { w: 0, l: 0, d: 0 }, rated: [] }, lsGet("venom_chess", {}));
+  const saveCS = (c) => lsSet("venom_chess", c);
+
+  // ---------- ستايل فخم ----------
+  const st = document.createElement("style");
+  st.textContent = `
+  .chs-frame{padding:11px;border-radius:20px;background:linear-gradient(145deg,#f7dc86,#b8862b 45%,#6b4a12);box-shadow:0 12px 34px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.28);width:min(94vw,31rem);margin:0 auto}
+  .chs-grid{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:9px;overflow:hidden;box-shadow:0 0 0 3px #3b2a0a;direction:ltr;position:relative}
+  .chs-sq{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:calc(min(94vw,31rem)/8*.74);line-height:1;user-select:none;-webkit-user-select:none}
+  .chs-sq.l{background:linear-gradient(135deg,#f6e7c4,#e8d29f)}.chs-sq.d{background:linear-gradient(135deg,#ab7c4b,#8a5d33)}
+  .chs-sq.lm{box-shadow:inset 0 0 0 100px rgba(255,214,74,.42)}.chs-sq.sel{box-shadow:inset 0 0 0 4px #ffd54a,inset 0 0 0 100px rgba(255,214,74,.3)}
+  .chs-sq.chk{background:radial-gradient(circle,#ff3b30 0,rgba(255,59,48,.25) 72%)}
+  .chs-p{z-index:1;transition:transform .12s}.chs-sq:hover .chs-p{transform:scale(1.06)}
+  .chs-p.w{color:#fff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 3px 5px rgba(0,0,0,.5)}
+  .chs-p.b{color:#17120c;text-shadow:0 0 1px rgba(255,255,255,.4),0 2px 4px rgba(0,0,0,.45)}
+  .chs-dot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.28);z-index:2;pointer-events:none}
+  .chs-dot.cap{width:88%;height:88%;background:transparent;border:5px solid rgba(0,0,0,.3)}
+  .chs-co{position:absolute;font:700 10px sans-serif;opacity:.55;z-index:0}
+  .chs-pr{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;gap:8px;z-index:5}
+  .chs-pr button{font-size:calc(min(94vw,31rem)/8*.8);background:#f6e7c4;border-radius:12px;width:18%;aspect-ratio:1;color:#17120c;line-height:1}
+  .chs-plate{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#1c1917,#292524);border:1px solid #57481f;border-radius:12px;padding:6px 10px;margin:8px auto;width:min(94vw,31rem)}
+  .chs-plate.turn{border-color:#ffd54a;box-shadow:0 0 12px rgba(255,213,74,.35)}
+  .chs-cap{font-size:15px;letter-spacing:-2px;min-height:18px;opacity:.9;direction:ltr}
+  .chs-moves{max-height:6.5rem;overflow-y:auto;font-size:12px;color:#a8a29e;direction:ltr;line-height:1.9;display:flex;flex-wrap:wrap;gap:2px 10px}
+  .bt-ring{position:relative;width:min(88vw,19rem);aspect-ratio:1;margin:12px auto;border-radius:50%;background:radial-gradient(circle,#292524 0,#1c1917 60%,#0c0a09 100%);border:3px solid #b8862b;box-shadow:0 0 24px rgba(184,134,43,.35)}
+  .bt-pl{position:absolute;transform:translate(-50%,-50%);font-size:11px;background:#44403c;border-radius:999px;padding:3px 9px;white-space:nowrap;max-width:7rem;overflow:hidden;text-overflow:ellipsis}
+  .bt-pl.hit{background:#ffd54a;color:#000;font-weight:700;box-shadow:0 0 14px #ffd54a}
+  .bt-bottle{position:absolute;left:50%;top:50%;width:0;height:0}.bt-bottle span{position:absolute;left:-17px;top:-52px;width:34px;height:104px;display:block;transform-origin:50% 50%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+  .wh-wrap{position:relative;width:min(80vw,17rem);aspect-ratio:1;margin:14px auto}
+  .wh{width:100%;height:100%;border-radius:50%;border:5px solid #b8862b;position:relative;box-shadow:0 0 22px rgba(184,134,43,.45);transition:transform 5s cubic-bezier(.12,.7,.1,1)}
+  .wh-l{position:absolute;left:50%;top:50%;transform-origin:0 0;font-size:12px;font-weight:700;color:#111;white-space:nowrap}
+  .wh-ptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:26px;z-index:3;filter:drop-shadow(0 2px 3px #000)}
+  `;
+  document.head.appendChild(st);
+
+  // ---------- لوحة الشطرنج ----------
+  function mountBoard(host, o) {
+    host.innerHTML = "";
+    const frame = el("div", "chs-frame"), grid = el("div", "chs-grid"); frame.appendChild(grid); host.appendChild(frame);
+    let S = null, last = null, flip = false, sel = -1, moves = [];
+    function draw() {
+      grid.innerHTML = ""; if (!S) return;
+      const ck = C.inCheck(S, S.t) ? C.kingSq(S, S.t) : -1;
+      for (let vr = 0; vr < 8; vr++) for (let vc = 0; vc < 8; vc++) {
+        const r = flip ? 7 - vr : vr, c = flip ? 7 - vc : vc, i = r * 8 + c, p = S.b[i];
+        const sq = el("div", "chs-sq " + (((r + c) & 1) ? "d" : "l") + (i === sel ? " sel" : "") + (last && (i === last.f || i === last.t) ? " lm" : "") + (i === ck ? " chk" : ""));
+        if (p) sq.appendChild(el("span", "chs-p " + (C.col(p) === "w" ? "w" : "b"), GL[p.toUpperCase()]));
+        const mv = sel >= 0 ? moves.filter((m) => m.t === i) : [];
+        if (mv.length) sq.appendChild(el("i", "chs-dot" + (p || mv[0].e ? " cap" : "")));
+        if (vc === 0) { const l = el("span", "chs-co", String(8 - r)); l.style.cssText = "top:2px;left:3px;color:" + (((r + c) & 1) ? "#f6e7c4" : "#8a5d33"); sq.appendChild(l); }
+        if (vr === 7) { const l = el("span", "chs-co", "abcdefgh"[c]); l.style.cssText = "bottom:1px;right:3px;color:" + (((r + c) & 1) ? "#f6e7c4" : "#8a5d33"); sq.appendChild(l); }
+        sq.onclick = () => click(i);
+        grid.appendChild(sq);
+      }
+    }
+    function click(i) {
+      if (!S || !o.canMove(S)) return;
+      const p = S.b[i];
+      if (sel >= 0) { const cand = moves.filter((m) => m.t === i); if (cand.length) { if (cand[0].p) return promo(cand); return fire(cand[0]); } }
+      if (p && C.col(p) === S.t) { sel = i; moves = C.legal(S).filter((m) => m.f === i); } else { sel = -1; moves = []; }
+      draw();
+    }
+    function fire(m) { sel = -1; moves = []; draw(); o.onMove(m); }
+    function promo(cand) {
+      const ov = el("div", "chs-pr");
+      ["q", "r", "b", "n"].forEach((k) => { const b = el("button", "", GL[k.toUpperCase()]); b.onclick = () => { ov.remove(); fire(cand.find((m) => m.p === k)); }; ov.appendChild(b); });
+      grid.appendChild(ov);
+    }
+    return { set(state, lastMove, f) { S = state; last = lastMove; flip = !!f; sel = -1; moves = []; draw(); } };
+  }
+  const START_CNT = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
+  function capturedOf(S) { // القطع اللي اتاخدت: {w: [قطع سودا اتاخدت], b: [قطع بيضا اتاخدت]}
+    const cnt = {}; S.b.forEach((p) => { if (p) cnt[p] = (cnt[p] || 0) + 1; });
+    const out = { w: [], b: [] }, order = ["Q", "R", "B", "N", "P"];
+    order.forEach((u) => { for (let k = (cnt[u.toLowerCase()] || 0); k < START_CNT[u]; k++) out.w.push(GL[u]); for (let k = (cnt[u] || 0); k < START_CNT[u]; k++) out.b.push(GL[u]); });
+    return out;
+  }
+  function moveText(states, moves) { return moves.slice(0, Math.max(0, states.length - 1)).map((mv, i) => { const f = C.parse(states[i], mv); const p = states[i].b[f ? f.f : 0]; return (i % 2 === 0 ? (Math.floor(i / 2) + 1) + ". " : "") + (p ? GL[p.toUpperCase()] : "") + mv.slice(0, 2) + (f && f.x ? "×" : "–") + mv.slice(2); }); }
+  const plate = (name, sub, turn) => { const d = el("div", "chs-plate" + (turn ? " turn" : "")); const n = el("div", "flex-1 min-w-0"); n.appendChild(el("div", "text-sm font-bold truncate", name)); n.appendChild(el("div", "text-[11px] text-zinc-400", sub || "")); d.appendChild(n); const c = el("div", "chs-cap"); d.appendChild(c); d._cap = c; return d; };
+
+  // ---------- شطرنج ضد الكمبيوتر ----------
+  function aiGame(host, level, myColor) {
+    host.innerHTML = "";
+    let moves = [], over = false, thinking = false, busy = 0;
+    const top = plate("🤖 الكمبيوتر — " + AI_NAMES[level], "مستوى " + level + " من 4", false), bm = el("div"), bot = plate("أنت", "", false), info = el("div", "text-center text-sm my-2 min-h-[1.5rem]"), mv = el("div", "chs-moves my-2"), ctl = el("div", "flex flex-wrap gap-2 justify-center");
+    host.appendChild(top); host.appendChild(bm); host.appendChild(bot); host.appendChild(info); host.appendChild(ctl); host.appendChild(mv);
+    const board = mountBoard(bm, { canMove: (S) => !over && !thinking && S.t === myColor, onMove: (m) => play(m) });
+    function refresh() {
+      const rp = C.replay(moves), S = rp.states[rp.states.length - 1], stt = C.status(S, rp.rep);
+      const lastM = moves.length ? C.parse(rp.states[rp.states.length - 2], moves[moves.length - 1]) : null;
+      board.set(S, lastM, myColor === "b");
+      const cp = capturedOf(S); top._cap.textContent = (myColor === "w" ? cp.b : cp.w).join(""); bot._cap.textContent = (myColor === "w" ? cp.w : cp.b).join("");
+      top.classList.toggle("turn", !over && S.t !== myColor); bot.classList.toggle("turn", !over && S.t === myColor);
+      mv.innerHTML = ""; moveText(rp.states, moves).forEach((t) => mv.appendChild(el("span", "", t))); mv.scrollTop = mv.scrollHeight;
+      if (stt.over) { finish(stt); } else info.textContent = thinking ? "🤔 الكمبيوتر بيفكر..." : S.t === myColor ? (stt.check ? "⚠ كش! دورك" : "دورك") : "دور الكمبيوتر";
+      return { S, stt };
+    }
+    function finish(stt) {
+      if (over) return; over = true;
+      const win = stt.result === myColor, draw = stt.result === "d";
+      info.textContent = (win ? "🎉 كسبت! " : draw ? "🤝 تعادل. " : "الكمبيوتر كسب 😅 ") + stt.why;
+      const cs = CS(); if (win) { cs.ai.w++; cs.beat[level] = (cs.beat[level] || 0) + 1; } else if (draw) cs.ai.d++; else cs.ai.l++; saveCS(cs);
+      FUN() && FUN().addXp(win ? level * 8 + 4 : draw ? level * 3 : 1, win ? "فوز على الكمبيوتر" : "");
+      ctl.innerHTML = ""; ctl.appendChild(mkBtn("🔄 لعبة جديدة", "btn-gold", () => renderChess(host.parentNode.parentNode ? host : host)));
+    }
+    function play(m) { moves.push(C.toStr(m)); const r = refresh(); if (!r.stt.over) aiTurn(); }
+    function aiTurn() {
+      const rp = C.replay(moves), S = rp.states[rp.states.length - 1]; if (S.t === myColor || over) return;
+      thinking = true; info.textContent = "🤔 الكمبيوتر بيفكر...";
+      setTimeout(() => { if (over) return; const m = C.aiMove(S, level); thinking = false; if (m) { moves.push(C.toStr(m)); } refresh(); }, 250);
+    }
+    ctl.appendChild(mkBtn("↩ تراجع", "btn-gray", () => { if (over || thinking || !moves.length) return; const rp = C.replay(moves); moves.pop(); if (C.replay(moves).states.slice(-1)[0].t !== myColor && moves.length) moves.pop(); refresh(); aiTurn(); }));
+    ctl.appendChild(mkBtn("🏳 استسلام", "btn-red", () => { if (!over && confirm("تستسلم؟")) finish({ result: myColor === "w" ? "b" : "w", why: "استسلام" }); }));
+    ctl.appendChild(mkBtn("✕ خروج", "btn-gray", () => renderChess(host)));
+    refresh(); if (myColor === "b") aiTurn();
+  }
+
+  // ---------- إدارة اللوحة (الترتيب) ----------
+  let boardCache = {}, myBoard = null;
+  async function syncBoard(extra) {
+    if (!currentUserDoc || !FUN()) return myBoard;
+    const ref = doc(db, "leaderboard", myUid());
+    let snap; try { snap = await getDoc(ref); } catch (e) { return myBoard; }
+    const f = FUN().F(), wk = weekId(), g = currentUserDoc.gender || "", name = currentUserDoc.name;
+    let old = snap.exists() ? snap.data() : null;
+    try {
+      if (!old) {
+        const xp0 = Math.min(f.xp, 3000);
+        old = { name, g, xp: xp0, wk, wkXp: 0, rating: 0, cw: 0, cl: 0, cd: 0 };
+        await setDoc(ref, Object.assign({}, old, { updatedAt: serverTimestamp() }));
+      }
+      const newXp = Math.max(old.xp, Math.min(f.xp, old.xp + 2000)), gain = newXp - old.xp;
+      const ex = extra || {};
+      const nb = {
+        name, g, xp: newXp, wk, wkXp: Math.min(newXp, (old.wk === wk ? (old.wkXp || 0) : 0) + gain),
+        rating: Math.max(0, Math.min(3000, old.rating + (ex.dr || 0))), cw: old.cw + (ex.w ? 1 : 0), cl: old.cl + (ex.l ? 1 : 0), cd: old.cd + (ex.d ? 1 : 0),
+      };
+      const changed = Object.keys(nb).some((k) => nb[k] !== old[k]);
+      if (changed) await updateDoc(ref, Object.assign({}, nb, { updatedAt: serverTimestamp() }));
+      myBoard = Object.assign({}, snap.exists() ? snap.data() : old, nb); boardCache[myUid()] = myBoard;
+    } catch (e) { console.warn("syncBoard", e.code || e.message); }
+    return myBoard;
+  }
+  async function boardOf(uid) { if (boardCache[uid]) return boardCache[uid]; try { const s = await getDoc(doc(db, "leaderboard", uid)); if (s.exists()) boardCache[uid] = s.data(); } catch (_) {} return boardCache[uid] || null; }
+  async function processResult(g, gid) {
+    const me = myUid(); if (!g || g.status !== "finished" || (g.white !== me && g.black !== me) || (g.moves || []).length < 6) return;
+    const cs = CS(); if (cs.rated.includes(gid)) return;
+    cs.rated.push(gid); cs.rated = cs.rated.slice(-300); saveCS(cs);
+    const mine = g.white === me ? "w" : "b", opp = mine === "w" ? g.black : g.white;
+    const ob = await boardOf(opp), me0 = await syncBoard(), my = (me0 && me0.rating) || 0, or = (ob && ob.rating) || 0;
+    const score = g.result === "d" ? 0.5 : g.result === mine ? 1 : 0, exp = 1 / (1 + Math.pow(10, (or - my) / 400));
+    const dr = Math.max(-40, Math.min(40, Math.round(32 * (score - exp))));
+    await syncBoard({ dr, w: score === 1, l: score === 0, d: score === 0.5 });
+    FUN().addXp(score === 1 ? 25 : score === 0.5 ? 10 : 5, "شطرنج أونلاين");
+    toast((dr >= 0 ? "📈 +" : "📉 ") + dr + " تصنيف (" + (my + dr) + ")", 5000);
+  }
+
+  // ---------- شطرنج أونلاين ----------
+  let cleanup = [];
+  const runCleanup = () => { while (cleanup.length) { try { const f = cleanup.pop(); typeof f === "function" ? f() : clearInterval(f); } catch (_) {} } };
+  function onlineGame(host, gid) {
+    host.innerHTML = ""; const me = myUid();
+    const top = plate("...", "", false), bm = el("div"), bot = plate("...", "", false), info = el("div", "text-center text-sm my-2 min-h-[1.5rem]"), ctl = el("div", "flex flex-wrap gap-2 justify-center"), mv = el("div", "chs-moves my-2");
+    host.appendChild(top); host.appendChild(bm); host.appendChild(bot); host.appendChild(info); host.appendChild(ctl); host.appendChild(mv);
+    let G = null, S = null, mine = "";
+    const board = mountBoard(bm, { canMove: (s) => G && G.status === "active" && mine && s.t === mine, onMove: (m) => send(m) });
+    const label = async (uid, el2, nm) => { const b = uid ? await boardOf(uid) : null; el2.querySelector(".text-\\[11px\\]").textContent = b ? titleOf(b.rating) + " · " + b.rating : ""; };
+    function send(m) {
+      const nm = G.moves.concat([C.toStr(m)]), rp = C.replay(nm), ns = rp.states[rp.states.length - 1], stt = C.status(ns, rp.rep);
+      const p = { moves: nm, turn: ns.t, updatedAt: serverTimestamp(), drawOffer: "" };
+      if (stt.over) { p.status = "finished"; p.result = stt.result; }
+      updateDoc(doc(db, "games", gid), p).catch(showErr);
+    }
+    const act = (p) => updateDoc(doc(db, "games", gid), Object.assign({ updatedAt: serverTimestamp() }, p)).catch(showErr);
+    function render() {
+      const rp = C.replay(G.moves); S = rp.states[rp.states.length - 1]; mine = G.white === me ? "w" : G.black === me ? "b" : "";
+      const flip = mine === "b", lastM = G.moves.length ? C.parse(rp.states[rp.states.length - 2] || rp.states[0], G.moves[G.moves.length - 1]) : null;
+      board.set(S, rp.bad >= 0 ? null : lastM, flip);
+      const wn = G.whiteName || "⏳ بانتظار خصم", bn = G.blackName || "⏳ بانتظار خصم", topC = flip ? "w" : "b";
+      top.querySelector(".font-bold").textContent = (topC === "w" ? "⚪ " + wn : "⚫ " + bn); bot.querySelector(".font-bold").textContent = (topC === "w" ? "⚫ " + bn : "⚪ " + wn) + (mine ? " (أنت)" : "");
+      label(topC === "w" ? G.white : G.black, top); label(topC === "w" ? G.black : G.white, bot);
+      const cp = capturedOf(S); top._cap.textContent = (topC === "b" ? cp.w : cp.b).join(""); bot._cap.textContent = (topC === "b" ? cp.b : cp.w).join("");
+      top.classList.toggle("turn", G.status === "active" && S.t === topC); bot.classList.toggle("turn", G.status === "active" && S.t !== topC);
+      mv.innerHTML = ""; moveText(rp.states, G.moves).forEach((t) => mv.appendChild(el("span", "", t))); mv.scrollTop = mv.scrollHeight;
+      ctl.innerHTML = "";
+      const stt = C.status(S, rp.rep);
+      if (rp.bad >= 0) info.textContent = "⚠ فيه حركة غير قانونية في اللعبة دي (غالبًا غش). اطلع من اللعبة.";
+      else if (G.status === "waiting") { info.textContent = G.invited ? "⏳ مستني " + nameOf(G.invited) + " يقبل التحدي..." : "⏳ التحدي مفتوح، مستني حد يقبله..."; if (G.white === me) ctl.appendChild(mkBtn("إلغاء التحدي", "btn-red", () => { deleteDoc(doc(db, "games", gid)).then(() => renderChess(host)).catch(showErr); })); }
+      else if (G.status === "finished") {
+        const w = G.result; let why = stt.over ? stt.why : (w === "d" ? "تعادل بالاتفاق" : "استسلام " + (w === "w" ? "الأسود" : "الأبيض"));
+        info.textContent = (w === "d" ? "🤝 " : mine ? (w === mine ? "🎉 كسبت! " : "خسرت 😅 ") : (w === "w" ? "⚪ الأبيض كسب. " : "⚫ الأسود كسب. ")) + why;
+        processResult(G, gid);
+      } else {
+        info.textContent = !mine ? "👁 مشاهدة — دور " + (S.t === "w" ? "الأبيض" : "الأسود") : S.t === mine ? (stt.check ? "⚠ كش! دورك" : "دورك") : "دور خصمك...";
+        if (mine) {
+          ctl.appendChild(mkBtn("🏳 استسلام", "btn-red", () => { if (confirm("تستسلم؟")) act({ status: "finished", result: mine === "w" ? "b" : "w" }); }));
+          if (G.drawOffer && G.drawOffer !== me) { ctl.appendChild(mkBtn("🤝 قبول التعادل", "btn-green", () => act({ status: "finished", result: "d", drawOffer: "" }))); ctl.appendChild(mkBtn("رفض", "btn-gray", () => act({ drawOffer: "" }))); }
+          else if (G.drawOffer === me) ctl.appendChild(mkBtn("سحب عرض التعادل", "btn-gray", () => act({ drawOffer: "" })));
+          else if (G.moves.length >= 2) ctl.appendChild(mkBtn("🤝 عرض تعادل", "btn-gray", () => act({ drawOffer: me })));
+        }
+      }
+      ctl.appendChild(mkBtn("➜ للّوبي", "btn-gray", () => renderChess(host)));
+    }
+    const unsub = onSnapshot(doc(db, "games", gid), (s) => { if (!s.exists()) { info.textContent = "اللعبة اتمسحت."; return; } G = Object.assign({ moves: [] }, s.data()); render(); }, (e) => { info.textContent = "مقدرتش أفتح اللعبة: " + (e.code || e.message); });
+    cleanup.push(unsub);
+  }
+  async function createGame(host, invited) {
+    const g = currentUserDoc.gender || "";
+    try {
+      const ref = await addDoc(collection(db, "games"), { white: myUid(), black: "", whiteName: currentUserDoc.name, blackName: "", g, status: "waiting", moves: [], turn: "w", result: "", drawOffer: "", invited: invited || "", createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      onlineGame(host, ref.id);
+    } catch (e) { showErr(e); }
+  }
+  function memberPicker(host) {
+    host.innerHTML = "";
+    host.appendChild(el("div", "font-bold mb-2", "🎯 اختار عضو تتحداه"));
+    const inp = el("input", "inp mb-2"); inp.placeholder = "ابحث بالاسم..."; const list = el("div", "space-y-1");
+    const draw = () => { list.innerHTML = ""; const q = normalize(inp.value.trim()); const mg = currentUserDoc.gender;
+      Object.entries(directory).filter(([u, d]) => u !== myUid() && d.name && (!q || normalize(d.name || "").includes(q))).slice(0, 30).forEach(([u, d]) => { const b = el("button", "w-full text-right bg-zinc-800 hover:bg-zinc-700 rounded-lg px-3 py-2 text-sm", d.name); b.onclick = () => createGame(host, u); list.appendChild(b); });
+      if (!list.children.length) list.appendChild(el("div", "text-sm text-zinc-500", "مفيش أعضاء مطابقين."));
+    };
+    inp.oninput = draw; host.appendChild(inp); host.appendChild(list); host.appendChild(mkBtn("➜ رجوع", "btn-gray mt-3", () => renderChess(host))); draw();
+  }
+  function lobby(host) {
+    runCleanup(); host.innerHTML = "";
+    if (!navigator.onLine) { host.appendChild(el("div", "text-sm text-amber-400 mb-3", "📴 الشطرنج أونلاين محتاج نت. تقدر تلعب ضد الكمبيوتر وإنت أوفلاين.")); host.appendChild(mkBtn("➜ رجوع", "btn-gray", () => renderChess(host))); return; }
+    const me = myUid(), mg = currentUserDoc.gender;
+    host.appendChild(el("div", "font-bold mb-2", "🌐 شطرنج أونلاين"));
+    host.appendChild(el("div", "text-[11px] text-zinc-500 mb-3", "اللعب أونلاين مع أي عضو في الموقع. التصنيف بيتحسب لو اللعبة 6 حركات أو أكتر."));
+    const r = el("div", "flex flex-wrap gap-2 mb-3"); r.appendChild(mkBtn("➕ تحدي مفتوح", "btn-gold", () => createGame(host, ""))); r.appendChild(mkBtn("🎯 تحدّي عضو", "btn-gray", () => memberPicker(host))); r.appendChild(mkBtn("➜ رجوع", "btn-gray", () => renderChess(host))); host.appendChild(r);
+    const box = el("div"); host.appendChild(box);
+    const unsub = onSnapshot(query(collection(db, "games"), where("status", "in", ["waiting", "active"])), (snap) => {
+      const gs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => tsMs(b.updatedAt) - tsMs(a.updatedAt));
+      box.innerHTML = "";
+      const sec = (t, arr, fn) => { if (!arr.length) return; box.appendChild(el("div", "text-sm font-bold text-zinc-300 mt-3 mb-1", t)); arr.forEach((g) => { const row = el("div", "flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl p-2 mb-1"); row.appendChild(el("span", "flex-1 text-sm", "⚪ " + g.whiteName + (g.black ? "  vs  ⚫ " + g.blackName : "  (مستني خصم)"))); fn(row, g); box.appendChild(row); }); };
+      const mineG = gs.filter((g) => g.white === me || g.black === me);
+      sec("🎮 لعبك الحالي", mineG, (row, g) => row.appendChild(mkBtn("كمّل", "btn-gold", () => onlineGame(host, g.id))));
+      sec("🎯 تحديات ليك", gs.filter((g) => g.status === "waiting" && g.white !== me && g.invited === me), (row, g) => row.appendChild(mkBtn("اقبل", "btn-green", () => join(g))));
+      sec("🟢 تحديات مفتوحة", gs.filter((g) => g.status === "waiting" && g.white !== me && !g.invited), (row, g) => row.appendChild(mkBtn("العب", "btn-green", () => join(g))));
+      sec("👁 مباريات جارية", gs.filter((g) => g.status === "active" && g.white !== me && g.black !== me), (row, g) => row.appendChild(mkBtn("شاهد", "btn-gray", () => onlineGame(host, g.id))));
+      if (!box.children.length) box.appendChild(el("div", "text-sm text-zinc-500", "مفيش تحديات دلوقتي. اعمل تحدي مفتوح وانتظر حد ينضم."));
+    }, (e) => { box.textContent = "مقدرتش أحمّل اللعب: " + (e.code || e.message); });
+    cleanup.push(unsub);
+    function join(g) { updateDoc(doc(db, "games", g.id), { black: me, blackName: currentUserDoc.name, status: "active", updatedAt: serverTimestamp() }).then(() => onlineGame(host, g.id)).catch(showErr); }
+    // لعب خلص ولسه ما اتحسبش
+    (async () => { for (const side of ["white", "black"]) { try { const s = await getDocs(query(collection(db, "games"), where(side, "==", me), where("status", "==", "finished"), limit(15))); s.forEach((d) => processResult({ moves: [], ...d.data() }, d.id)); } catch (_) {} } })();
+  }
+  // ---------- تبويب الشطرنج ----------
+  function renderChess(body) {
+    runCleanup(); body.innerHTML = "";
+    const cs = CS(), mb = myBoard;
+    const c = el("div", "rounded-2xl p-4 mb-4 border border-amber-500/40"); c.style.background = "linear-gradient(135deg,#2a2112,#16120a)";
+    c.appendChild(el("div", "text-xs text-amber-300", "♟ مستواك في الشطرنج"));
+    const rt = mb ? mb.rating : 0;
+    c.appendChild(el("div", "text-2xl font-bold", titleOf(rt) + "  ·  " + rt));
+    const nx = TITLES.find(([m]) => m > rt);
+    c.appendChild(el("div", "text-[11px] text-zinc-400 mt-1", nx ? "باقي " + (nx[0] - rt) + " نقطة للقب " + nx[1] : "وصلت لأعلى لقب! 🌟"));
+    c.appendChild(el("div", "text-[12px] text-zinc-300 mt-2", "أونلاين: فوز " + (mb ? mb.cw : 0) + " · خسارة " + (mb ? mb.cl : 0) + " · تعادل " + (mb ? mb.cd : 0) + "   |   ضد الكمبيوتر: " + cs.ai.w + " فوز · " + cs.ai.l + " خسارة · " + cs.ai.d + " تعادل"));
+    body.appendChild(c);
+    const g = el("div", "grid grid-cols-1 gap-2 mb-4");
+    const b1 = el("button", "text-right rounded-xl p-3 border border-zinc-700 bg-zinc-900 hover:border-amber-400"); b1.appendChild(el("div", "font-bold", "🌐 العب أونلاين مع عضو")); b1.appendChild(el("div", "text-[11px] text-zinc-500", "تحدي مفتوح أو لعضو معيّن، وبيأثر على تصنيفك")); b1.onclick = () => lobby(body);
+    g.appendChild(b1); body.appendChild(g);
+    body.appendChild(el("div", "font-bold text-sm text-zinc-300 mb-2", "🤖 ضد الكمبيوتر"));
+    const row = el("div", "grid grid-cols-2 gap-2");
+    [1, 2, 3, 4].forEach((lv) => { const b = el("button", "text-right rounded-xl p-3 border border-zinc-700 bg-zinc-900 hover:border-amber-400"); b.appendChild(el("div", "font-bold text-sm", AI_NAMES[lv])); b.appendChild(el("div", "text-[11px] text-zinc-500", cs.beat[lv] ? "فزت " + cs.beat[lv] + " مرة ✅" : "لسه ما كسبتهوش"));
+      b.onclick = () => { const col = confirm("تلعب بالأبيض (تبدأ)؟\nموافق = أبيض ● إلغاء = أسود") ? "w" : "b"; aiGame(body, lv, col); }; row.appendChild(b); });
+    body.appendChild(row);
+    body.appendChild(el("div", "text-[11px] text-zinc-500 mt-3", "الألقاب بتتحدد بتصنيفك الأونلاين: بيدق ← فارس ← فيل ← قلعة ← وزير ← ملك ← أستاذ كبير ← أسطورة."));
+  }
+
+  // ---------- زجاجة حقيقة / تحدي ----------
+  const Q = {
+    "حقيقة 🗣": ["إيه أكتر موقف محرج حصلك قدام الناس؟", "إيه أغرب أكلة جربتها وعجبتك؟", "مين أكتر شخص بتحترمه في حياتك وليه؟", "إيه أكتر حاجة بتخاف منها؟", "إيه الصفة اللي نفسك تغيرها في نفسك؟", "لو معاك مليون جنيه النهاردة هتعمل بيهم إيه؟", "إيه أحلى ذكرى في طفولتك؟", "إيه أسوأ هدية جاتلك؟", "إيه الحاجة اللي بتأجلها دايمًا؟", "إيه أكتر حاجة بتضحكك؟", "لو هتسافر بكرة هتروح فين؟", "إيه أغرب حلم شفته؟", "لو كنت مدير الموقع ليوم واحد هتعمل إيه؟", "إيه الموهبة اللي نفسك تتعلمها؟", "إيه أكتر مادة كنت بتكرهها في المدرسة؟", "مين أول واحد بتكلمه لما يحصلك خبر حلو؟", "إيه آخر حاجة اتعلمتها؟", "إيه أكتر حاجة بتفتخر بيها في نفسك؟", "لو ينفع ترجع يوم واحد من الماضي ترجع أنهي يوم؟", "إيه اللعبة اللي عمرك ما بتزهق منها؟"],
+    "تحدي 🔥": ["قلّد صوت حيوان لمدة 10 ثواني", "قول أسماء 7 دول عربية في 10 ثواني", "قول جملة من 10 كلمات كلها تبدأ بحرف الميم", "اتكلم بالفصحى لمدة دقيقة", "ارسم حاجة بإيدك والباقي يخمنوها", "قول 5 أكلات مصرية في 5 ثواني", "قول اسمك بالعكس بسرعة", "اعمل 10 تمارين ضغط أو 20 قفزة", "احكي نكتة والباقي يقيّموها", "اتكلم 20 ثانية من غير ما تقول حرف الألف", "قول حاجة حلوة عن كل واحد من اللاعبين", "اتخيل نفسك مذيع وقول نشرة أخبار مضحكة", "قول المحافظات المصرية بأسرع ما تقدر", "قول أطول كلمة تعرفها", "غنّي أول جملة من أغنية تحبها", "قول سر صغير مضحك عنك", "اتكلم بصوت طفل صغير لمدة دورين", "اعمل أحسن ابتسامة عندك وخليها 10 ثواني", "كرر 'قرد قاعد على الشجرة' 5 مرات بسرعة", "اختار أي لاعب وقلّد طريقة كلامه"],
+    "هل تفضل 🤔": ["تفضل تعيش جنب البحر ولا في الجبل؟", "تفضل تبقى غني ومشغول ولا عادي ومرتاح؟", "تفضل تعرف كل اللغات ولا تعزف كل الآلات؟", "تفضل تسافر في الماضي ولا المستقبل؟", "تفضل الصيف طول السنة ولا الشتا طول السنة؟", "تفضل تطير ولا تبقى مختفي؟", "تفضل تاكل أكلة واحدة طول عمرك ولا كل يوم أكلة جديدة؟", "تفضل صديق واحد مخلص ولا عشرة معارف؟", "تفضل تحل أي مشكلة ولا تتجنب أي مشكلة؟", "تفضل بدون موبايل أسبوع ولا بدون أكل حلويات شهر؟", "تفضل تبقى أسرع واحد في العالم ولا أذكى واحد؟", "تفضل تتعلم حاجة جديدة كل يوم ولا تبقى خبير في حاجة واحدة؟"],
+    "سؤال سريع ⚡": ["قول 3 عواصم في 10 ثواني", "قول 5 فواكه كل واحدة بحرف مختلف", "قول 4 ألوان بالإنجليزي بسرعة", "قول أسماء 5 لاعبين كورة", "قول 5 حاجات في المطبخ", "قول 3 حيوانات بتعيش في الصحرا", "قول 5 أفلام أو مسلسلات حلوة", "قول 4 مواد دراسية", "قول 3 أنهار في العالم", "عدّ من 20 لـ 1 بسرعة"],
+    "جزاء مضحك 🤡": ["قول 'أنا أحلى حد' 3 مرات بصوت عالي", "اضحك ضحكة الشرير 5 ثواني", "اتكلم كأنك روبوت لمدة دور كامل", "قول اسمك بصوت مرعب", "اعمل وش مضحك وخلي الكل يضحك", "اتكلم بالبطيء جدًا لمدة دورين", "قول 'يا حلاوة الدنيا' بصوت مسرحي", "ادّي الكل تحية عسكرية"],
+  };
+  const BOTTLE_SVG = '<svg viewBox="0 0 34 104" width="34" height="104"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#14532d"/><stop offset=".45" stop-color="#4ade80"/><stop offset="1" stop-color="#14532d"/></linearGradient></defs><rect x="12" y="0" width="10" height="30" rx="3" fill="url(#bg1)"/><rect x="10" y="0" width="14" height="6" rx="2" fill="#d4a017"/><path d="M12 28 Q2 40 2 56 L2 96 Q2 103 9 103 L25 103 Q32 103 32 96 L32 56 Q32 40 22 28Z" fill="url(#bg1)"/><rect x="2" y="60" width="30" height="26" fill="#f5e6b8"/><text x="17" y="77" font-size="9" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-weight="700">VENOM</text><path d="M7 50 L7 92" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></svg>';
+  const CATS = Object.keys(Q); let bag = {};
+  const drawQ = (cat) => { if (!bag[cat] || !bag[cat].length) bag[cat] = shuffle(Q[cat]); return bag[cat].pop(); };
+  function renderBottle(body) {
+    runCleanup(); body.innerHTML = "";
+    let players = lsGet("venom_bt_players", []), scores = lsGet("venom_bt_scores", {}), spinning = false, deg = 0;
+    const saveP = () => lsSet("venom_bt_players", players);
+    body.appendChild(el("div", "font-bold mb-1", "🍾 زجاجة الحقيقة والتحدي"));
+    body.appendChild(el("div", "text-[11px] text-zinc-500 mb-2", "ضيف أسماء اللاعبين (على نفس الجهاز) ودوّر الزجاجة. اللي توقف عليه بيختار حقيقة أو تحدي أو أي نوع."));
+    const addRow = el("div", "flex gap-2 mb-2"), inp = el("input", "inp flex-1"); inp.placeholder = "اسم لاعب (أو أكتر بفاصلة)"; inp.maxLength = 80;
+    const add = () => { inp.value.split(/[,،]/).map((x) => x.trim().slice(0, 14)).filter(Boolean).forEach((n) => { if (players.length < 12 && !players.includes(n)) players.push(n); }); inp.value = ""; saveP(); draw(); };
+    inp.onkeydown = (e) => { if (e.key === "Enter") add(); };
+    addRow.appendChild(inp); addRow.appendChild(mkBtn("＋", "btn-gold", add)); body.appendChild(addRow);
+    const chips = el("div", "flex flex-wrap gap-1 mb-1"); body.appendChild(chips);
+    const ringHost = el("div"); body.appendChild(ringHost); const res = el("div", "mt-2"); body.appendChild(res); const sc = el("div", "mt-4 text-sm"); body.appendChild(sc);
+    function draw() {
+      chips.innerHTML = ""; players.forEach((p, i) => { const c = el("button", "bg-zinc-800 rounded-full px-3 py-1 text-xs", p + " ✕"); c.onclick = () => { players.splice(i, 1); saveP(); draw(); }; chips.appendChild(c); });
+      ringHost.innerHTML = ""; res.innerHTML = "";
+      const sb = Object.entries(scores).filter(([n]) => players.includes(n)).sort((a, b) => b[1] - a[1]); sc.innerHTML = ""; if (sb.length) { sc.appendChild(el("div", "font-bold text-zinc-300 mb-1", "🏅 النتيجة")); sb.forEach(([n, v]) => sc.appendChild(el("div", "text-zinc-400", n + " — " + v))); }
+      if (players.length < 2) { ringHost.appendChild(el("div", "text-sm text-zinc-500 py-6 text-center", "ضيف لاعبين اتنين على الأقل 👆")); return; }
+      const ring = el("div", "bt-ring"), n = players.length, plEls = [];
+      players.forEach((p, i) => { const a = (i / n) * 2 * Math.PI, e = el("div", "bt-pl", p); e.style.left = 50 + 42 * Math.sin(a) + "%"; e.style.top = 50 - 42 * Math.cos(a) + "%"; ring.appendChild(e); plEls.push(e); });
+      const bt = el("div", "bt-bottle"), sp = el("span", ""); sp.innerHTML = BOTTLE_SVG; sp.style.transform = "rotate(" + deg + "deg)"; bt.appendChild(sp); ring.appendChild(bt); ringHost.appendChild(ring);
+      const go = mkBtn("🌀 دوّر الزجاجة", "btn-gold w-full !py-3 text-lg", () => {
+        if (spinning) return; spinning = true; res.innerHTML = ""; plEls.forEach((e) => e.classList.remove("hit")); go.disabled = true;
+        const idx = rnd(n), target = (idx / n) * 360 + (rndf() - 0.5) * (360 / n) * 0.7, turns = (4 + rnd(6)) * 360, dur = 3 + rndf() * 3.5;
+        deg = (Math.floor(deg / 360) * 360) + turns + target; sp.style.transition = "transform " + dur.toFixed(2) + "s cubic-bezier(.12,.62,.08,1)"; sp.style.transform = "rotate(" + deg + "deg)";
+        setTimeout(() => { spinning = false; go.disabled = false; sp.style.transition = "none"; deg = deg % 360; sp.style.transform = "rotate(" + deg + "deg)"; plEls[idx].classList.add("hit"); if (navigator.vibrate) navigator.vibrate(60); ask(players[idx]); }, dur * 1000 + 100);
+      });
+      ringHost.appendChild(go);
+    }
+    function ask(who) {
+      res.innerHTML = ""; const c = el("div", "bg-zinc-900 border border-amber-400 rounded-2xl p-4 text-center"); c.appendChild(el("div", "text-lg font-bold text-amber-400 mb-1", "🎯 " + who));
+      c.appendChild(el("div", "text-sm text-zinc-400 mb-3", "اختار:")); const row = el("div", "flex flex-wrap gap-2 justify-center");
+      const pick = (cat) => { c.innerHTML = ""; c.appendChild(el("div", "text-xs text-amber-300 mb-1", who + " — " + cat)); c.appendChild(el("div", "text-xl font-bold leading-9 my-3", drawQ(cat)));
+        const r2 = el("div", "flex gap-2 justify-center"); r2.appendChild(mkBtn("✅ نفّذ (+1)", "btn-green", () => { scores[who] = (scores[who] || 0) + 1; lsSet("venom_bt_scores", scores); res.innerHTML = ""; draw(); }));
+        r2.appendChild(mkBtn("⏭ تخطّى (جزاء)", "btn-gray", () => pick("جزاء مضحك 🤡"))); c.appendChild(r2); };
+      CATS.slice(0, 2).forEach((cat) => row.appendChild(mkBtn(cat, "btn-gold", () => pick(cat))));
+      row.appendChild(mkBtn("🎲 مفاجأة", "btn-gray", () => pick(CATS[rnd(CATS.length)]))); CATS.slice(2, 4).forEach((cat) => row.appendChild(mkBtn(cat, "btn-gray", () => pick(cat))));
+      c.appendChild(row); res.appendChild(c);
+    }
+    sc.after(mkBtn("🧹 تصفير النتيجة", "btn-gray mt-3", () => { scores = {}; lsSet("venom_bt_scores", {}); draw(); }));
+    draw();
+  }
+
+  // ---------- عجلة الحظ اليومية ----------
+  const WSEG = [["+5", 5, 30, "#f59e0b"], ["+10", 10, 24, "#10b981"], ["+15", 15, 16, "#3b82f6"], ["+25", 25, 10, "#a855f7"], ["حظ أوفر", 0, 9, "#6b7280"], ["+50", 50, 6, "#ef4444"], ["+100", 100, 3, "#ec4899"], ["+200 🎉", 200, 1, "#facc15"]];
+  function renderWheel(body) {
+    runCleanup(); body.innerHTML = ""; const t = FUN() ? FUN().today() : "", used = lsGet("venom_wheel", "") === t;
+    body.appendChild(el("div", "font-bold mb-1", "🎡 عجلة الحظ اليومية")); body.appendChild(el("div", "text-[11px] text-zinc-500 mb-2", "لفّة واحدة كل يوم، والجايزة نقاط بتزوّد ترتيبك."));
+    const wrap = el("div", "wh-wrap"), wh = el("div", "wh"), n = WSEG.length, step = 360 / n;
+    wh.style.background = "conic-gradient(" + WSEG.map((s, i) => s[3] + " " + (i * step) + "deg " + ((i + 1) * step) + "deg").join(",") + ")";
+    WSEG.forEach((s, i) => { const l = el("div", "wh-l", s[0]); l.style.transform = "rotate(" + (i * step + step / 2 - 90) + "deg) translate(30%,-50%)"; wh.appendChild(l); });
+    wrap.appendChild(el("div", "wh-ptr", "🔻")); wrap.appendChild(wh); body.appendChild(wrap);
+    const out = el("div", "text-center text-lg font-bold min-h-[2rem] my-2"); body.appendChild(out);
+    const btn = mkBtn(used ? "جرّبت النهاردة — تعالى بكرة 🌙" : "🌀 لفّ العجلة", "btn-gold w-full !py-3", () => {
+      if (lsGet("venom_wheel", "") === t) return; lsSet("venom_wheel", t); btn.disabled = true;
+      const tot = WSEG.reduce((a, s) => a + s[2], 0); let r = rnd(tot), idx = 0; for (; idx < n; idx++) { r -= WSEG[idx][2]; if (r < 0) break; }
+      const rot = 360 * 6 + (360 - (idx * step + step / 2)) + (rndf() - 0.5) * step * 0.6; wh.style.transform = "rotate(" + rot + "deg)";
+      setTimeout(() => { const s = WSEG[idx]; out.textContent = s[1] ? "🎉 كسبت " + s[0] + " نقطة!" : "😅 حظ أوفر المرة الجاية"; if (s[1] && FUN()) FUN().addXp(s[1], "عجلة الحظ"); btn.textContent = "تعالى بكرة 🌙"; }, 5200);
+    }); if (used) btn.disabled = true; body.appendChild(btn);
+  }
+
+  // ---------- لوحة الترتيب والجوائز ----------
+  const PRIZES = ["👑 بطل الأسبوع", "🏆 بطل الشطرنج", "🎖 عضو مميز", "🌟 نجم الموقع", "💎 جائزة خاصة"];
+  async function renderBoard(body) {
+    runCleanup(); body.innerHTML = ""; body.appendChild(el("div", "text-zinc-400 text-sm", "⏳ بحمّل الترتيب..."));
+    await syncBoard();
+    let rows = []; try { const s = await getDocs(query(collection(db, "leaderboard"), limit(300))); rows = s.docs.map((d) => ({ id: d.id, ...d.data() })); } catch (e) { body.innerHTML = ""; body.appendChild(el("div", "text-red-400 text-sm", "مقدرتش أحمّل الترتيب: " + (e.code || e.message) + " — تأكد إنك نشرت firestore.rules الجديدة.")); return; }
+    rows.forEach((r) => { boardCache[r.id] = r; });
+    let by = "xp", grp = currentUserDoc.gender || "all";
+    const draw = () => {
+      body.innerHTML = ""; const wk = weekId();
+      const chips = (arr, cur, fn) => { const d = el("div", "flex gap-1 mb-2 flex-wrap"); arr.forEach(([k, l]) => { const b = el("button", "btn tabbtn " + (cur === k ? "btn-gold" : "btn-gray"), l); b.onclick = () => fn(k); d.appendChild(b); }); body.appendChild(d); };
+      chips([["xp", "⭐ النقاط"], ["rating", "♟ الشطرنج"], ["wk", "📅 الأسبوع"]], by, (k) => { by = k; draw(); });
+      chips([["all", "الكل"], ["m", "👦 أولاد"], ["f", "👧 بنات"]], grp, (k) => { grp = k; draw(); });
+      const val = (r) => (by === "xp" ? r.xp : by === "rating" ? r.rating : (r.wk === wk ? r.wkXp || 0 : 0));
+      const list = rows.filter((r) => grp === "all" || r.g === grp).sort((a, b) => val(b) - val(a)).slice(0, 50);
+      // بطل الأسبوع (تلقائي)
+      const champ = rows.filter((r) => r.wk === wk && (r.wkXp || 0) > 0).sort((a, b) => b.wkXp - a.wkXp)[0];
+      if (champ) { const c = el("div", "rounded-xl p-3 mb-3 border border-amber-400 text-sm"); c.style.background = "linear-gradient(135deg,#3a2a08,#1a1405)"; c.textContent = "👑 بطل الأسبوع: " + champ.name + " (" + champ.wkXp + " نقطة)"; body.appendChild(c); }
+      if (!list.length) body.appendChild(el("div", "text-sm text-zinc-500", "لسه مفيش حد في الترتيب. العب وكسب نقاط!"));
+      list.forEach((r, i) => {
+        const mineRow = r.id === myUid(), row = el("div", "flex items-center gap-2 rounded-xl p-2 mb-1 border " + (mineRow ? "border-amber-400 bg-zinc-800" : "border-zinc-800 bg-zinc-900"));
+        row.appendChild(el("span", "w-8 text-center text-lg", i < 3 ? ["🥇", "🥈", "🥉"][i] : String(i + 1)));
+        const mid = el("div", "flex-1 min-w-0"); mid.appendChild(el("div", "text-sm font-bold truncate", r.name + (mineRow ? " (أنت)" : "")));
+        mid.appendChild(el("div", "text-[11px] text-zinc-400", titleOf(r.rating || 0) + " · ♟" + (r.rating || 0) + " · ⭐" + (r.xp || 0) + (r.prize ? "" : ""))); if (r.prize) mid.appendChild(el("div", "text-[11px] text-amber-400", "🎁 " + r.prize));
+        row.appendChild(mid); row.appendChild(el("span", "text-sm font-bold text-amber-400", String(val(r))));
+        if (isOwnerMe()) row.appendChild(mkBtn("🎁", "btn-gray !px-2", () => { const v = prompt("اكتب الجائزة (فاضي = شيل الجائزة)\nأمثلة: " + PRIZES.join(" / "), r.prize || PRIZES[0]); if (v == null) return; updateDoc(doc(db, "leaderboard", r.id), { prize: v.trim().slice(0, 40), prizeAt: serverTimestamp() }).then(() => { r.prize = v.trim().slice(0, 40); draw(); toast("اتمنحت الجائزة"); }).catch(showErr); }));
+        body.appendChild(row);
+      });
+      body.appendChild(el("div", "text-[11px] text-zinc-500 mt-3 leading-6", "🏆 الجوائز: ألقاب شطرنج، وبطل الأسبوع بيظهر أعلى الترتيب، وجوائز خاصة (أوسمة) يمنحها الرئيس. الترتيب لعب وتسلية، والنقاط بتتحسب من جهازك."));
+      body.appendChild(mkBtn("🔄 تحديث", "btn-gray mt-2", () => renderBoard(body)));
+    };
+    draw();
+  }
+
+  // ---------- الصفحة ----------
+  const chip = el("button", "text-zinc-300 hover:text-white text-lg px-1"); chip.title = "الساحة: شطرنج وألعاب"; chip.textContent = "♟";
+  const anchor = document.querySelector('#sidebar header button[title="الإعدادات"]'); if (anchor) anchor.before(chip);
+  const pg = el("div", "page hidden"); pg.id = "page-arena";
+  pg.innerHTML = `<header class="bg-zinc-950 border-b border-zinc-800 px-3 py-3 flex items-center gap-3 shrink-0"><button id="ar-close" class="btn btn-gray !px-3">✕</button><h2 class="font-bold text-lg flex-1">🏟 الساحة</h2></header><div id="ar-tabs" class="flex gap-1 px-3 py-2 overflow-x-auto bg-zinc-950 border-b border-zinc-800 shrink-0 text-sm"></div><div class="flex-1 overflow-y-auto"><div id="ar-body" class="max-w-2xl mx-auto p-4"></div></div>`;
+  document.body.appendChild(pg);
+  let tab = "chess";
+  const TABS_A = [["chess", "♟ شطرنج"], ["bottle", "🍾 الزجاجة"], ["wheel", "🎡 العجلة"], ["board", "🏆 الترتيب"]];
+  function render() {
+    runCleanup(); const tb = pg.querySelector("#ar-tabs"); tb.innerHTML = "";
+    TABS_A.forEach(([id, l]) => { const b = el("button", "btn tabbtn " + (tab === id ? "btn-gold" : "btn-gray"), l); b.onclick = () => { tab = id; render(); }; tb.appendChild(b); });
+    const body = pg.querySelector("#ar-body"); ({ chess: renderChess, bottle: renderBottle, wheel: renderWheel, board: renderBoard })[tab](body);
+  }
+  chip.onclick = () => { pg.classList.remove("hidden"); render(); syncBoard().then(() => { if (tab === "chess" && !pg.classList.contains("hidden") && !document.querySelector("#ar-body .chs-frame")) render(); }); };
+  pg.querySelector("#ar-close").onclick = () => { runCleanup(); pg.classList.add("hidden"); };
+})();
+
 window.closePage = (name) => $("page-" + name).classList.add("hidden");
 function renderPage(name) {
   const tabs = name === "settings" ? SET_TABS : name === "access" ? ACCESS_TABS : adminTabs();
