@@ -82,69 +82,75 @@
 </style>
 <style id="venom-skin">
   :root { --hero: linear-gradient(135deg,#2a2112,#16120a); }
-  /* ============ ثيم فينوم 🐍 — الثيم الأساسي ============ */
-  body.venom { --card: rgba(16,11,30,.72); --line: rgba(120,255,180,.16); --glow: rgba(57,255,136,.38); --hero: linear-gradient(135deg,#0c2a1d 0%,#160a36 100%); }
+  /* ============ ثيم فينوم 🖤 — الثيم الأساسي ============ */
+  body.venom { --card: rgba(10,10,14,.74); --line: rgba(190,200,255,.16); --glow: rgba(205,214,255,.38); --hero: linear-gradient(135deg,#15161d 0%,#06060a 100%); }
   body.venom::before { content:""; position:fixed; inset:-22%; z-index:-1; pointer-events:none;
-    background: radial-gradient(40% 35% at 18% 24%, rgba(57,255,136,.22), transparent 70%), radial-gradient(45% 40% at 82% 18%, rgba(139,92,246,.30), transparent 70%), radial-gradient(50% 45% at 62% 86%, rgba(34,211,238,.15), transparent 70%);
+    background: radial-gradient(38% 34% at 16% 22%, rgba(90,105,255,.20), transparent 70%), radial-gradient(44% 40% at 84% 16%, rgba(255,255,255,.07), transparent 70%), radial-gradient(52% 46% at 60% 88%, rgba(70,85,230,.18), transparent 70%);
     animation: vAurora 24s ease-in-out infinite alternate; }
-  body.venom::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.06;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24'%3E%3Cpath d='M0 12a14 12 0 0 1 28 0M-14 24a14 12 0 0 1 28 0M14 24a14 12 0 0 1 28 0' fill='none' stroke='%2339ff88' stroke-width='1'/%3E%3C/svg%3E"); background-size:28px 24px; }
+  body.venom::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,.018) 0 2px, transparent 2px 9px), radial-gradient(120% 80% at 50% 120%, rgba(0,0,0,.9), transparent 60%); }
   @keyframes vAurora { 0% { transform:translate3d(0,0,0) scale(1) } 50% { transform:translate3d(3%,-2%,0) scale(1.1) rotate(2deg) } 100% { transform:translate3d(-3%,3%,0) scale(1.04) rotate(-2deg) } }
   body.venom.no-aurora::before { animation:none }
   body.venom .bg-black { background: transparent !important; }
-  body.venom .page { background: rgba(5,3,10,.80); -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25); }
-  body.venom .bg-zinc-950 { background: rgba(10,7,20,.74) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  body.venom .page { background: rgba(3,3,6,.82); -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25); }
+  body.venom .bg-zinc-950 { background: rgba(8,8,12,.76) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   body.venom .bg-zinc-900, body.venom .bg-zinc-900\/80, body.venom .bg-zinc-900\/50 { background: rgba(255,255,255,.055) !important; }
   body.venom .bg-zinc-800 { background: rgba(255,255,255,.09) !important; }
-  body.venom .hover\:bg-zinc-900:hover, body.venom .hover\:bg-zinc-800:hover { background: rgba(57,255,136,.10) !important; }
+  body.venom .hover\:bg-zinc-900:hover, body.venom .hover\:bg-zinc-800:hover { background: rgba(205,214,255,.10) !important; }
   body.venom .border-zinc-800, body.venom .border-zinc-700 { border-color: rgba(255,255,255,.09) !important; }
-  body.venom.no-glass .bg-zinc-950, body.venom.no-glass .page { -webkit-backdrop-filter:none; backdrop-filter:none; background:#0a0714 !important; }
-  body.venom .text-zinc-500 { color: #8d86a8; } body.venom .text-zinc-400 { color: #b2abcc; }
-  body.venom ::selection { background: rgba(57,255,136,.35); }
-  body.venom ::-webkit-scrollbar-thumb { background: linear-gradient(var(--acc), #8b5cf6); }
-  body.venom .gold { background: linear-gradient(90deg,#b6ffd9,#39ff88 28%,#22d3ee 52%,#a78bfa 78%,#b6ffd9); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:vShimmer 7s linear infinite; filter:drop-shadow(0 0 14px rgba(57,255,136,.35)); }
+  body.venom.no-glass .bg-zinc-950, body.venom.no-glass .page { -webkit-backdrop-filter:none; backdrop-filter:none; background:#07070b !important; }
+  body.venom .text-zinc-500 { color: #8b8da0; } body.venom .text-zinc-400 { color: #b6b8cb; }
+  body.venom ::selection { background: rgba(205,214,255,.35); }
+  body.venom ::-webkit-scrollbar-thumb { background: linear-gradient(var(--acc), #5b6bff); }
+  body.venom .gold { background: linear-gradient(90deg,#ffffff,#d5dbff 28%,#7f8cff 52%,#eef0ff 78%,#ffffff); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:vShimmer 7s linear infinite; filter:drop-shadow(0 0 14px rgba(205,214,255,.35)); }
   @keyframes vShimmer { to { background-position: 200% center } }
   body.venom .inp { background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.12); transition: box-shadow .2s, border-color .2s; }
-  body.venom .inp:focus { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(57,255,136,.14), 0 0 20px rgba(57,255,136,.18); }
+  body.venom .inp:focus { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(205,214,255,.14), 0 0 20px rgba(205,214,255,.18); }
   body.venom .btn { position:relative; overflow:hidden; transition: transform .12s, filter .15s, box-shadow .25s; }
   body.venom .btn:active { transform: scale(.95); }
-  body.venom .btn-gold { background: linear-gradient(135deg,#8dffbf,var(--acc) 55%,#19d3a0); color:#03150b; box-shadow: 0 0 0 1px rgba(255,255,255,.28) inset, 0 8px 24px -8px var(--glow); }
+  body.venom .btn-gold { background: linear-gradient(135deg,#ffffff,var(--acc) 55%,#a9b2d6); color:#05060a; box-shadow: 0 0 0 1px rgba(255,255,255,.28) inset, 0 8px 24px -8px var(--glow); }
   body.venom .btn-gold::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%); transform:translateX(-120%); transition:transform .65s; }
   body.venom .btn-gold:hover::after { transform: translateX(120%); }
-  body.venom .btn-gray { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.10); color:#ece8ff; }
-  body.venom .btn-gray:hover { border-color: rgba(57,255,136,.45); box-shadow: 0 0 16px -6px var(--glow); }
-  body.venom .modal > div { background: rgba(14,10,26,.88); border: 1px solid var(--line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 -10px 60px -20px var(--glow); }
+  body.venom .btn-gray { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.10); color:#eceefa; }
+  body.venom .btn-gray:hover { border-color: rgba(205,214,255,.45); box-shadow: 0 0 16px -6px var(--glow); }
+  body.venom .modal > div { background: rgba(9,9,13,.9); border: 1px solid var(--line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 -10px 60px -20px var(--glow); }
   body.venom #auth-screen > div { position:relative; background: var(--card) !important; border: 1px solid var(--line) !important; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 24px 70px -24px #000, 0 0 70px -24px var(--glow); }
   @property --ang { syntax:'<angle>'; initial-value:0deg; inherits:false; }
-  body.venom #auth-screen > div::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px; pointer-events:none; background:conic-gradient(from var(--ang), transparent 0 55%, var(--acc), #8b5cf6 80%, transparent 92%); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:vSpin 6s linear infinite; }
+  body.venom #auth-screen > div::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px; pointer-events:none; background:conic-gradient(from var(--ang), transparent 0 55%, var(--acc), #5b6bff 80%, transparent 92%); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:vSpin 6s linear infinite; }
   @keyframes vSpin { to { --ang: 360deg } }
-  body.venom .b-mine { background: linear-gradient(135deg, var(--mine), color-mix(in srgb, var(--mine) 72%, #39ff88 28%)); box-shadow: 0 0 0 1px rgba(57,255,136,.32), 0 8px 22px -10px var(--glow); }
+  body.venom .b-mine { background: linear-gradient(135deg, var(--mine), color-mix(in srgb, var(--mine) 72%, #ffffff 28%)); box-shadow: 0 0 0 1px rgba(205,214,255,.32), 0 8px 22px -10px var(--glow); }
   body.venom .b-other { background: var(--other); box-shadow: 0 0 0 1px rgba(255,255,255,.07); }
-  body.venom .b-ai { background: linear-gradient(135deg,#1b0b4a,#3a1a8a); }
-  body.venom .chat-row.active { background: linear-gradient(90deg, rgba(57,255,136,.13), transparent); border-inline-start: 3px solid var(--acc); }
+  body.venom .b-ai { background: linear-gradient(135deg,#0d0f2a,#222a6a); }
+  body.venom .chat-row.active { background: linear-gradient(90deg, rgba(205,214,255,.13), transparent); border-inline-start: 3px solid var(--acc); }
   body.venom .text-amber-400, body.venom .text-amber-300, body.venom .text-amber-500, body.venom .hover\:text-amber-400:hover { color: var(--acc) !important; }
   body.venom .border-amber-400, body.venom .hover\:border-amber-400:hover, body.venom .border-amber-500\/40, body.venom .border-amber-500\/50, body.venom .border-amber-500\/60, body.venom .border-amber-600\/50, body.venom .border-amber-600\/60 { border-color: color-mix(in srgb, var(--acc) 55%, transparent) !important; }
-  body.venom .bg-amber-500, body.venom .bg-amber-400, body.venom .bg-amber-600 { background: var(--acc) !important; color:#03150b !important; }
+  body.venom .bg-amber-500, body.venom .bg-amber-400, body.venom .bg-amber-600 { background: var(--acc) !important; color:#05060a !important; }
   body.venom .accent-amber-500 { accent-color: var(--acc); }
-  body.venom #toast > div { background: rgba(12,9,24,.92) !important; border-color: var(--acc) !important; box-shadow: 0 10px 34px -10px var(--glow); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-  body.venom #empty-state::before { content:"🐍"; font-size:72px; filter:drop-shadow(0 0 26px rgba(57,255,136,.75)); animation:vFloat 4.5s ease-in-out infinite; margin-bottom:6px; }
+  body.venom #toast > div { background: rgba(8,8,12,.94) !important; border-color: var(--acc) !important; box-shadow: 0 10px 34px -10px var(--glow); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  body.venom #empty-state::before { content:"🖤"; font-size:72px; filter:drop-shadow(0 0 26px rgba(205,214,255,.75)); animation:vFloat 4.5s ease-in-out infinite; margin-bottom:6px; }
   @keyframes vFloat { 50% { transform: translateY(-9px) rotate(-3deg) } }
   /* الشطرنج بشكل فينوم */
-  body.venom .chs-frame { box-shadow: 0 0 0 1px rgba(57,255,136,.38), 0 0 44px -8px rgba(57,255,136,.38), 0 20px 50px -12px #000; }
+  body.venom .chs-frame { box-shadow: 0 0 0 1px rgba(205,214,255,.38), 0 0 44px -8px rgba(205,214,255,.38), 0 20px 50px -12px #000; }
   body.venom .chs-plate { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.10); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   body.venom .chs-plate.turn { border-color: var(--acc); box-shadow: 0 0 18px -4px var(--glow); }
-  body.venom .chs-clk { background: rgba(255,255,255,.08); } body.venom .chs-clk.on { background: var(--acc); color:#03150b; }
+  body.venom .chs-clk { background: rgba(255,255,255,.08); } body.venom .chs-clk.on { background: var(--acc); color:#05060a; }
   body.venom .chs-moves { background: rgba(255,255,255,.05); }
-  body.venom .chs-over { background: rgba(14,10,26,.9); border-color: var(--acc); box-shadow: 0 0 46px -10px var(--glow); }
-  body.venom .chs-sq.lm::before, body.venom .chs-sq.sel::before { background: rgba(57,255,136,.36); }
-  .chs-frame[data-ps="venom"] .chs-p.b svg { filter: drop-shadow(0 0 3px rgba(57,255,136,.75)); }
-  .chs-frame[data-ps="venom"] .chs-p.w svg { filter: drop-shadow(0 0 3px rgba(167,139,250,.7)); }
+  body.venom .chs-over { background: rgba(8,8,12,.92); border-color: var(--acc); box-shadow: 0 0 46px -10px var(--glow); }
+  body.venom .chs-sq.lm::before, body.venom .chs-sq.sel::before { background: rgba(205,214,255,.36); }
+  .chs-frame[data-ps="venom"] .chs-p.b svg { filter: drop-shadow(0 0 3px rgba(205,214,255,.75)); }
+  .chs-frame[data-ps="venom"] .chs-p.w svg { filter: drop-shadow(0 0 3px rgba(150,160,255,.7)); }
   .vpart { position:fixed; z-index:200; pointer-events:none; width:9px; height:9px; border-radius:2px; }
-  @media (prefers-reduced-motion: reduce) { body.venom::before, body.venom .gold, body.venom #auth-screen > div::before, body.venom #empty-state::before { animation: none !important; } }
+
+  body.venom #goo { position:fixed; left:0; right:0; top:0; height:46px; z-index:60; pointer-events:none; opacity:.95; filter:drop-shadow(0 4px 10px rgba(0,0,0,.8)); }
+  body:not(.venom) #goo { display:none; }
+  body.venom #goo path { fill:#000; stroke:rgba(150,165,255,.35); stroke-width:1; animation:vDrip 6s ease-in-out infinite alternate; transform-origin:top; }
+  @keyframes vDrip { 0% { transform:scaleY(.82) } 100% { transform:scaleY(1.08) } }
+  @media (prefers-reduced-motion: reduce) { body.venom::before, body.venom .gold, body.venom #auth-screen > div::before, body.venom #goo path, body.venom #empty-state::before { animation: none !important; } }
 </style>
 
 </head>
 <body data-view="list" class="text-zinc-100 overflow-hidden">
+<svg id="goo" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V8C392 8 392 26 384 26S376 8 368 8 356 34 348 34 340 10 330 10 320 22 310 22 302 8 292 8 284 40 274 40 266 10 256 10 246 20 238 20 230 8 220 8 208 30 200 30 192 8 182 8 174 24 164 24 156 8 146 8 136 38 126 38 118 10 108 10 98 18 90 18 82 8 72 8 62 28 52 28 44 8 34 8 26 22 18 22 10 8 0 8Z"/></svg>
 
 <!-- ===================== الدخول / التسجيل ===================== -->
 <div id="auth-screen" class="h-full flex items-center justify-center p-4 overflow-y-auto">
@@ -670,10 +676,10 @@ function applyTheme() {
   const skinV = (theme.skin || "venom") === "venom", venom = skinV && mode !== "light";
   document.body.classList.toggle("venom", venom); document.body.classList.toggle("no-aurora", theme.aurora === false); document.body.classList.toggle("no-glass", theme.glass === false);
   const dflt = (v, d) => !hexOk(v) || v.toLowerCase() === d;
-  const acc = skinV && dflt(theme.accent, "#f59e0b") ? (mode === "light" ? "#0ea66b" : "#39ff88") : (hexOk(theme.accent) ? theme.accent : "#f59e0b");
-  const bg = hexOk(theme.bg) ? theme.bg : (mode === "light" ? "#f4f4f5" : venom ? "#05030a" : "#000000");
-  const mine = venom && dflt(theme.mine, "#09090b") ? "#2a1460" : (hexOk(theme.mine) ? theme.mine : "#09090b");
-  const other = venom && dflt(theme.other, "#ffffff") ? "#1a1430" : (hexOk(theme.other) ? theme.other : "#ffffff");
+  const acc = skinV && dflt(theme.accent, "#f59e0b") ? (mode === "light" ? "#2b2f4a" : "#eceefa") : (hexOk(theme.accent) ? theme.accent : "#f59e0b");
+  const bg = hexOk(theme.bg) ? theme.bg : (mode === "light" ? "#f4f4f5" : venom ? "#030306" : "#000000");
+  const mine = venom && dflt(theme.mine, "#09090b") ? "#1b1e3d" : (hexOk(theme.mine) ? theme.mine : "#09090b");
+  const other = venom && dflt(theme.other, "#ffffff") ? "#14151b" : (hexOk(theme.other) ? theme.other : "#ffffff");
   s.setProperty("--acc", acc); s.setProperty("--bg", bg);
   s.setProperty("--mine", mine); s.setProperty("--mine-t", lum(mine) > 0.55 ? "#18181b" : "#ffffff");
   s.setProperty("--other", other); s.setProperty("--other-t", lum(other) > 0.55 ? "#18181b" : "#ffffff");
@@ -2704,7 +2710,7 @@ function hideMention() { $("mention-box").classList.add("hidden"); }
 
 /* ---------------- إيموجي وملصقات ---------------- */
 const EMOJIS = "😀 😁 😂 🤣 😊 😍 😘 😎 🤔 😢 😭 😡 😴 🥳 🤯 😱 🙄 😏 😇 🤗 😉 😋 🥺 😤 🤝 👍 👎 👏 🙏 💪 👌 ✌️ 🤞 👋 🙌 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 🔥 ✨ ⭐ 🌹 🎉 🎁 💯 ✅ ❌ ⚡ 💎 👑 🐍 🕷️ 🌙 ☀️ 🍕 ☕ ⚽ 🎮 📱 💻 🚀 🎧 📸 🏆".split(" ");
-const STICKERS = [["👑", "ملك"], ["🔥", "نار"], ["😎", "كول"], ["🥰", "حب"], ["😂", "ضحك"], ["🤝", "اتفاق"], ["💀", "ميت"], ["🐍", "فينوم"], ["🕷️", "عنكبوت"], ["🖤", "قلب"], ["⚡", "برق"], ["💎", "ألماس"], ["🏴‍☠️", "قراصنة"], ["🎉", "احتفال"], ["😭", "بكاء"], ["🙏", "شكرًا"], ["👍", "تمام"], ["🤯", "صدمة"], ["😴", "نعسان"], ["😡", "غضب"], ["🥳", "حفلة"], ["🤔", "تفكير"], ["🙈", "خجل"], ["💪", "قوة"]];
+const STICKERS = [["👑", "ملك"], ["🔥", "نار"], ["😎", "كول"], ["🥰", "حب"], ["😂", "ضحك"], ["🤝", "اتفاق"], ["💀", "ميت"], ["🖤", "فينوم"], ["🕷️", "عنكبوت"], ["🖤", "قلب"], ["⚡", "برق"], ["💎", "ألماس"], ["🏴‍☠️", "قراصنة"], ["🎉", "احتفال"], ["😭", "بكاء"], ["🙏", "شكرًا"], ["👍", "تمام"], ["🤯", "صدمة"], ["😴", "نعسان"], ["😡", "غضب"], ["🥳", "حفلة"], ["🤔", "تفكير"], ["🙈", "خجل"], ["💪", "قوة"]];
 let epTab = "emoji";
 function renderEmojiPanel() {
   const body = $("ep-body");
@@ -4024,26 +4030,26 @@ const CHESS = (() => {
   const AI_NAMES = ["", "🟢 مبتدئ", "🟡 متوسط", "🟠 قوي", "🔴 خبير"];
   const weekId = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const w1 = new Date(d.getFullYear(), 0, 4); return d.getFullYear() + "-W" + String(1 + Math.round(((d - w1) / 864e5 - 3 + ((w1.getDay() + 6) % 7)) / 7)).padStart(2, "0"); };
   const CS = () => Object.assign({ beat: {}, ai: { w: 0, l: 0, d: 0 }, rated: [], bots: {}, rev: 0, lessons: [], drills: 0, storm: 0, coord: 0, fast: 0, daily: 0, dstreak: 0, dlast: "", ana: 0, flags: 0 }, lsGet("venom_chess", {}));
-  const CSET = () => Object.assign({ aq: false, dots: true, coords: true, pset: "venom" }, lsGet("venom_chess_set", {}));
+  const CSET = () => Object.assign({ aq: false, dots: true, coords: true, pset: "royal" }, lsGet("venom_chess_set", {}));
   const BOTS = [
-    { id: "b1", n: "نونو", av: "🐣", lv: 1, elo: 250, bl: 1, hi: "أنا لسه بتعلم الشطرنج 😅", win: "يييي كسبت! 🎉", lose: "برافو عليك، إنت أشطر مني!" },
-    { id: "b2", n: "ميمي", av: "🐱", lv: 2, elo: 450, bl: 0.7, hi: "ميااو! يلا نلعب 🐾", win: "ميااو! فزت 😸", lose: "ميااو... كسبتني 😿" },
-    { id: "b3", n: "حودة", av: "🧒", lv: 2, elo: 650, bl: 0.45, hi: "هغلبك بسهولة! 😎", win: "قلتلك هغلبك 😎", lose: "غشيت أكيد 😤" },
-    { id: "b4", n: "تيتة سعاد", av: "👵", lv: 2, elo: 850, bl: 0.3, hi: "اقعد يا حبيبي وفكر كويس 🍪", win: "كلي بسكوتة وحاول تاني 🍪", lose: "ما شاء الله عليك يا ولد!" },
-    { id: "b5", n: "عم سيد", av: "🧔", lv: 3, elo: 1050, bl: 0.35, hi: "أنا ألعب شطرنج من أيام الملك فاروق 🎩", win: "الخبرة يا بني ☕", lose: "لسه فيه أمل في الجيل ده!" },
-    { id: "b6", n: "الشيف", av: "👨‍🍳", lv: 3, elo: 1250, bl: 0.2, hi: "هطبخلك كش مات على نار هادية 🍳", win: "اتحرقت! 🔥", lose: "الأكلة اتحرقت عندي 😭" },
-    { id: "b7", n: "الأستاذ", av: "👨‍🏫", lv: 3, elo: 1450, bl: 0.12, hi: "ركّز في الافتتاحية يا بطل 📚", win: "راجع أخطاءك بعد اللعبة 📝", lose: "نجحت بامتياز 🌟" },
-    { id: "b8", n: "الكابتن", av: "🧑‍✈️", lv: 4, elo: 1650, bl: 0.18, hi: "استعد للإقلاع ✈️", win: "هبطنا بسلام ✈️", lose: "هبوط اضطراري! 🛬" },
-    { id: "b9", n: "الملكة", av: "👸", lv: 4, elo: 1850, bl: 0.1, hi: "في حضرة الملكة 👑", win: "الملكة دايمًا تكسب 👑", lose: "تستحق التاج... النهارده 👑" },
-    { id: "b10", n: "الساحر", av: "🧙", lv: 4, elo: 2050, bl: 0.05, hi: "عندي خدعة أو اتنين 🪄", win: "سحر! ✨", lose: "إزاي؟! دي مش في الكتاب 😮" },
-    { id: "b11", n: "روبوت-9", av: "🤖", lv: 4, elo: 2250, bl: 0.02, hi: "جاري تحليل نقاط ضعفك... 🔍", win: "نتيجة التحليل: فوز ✅", lose: "خطأ 404: الفوز غير موجود" },
-    { id: "b12", n: "فينوم", av: "🐍", lv: 4, elo: 2450, bl: 0, hi: "أنا اسم الموقع كله... مستعد؟ 🐍", win: "السم وصل 💀", lose: "...مبروك. دي حاجة نادرة." }
+    { id: "b1", n: "الأمير الصغير", av: "🤴", lv: 1, elo: 250, bl: 1, hi: "أول خطواتي في بلاط الشطرنج... تحلّى بالصبر 🌱", win: "نصر أول يُسجَّل في التاريخ! 🎉", lose: "أحسنت، أنت أحق بالعرش مني!" },
+    { id: "b2", n: "الفارس النبيل", av: "🏇", lv: 2, elo: 450, bl: 0.7, hi: "على بركة الله... فلنتبارز بشرف ⚔️", win: "شرف المبارزة لي اليوم 🛡️", lose: "هزيمة مشرّفة... أحنِي رأسي لك" },
+    { id: "b3", n: "الصقر", av: "🦅", lv: 2, elo: 650, bl: 0.45, hi: "عيني ترى كل حركة... احذر 🦅", win: "انقضضتُ في اللحظة المناسبة", lose: "أفلتَّ من مخالبي هذه المرة" },
+    { id: "b4", n: "الأسد", av: "🦁", lv: 2, elo: 850, bl: 0.3, hi: "ملك الغابة يدعوك للنزال 🦁", win: "الزئير لي اليوم!", lose: "حتى الأسود تُهزم أحيانًا..." },
+    { id: "b5", n: "القائد", av: "🎖️", lv: 3, elo: 1050, bl: 0.35, hi: "الخطة محكمة والجنود جاهزون 🎖️", win: "انتصرت الخطة كما رُسمت", lose: "تكتيك بارع... أُحييك" },
+    { id: "b6", n: "الحكيم", av: "🦉", lv: 3, elo: 1250, bl: 0.2, hi: "من تأنّى نال ما تمنّى 📜", win: "الصبر مفتاح الفوز", lose: "تلميذٌ تفوّق على أستاذه" },
+    { id: "b7", n: "الإسكندر", av: "🏛️", lv: 3, elo: 1450, bl: 0.12, hi: "سأفتح عليك كل الجبهات 🏛️", win: "عرشٌ آخر يسقط تحت قدميّ", lose: "حتى الإسكندر عرف طعم الهزيمة" },
+    { id: "b8", n: "السلطان", av: "🕌", lv: 4, elo: 1650, bl: 0.18, hi: "في حضرة السلطان... ابدأ إن استطعت 🕌", win: "حُكم السلطان نافذ", lose: "ذهب عرشي هذه الليلة..." },
+    { id: "b9", n: "الملكة كليوباترا", av: "👸", lv: 4, elo: 1850, bl: 0.1, hi: "الملكة لا تُهزم بسهولة 👑", win: "التاج يعرف صاحبه 👑", lose: "تستحق التاج... اليوم فقط 👑" },
+    { id: "b10", n: "الإمبراطور", av: "👑", lv: 4, elo: 2050, bl: 0.05, hi: "الإمبراطورية لا تعرف الهزيمة 🔱", win: "سقطت الممالك أمامي 🔱", lose: "إمبراطورية تنهار... بشرف" },
+    { id: "b11", n: "العرّاف", av: "🔮", lv: 4, elo: 2250, bl: 0.02, hi: "رأيتُ نهاية المباراة قبل أن تبدأ 🔮", win: "كان مكتوبًا في النجوم ✨", lose: "هذا ما لم تُخبرني به الكرة البلورية!" },
+    { id: "b12", n: "فينوم", av: "🖤", lv: 4, elo: 2450, bl: 0, hi: "نحن فينوم... هل أنت مستعد للظلام؟ 🖤", win: "الظلام ينتصر دائمًا 🖤", lose: "...مبروك. هذا نادر جدًا." }
   ];
   const botMove = (S, bot) => { if (rndf() < bot.bl) { const ms = C.legal(S); return ms[rnd(ms.length)]; } return C.aiMove(S, bot.lv); };
   const GK = "venom_chess_games";
   const archive = (rec) => { const a = lsGet(GK, []); a.unshift(rec); lsSet(GK, a.slice(0, 80)); };
   const copyText = (t) => { try { navigator.clipboard.writeText(t).then(() => toast("📋 اتنسخ"), () => toast("مقدرتش أنسخ، حدده ونسخه بإيدك")); } catch (_) { toast("مقدرتش أنسخ"); } };
-  const PSETS = { venom: ["#d9ffe9", "#241148", "#0b7a43", "#39ff88"], classic: ["#ffffff", "#4a4a4f"], gold: ["#ffe29a", "#5b3a1a"], ice: ["#d8efff", "#1d3557"], rose: ["#ffd6e0", "#6a1b3d"], mono: ["#f2f2f2", "#111111"] };
+  const PSETS = { royal: ["#fbf7ee", "#27221f", "#a89a7e", "#0c0a09", "#e2b84a", "#9a741b"], venom: ["#f4f5fa", "#08080c", "#8f95b0", "#eceefa"], classic: ["#ffffff", "#4a4a4f"], gold: ["#ffe29a", "#5b3a1a"], ice: ["#d8efff", "#1d3557"], rose: ["#ffd6e0", "#6a1b3d"], mono: ["#f2f2f2", "#111111"] };
   const saveCS = (c) => lsSet("venom_chess", c);
 
   // ---------- ستايل فخم ----------
@@ -4057,7 +4063,8 @@ const CHESS = (() => {
   .chs-sq.hint::before{content:"";position:absolute;inset:0;background:rgba(34,197,94,.55)}
   .chs-sq.chk{background:radial-gradient(circle,#ff2a2a 0,#e83030 35%,rgba(232,48,48,0) 72%),var(--l1)}.chs-sq.chk.d{background:radial-gradient(circle,#ff2a2a 0,#e83030 35%,rgba(232,48,48,0) 72%),var(--d1)}
   .chs-p{position:relative;z-index:1;width:100%;height:100%;display:block;transition:transform .1s;--pf:#fff;--ps:#222}
-  .chs-p svg{display:block;fill:var(--pf);stroke:var(--ps);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.35))}
+  .chs-p svg .g{fill:var(--gd,var(--pf));stroke:var(--gs,var(--ps));stroke-width:.8}.chs-p svg .sh{fill:#000;opacity:.13;stroke:none}
+  .chs-p svg{display:block;fill:var(--pf);stroke:var(--ps);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.35))}
   .chs-p.b{--pf:var(--bp,#4a4a4f);--ps:var(--bps,#000)}.chs-p.w{--pf:var(--wp,#fff);--ps:var(--wps,#2b2b2b)}
   .chs-sq:hover .chs-p{transform:scale(1.05)}
   .chs-dot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.2);z-index:2;pointer-events:none}
@@ -4065,6 +4072,9 @@ const CHESS = (() => {
   .chs-co{position:absolute;font:700 11px/1 sans-serif;z-index:0;pointer-events:none}
   .chs-co.rk{top:3px;left:3px}.chs-co.fl{bottom:2px;right:3px}
   .chs-sq.l .chs-co{color:var(--d1,#769656)}.chs-sq.d .chs-co{color:var(--l1,#eeeed2)}
+  .chs-cv{display:none;width:100%;aspect-ratio:1/.95;background:radial-gradient(120% 90% at 50% 20%,#2a2450,#0b0a16 70%)}
+  .chs-frame{position:relative}
+  .chs-v3{position:absolute;top:8px;left:8px;z-index:6;padding:3px 10px;border-radius:10px;font-weight:800;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4)}
   .chs-pr{position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;gap:8px;z-index:5}
   .chs-pr button{background:#f1f1e6;border-radius:10px;width:19%;aspect-ratio:1;padding:3px}
   .chs-plate{display:flex;align-items:center;gap:10px;background:#262421;border-radius:8px;padding:6px 10px;margin:6px auto;width:min(96vw,34rem);border:1px solid #3a3733}
@@ -4091,14 +4101,13 @@ const CHESS = (() => {
   document.head.appendChild(st);
 
   // ---------- قطع شطرنج (SVG مرسومة يدويًا) ----------
-  const _B = '<path d="M8.5 40h28v-3.200c-3.500-1.300-9-1.800-14-1.800s-10.500.5-14 1.800z"/><path d="M11 35.500h23" style="fill:none"/>';
   const PIECE = {
- P: _B+'<path d="M22.500 8a5.200 5.200 0 0 1 3 9.500c3.800 1.600 6.200 5.600 6.200 11.200 0 2.700.8 4.200 2 5.300H11.300c1.200-1.100 2-2.600 2-5.300 0-5.600 2.400-9.600 6.200-11.200A5.200 5.200 0 0 1 22.500 8z"/><path d="M17.500 17.700h10M15 28.500h15" style="fill:none"/>',
- R: _B+'<path d="M13.500 35.500V32h18v3.500zM15 32V19.500h15V32z"/><path d="M11.500 19.500l1.300-3V9h4.500v3h3.200V9h4.600v3h3.200V9h4.500v7.500l1.300 3z"/><path d="M15 19.500h15M15 23h15" style="fill:none"/>',
- B: _B+'<path d="M14.500 35.500c0-4.500 1.800-6.500 4.500-8.500-3.200-2-4.800-5-4.800-8.300 0-4.300 3.300-8 8.300-10.200 5 2.200 8.300 5.900 8.300 10.200 0 3.300-1.600 6.300-4.800 8.300 2.700 2 4.500 4 4.500 8.500z"/><circle cx="22.500" cy="7.600" r="3"/><path d="M19.800 15.500l5.700 6.200M16.500 29h12" style="fill:none"/>',
- N: _B+'<path d="M11.500 35.500c-.6-9.500 3-12.500 6.800-17.200-2.700.7-5.300-.4-7-2.700l-.6-3.700 4.800-5.700-.4-4.200 4.800 3c8.300.3 16.300 6 16.800 17.800.2 5 .1 9.500.1 13z"/><circle cx="21" cy="14.200" r="1.500" style="fill:var(--ps)"/><path d="M12.500 17.500l2 .3M22 9.700c5.200 1 9.500 5.200 10.800 12.800" style="fill:none"/>',
- Q: _B+'<path d="M11 34.200L7.800 14.800l7.700 9 2.600-13.300 4.400 11.800 4.400-11.800 2.600 13.300 7.700-9L34 34.200c-3.500-1.300-7.600-1.700-11.500-1.700s-8 .4-11.500 1.700z"/><circle cx="7.800" cy="12.300" r="2.500"/><circle cx="17.200" cy="8.300" r="2.500"/><circle cx="22.500" cy="6.300" r="2.500"/><circle cx="27.800" cy="8.300" r="2.500"/><circle cx="37.200" cy="12.300" r="2.500"/><path d="M12.500 29.500c6-1.600 14.500-1.600 20 0" style="fill:none"/>',
- K: _B+'<path d="M12.500 34.200c-4.500-8-4.500-13.800 1-15.800 3.200-1.100 6.200.2 9 3.200 2.800-3 5.800-4.300 9-3.200 5.500 2 5.500 7.800 1 15.800-3.500-1.300-7.700-1.700-10-1.700s-6.500.4-10 1.700z"/><path d="M20.500 20.500V10h4v10.500z"/><path d="M14.500 2.500A8.200 8.200 0 0 0 30.500 2.500 10 10 0 0 1 14.500 2.500z" transform="translate(0 4.200)"/><circle cx="22.500" cy="3.800" r="1.500" style="fill:var(--ps)"/><path d="M13 29.500c6-1.600 13-1.600 19 0" style="fill:none"/>'
+    P: "<clipPath id=\"rh\"><rect x=\"22.500\" y=\"0\" width=\"23\" height=\"45\"/></clipPath><path d=\"M18 17.500C18.800 23.500 17.200 29 13.800 33.300h17.400C27.800 29 26.200 23.500 27 17.500z\"/><path d=\"M18 17.500C18.800 23.500 17.200 29 13.800 33.300h17.400C27.800 29 26.200 23.500 27 17.500z\" class=\"sh\" clip-path=\"url(#rh)\"/><circle cx=\"22.500\" cy=\"10.800\" r=\"4.700\"/><path d=\"M22.500 6.100a4.700 4.700 0 0 1 0 9.400z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M16.300 17.300a6.200 1.800 0 0 1 12.400 0 6.200 1.800 0 0 1-12.400 0z\" /><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\"/><path d=\"M12.200 37.300c.7-2.300 2.400-3.700 4.300-4h12c1.900.3 3.600 1.700 4.300 4z\"/><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M10.300 39.300h24.400\" style=\"fill:none\" stroke-width=\"1.400\"/>",
+    R: "<clipPath id=\"rh\"><rect x=\"22.500\" y=\"0\" width=\"23\" height=\"45\"/></clipPath><path d=\"M13.500 6h4.300v3.200h3.300V6h4.800v3.200h3.300V6h4.300v9h-20z\"/><path d=\"M13.500 6h4.300v3.200h3.300V6h4.800v3.200h3.300V6h4.300v9h-20z\" class=\"sh\" clip-path=\"url(#rh)\"/><path d=\"M15.300 17.500h14.400l2.200 16H13.100z\"/><path d=\"M15.300 17.500h14.400l2.200 16H13.100z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M12.800 14.800h19.400v2.600H12.800z\" /><path class=\"g\" d=\"M11.800 31.500h21.400v2.400H11.800z\" /><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\"/><path d=\"M12.200 37.300c.7-2.300 2.400-3.700 4.300-4h12c1.900.3 3.600 1.700 4.300 4z\"/><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M10.300 39.300h24.400\" style=\"fill:none\" stroke-width=\"1.400\"/>",
+    B: "<clipPath id=\"rh\"><rect x=\"22.500\" y=\"0\" width=\"23\" height=\"45\"/></clipPath><path d=\"M22.500 5.600c4.500 3 6.800 7 6.800 11 0 2.500-1 4.500-2.600 6H18.300c-1.600-1.500-2.600-3.500-2.600-6 0-4 2.300-8 6.800-11z\"/><path d=\"M22.500 5.600c4.500 3 6.800 7 6.800 11 0 2.500-1 4.500-2.600 6H18.300c-1.600-1.500-2.600-3.500-2.600-6 0-4 2.300-8 6.800-11z\" class=\"sh\" clip-path=\"url(#rh)\"/><circle class=\"g\" cx=\"22.5\" cy=\"4.7\" r=\"2.3\"/><path class=\"g\" d=\"M20.300 11.500l4.600 5\" style=\"fill:none\" stroke-width=\"1.600\"/><path class=\"g\" d=\"M16.300 23.200a6.200 1.800 0 0 1 12.400 0 6.200 1.800 0 0 1-12.400 0z\" /><path d=\"M18.500 25.300h8c-.3 3.500 1.300 6.300 4.300 8.800H14.200c3-2.500 4.600-5.300 4.300-8.800z\"/><path d=\"M18.500 25.300h8c-.3 3.500 1.300 6.300 4.300 8.800H14.200c3-2.500 4.600-5.300 4.300-8.800z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M12.500 32h20v2.300h-20z\" /><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\"/><path d=\"M12.200 37.300c.7-2.300 2.400-3.700 4.300-4h12c1.900.3 3.600 1.700 4.300 4z\"/><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M10.300 39.300h24.400\" style=\"fill:none\" stroke-width=\"1.400\"/>",
+    N: "<clipPath id=\"rh\"><rect x=\"22.500\" y=\"0\" width=\"23\" height=\"45\"/></clipPath><g transform=\"translate(22.500 34.300) scale(1.1) translate(-22.500 -34.300)\"><path d=\"M13.200 34.200c-.6-8.500 2-13 6-17-2.300.5-4.600-.6-6.200-2.600l-.4-3.600 3.900-4.700-.3-3.900 4.200 2.700c6.600.4 13.200 5.600 13.700 15.800.2 4.600.1 8.600.1 12.300z\"/><path d=\"M13.200 34.200c-.6-8.500 2-13 6-17-2.300.5-4.600-.6-6.200-2.600l-.4-3.600 3.900-4.700-.3-3.900 4.200 2.700c6.600.4 13.200 5.600 13.700 15.800.2 4.600.1 8.600.1 12.300z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M22.500 8.700c5.600 1.300 10 5.800 11 13.800\" style=\"fill:none\" stroke-width=\"2.800\"/><path class=\"g\" d=\"M19.700 11.200c3.300.6 6 2.500 7.600 5.400M24.200 13.900c2 1.400 3.600 3.300 4.300 5.800\" style=\"fill:none\" stroke-width=\"1.500\"/><circle cx=\"19.800\" cy=\"14.600\" r=\"1.500\" style=\"fill:var(--ps)\"/><path d=\"M13.200 17.800l2.200.3\" style=\"fill:none\"/></g><path class=\"g\" d=\"M12.200 32.200h22.600v2.400H12.200z\" /><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\"/><path d=\"M12.200 37.300c.7-2.300 2.400-3.700 4.300-4h12c1.900.3 3.600 1.700 4.300 4z\"/><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M10.300 39.300h24.400\" style=\"fill:none\" stroke-width=\"1.400\"/>",
+    Q: "<clipPath id=\"rh\"><rect x=\"22.500\" y=\"0\" width=\"23\" height=\"45\"/></clipPath><path d=\"M13 16.200L10.800 8.800l5.100 4.200 1.700-6.700 3.300 5.700 1.600-7.500 1.600 7.500 3.300-5.700 1.700 6.700 5.100-4.200-2.200 7.400z\"/><path d=\"M13 16.200L10.800 8.800l5.100 4.200 1.700-6.700 3.300 5.700 1.600-7.500 1.600 7.500 3.300-5.700 1.700 6.700 5.100-4.200-2.200 7.400z\" class=\"sh\" clip-path=\"url(#rh)\"/><circle class=\"g\" cx=\"10.8\" cy=\"7.6\" r=\"1.7\"/><circle class=\"g\" cx=\"17.6\" cy=\"5\" r=\"1.7\"/><circle class=\"g\" cx=\"22.5\" cy=\"2.6\" r=\"1.7\"/><circle class=\"g\" cx=\"27.4\" cy=\"5\" r=\"1.7\"/><circle class=\"g\" cx=\"34.2\" cy=\"7.6\" r=\"1.7\"/><path class=\"g\" d=\"M12.300 15.200h20.400v2.600H12.300z\" /><path d=\"M15 18h15l3.200 15.800H11.800z\"/><path d=\"M15 18h15l3.200 15.800H11.800z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M11 31.500h23v2.400H11z\" /><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\"/><path d=\"M12.200 37.300c.7-2.300 2.400-3.700 4.300-4h12c1.900.3 3.600 1.700 4.300 4z\"/><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M10.300 39.300h24.400\" style=\"fill:none\" stroke-width=\"1.400\"/>",
+    K: "<clipPath id=\"rh\"><rect x=\"22.500\" y=\"0\" width=\"23\" height=\"45\"/></clipPath><path d=\"M13.800 17L12.600 10.500l4.700 3.500 2.600-4.600 2.600 3.200 2.600-3.200 2.600 4.600 4.700-3.500-1.200 6.500z\"/><path d=\"M13.800 17L12.600 10.500l4.700 3.500 2.600-4.600 2.600 3.200 2.600-3.200 2.600 4.600 4.700-3.500-1.200 6.500z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M12.300 15.800h20.400v2.600H12.300z\" /><path d=\"M14.500 18.800h16l3.500 15H11z\"/><path d=\"M14.500 18.800h16l3.500 15H11z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M10.600 31.500h23.800v2.400H10.600z\" /><path class=\"g\" d=\"M16.500 1A6.500 6.500 0 0 0 28.500 1 14 14 0 0 1 16.500 1z\" transform=\"translate(0 2.600)\"/><path class=\"g\" d=\"M21.500 7h2v3.800h-2z\" /><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\"/><path d=\"M12.200 37.300c.7-2.300 2.400-3.700 4.300-4h12c1.900.3 3.600 1.700 4.300 4z\"/><path d=\"M9.500 41.500h26v-2.700c0-.9-.7-1.500-1.500-1.500H11c-.8 0-1.500.6-1.500 1.500z\" class=\"sh\" clip-path=\"url(#rh)\"/><path class=\"g\" d=\"M10.300 39.300h24.400\" style=\"fill:none\" stroke-width=\"1.400\"/>"
   };
   const pieceEl = (p) => { const s = el("span", "chs-p " + (C.col(p) === "w" ? "w" : "b")); s.innerHTML = '<svg viewBox="0 0 45 45" width="100%" height="100%">' + PIECE[p.toUpperCase()] + "</svg>"; return s; };
 
@@ -4108,7 +4117,7 @@ const CHESS = (() => {
   function burst(n) {
     try {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const cols = ["#39ff88", "#8b5cf6", "#22d3ee", "#b6ffd9", "#f0abfc"], cx = innerWidth / 2, cy = innerHeight * 0.35;
+      const cols = ["#ffffff", "#7f8cff", "#cfd6ff", "#2c2f55", "#eef0ff"], cx = innerWidth / 2, cy = innerHeight * 0.35;
       for (let i = 0; i < (n || 46); i++) {
         const p = document.createElement("i"); p.className = "vpart"; p.style.background = cols[i % cols.length]; p.style.left = cx + "px"; p.style.top = cy + "px"; document.body.appendChild(p);
         const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 260;
@@ -4127,7 +4136,7 @@ const CHESS = (() => {
     } catch (_) {}
   }
   const THEMES = {
-    venom: ["#cfeedd", "#b7e3cc", "#3a2670", "#2d1d57", "linear-gradient(145deg,#39ff88,#8b5cf6)"],
+    venom: ["#dfe2ec", "#c9cddb", "#2a2d3c", "#1b1d29", "linear-gradient(145deg,#ffffff,#5b6bff)"],
     wood: ["#f6e7c4", "#e8d29f", "#ab7c4b", "#8a5d33", "linear-gradient(145deg,#f7dc86,#b8862b 45%,#6b4a12)"],
     green: ["#eeeed2", "#dcdcb4", "#769656", "#5f7d44", "linear-gradient(145deg,#6a8f55,#2d4423)"],
     blue: ["#dee3e6", "#c5cdd3", "#6d8fb3", "#587a9e", "linear-gradient(145deg,#5b7fa6,#2f4a6b)"],
@@ -4152,12 +4161,276 @@ const CHESS = (() => {
   }
 
   // ---------- لوحة الشطرنج ----------
+  // ---------- محرك 3D (WebGL) لمجسمات الشطرنج ----------
+  const R3D = (() => {
+    const V = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+    const persp = (f, a, n, fa) => { const t = 1 / Math.tan(f / 2); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]; };
+    const look = (e, c, u) => { const z = V.norm(V.sub(e, c)), x = V.norm(V.cross(u, z)), y = V.cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -V.dot(x, e), -V.dot(y, e), -V.dot(z, e), 1]; };
+    const mul = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
+    const model = (x, y, z, ry, sy) => { const c = Math.cos(ry), s = Math.sin(ry); return [c, 0, -s, 0, 0, sy, 0, 0, s, 0, c, 0, x, y, z, 1]; };
+
+    // ---- مجمّع المجسمات ----
+    const newMesh = () => ({ p: [], n: [], m: [], i: [] });
+    const vtx = (M, x, y, z, nx, ny, nz, m) => { M.p.push(x, y, z); M.n.push(nx, ny, nz); M.m.push(m); return M.m.length - 1; };
+    const lathe = (M, prof, sl, ox = 0, oy = 0, oz = 0, sc = 1) => {
+      const segs = [];
+      for (let k = 0; k < prof.length - 1; k++) { const a = prof[k], b = prof[k + 1], dr = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dr, dy); if (l < 1e-6) { segs.push(null); continue; } segs.push({ n: [dy / l, -dr / l], m: b[2] || 0 }); }
+      const nrm = (a, b, sharp) => { if (!b || sharp || a.m !== b.m) return a.n; const x = a.n[0] + b.n[0], y = a.n[1] + b.n[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+      const prevSeg = (k) => { for (let j = k - 1; j >= 0; j--) if (segs[j]) return segs[j]; return null; };
+      const nextSeg = (k) => { for (let j = k + 1; j < segs.length; j++) if (segs[j]) return segs[j]; return null; };
+      for (let k = 0; k < segs.length; k++) {
+        const sg = segs[k]; if (!sg) continue; const a = prof[k], b = prof[k + 1];
+        const n0 = nrm(sg, prevSeg(k), a[3]), n1 = nrm(sg, nextSeg(k), b[3]);
+        const base = M.m.length;
+        for (let s = 0; s <= sl; s++) {
+          const ang = s / sl * Math.PI * 2, c = Math.cos(ang), sn = Math.sin(ang);
+          vtx(M, ox + a[0] * c * sc, oy + a[1] * sc, oz + a[0] * sn * sc, n0[0] * c, n0[1], n0[0] * sn, sg.m);
+          vtx(M, ox + b[0] * c * sc, oy + b[1] * sc, oz + b[0] * sn * sc, n1[0] * c, n1[1], n1[0] * sn, sg.m);
+        }
+        for (let s = 0; s < sl; s++) { const i = base + s * 2; M.i.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); }
+      }
+    };
+    const box = (M, cx, cy, cz, sx, sy, sz, ry, m) => {
+      const c = Math.cos(ry), s = Math.sin(ry), hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const rot = (x, z) => [cx + x * c + z * s, cz - x * s + z * c];
+      const faces = [[[1, 0, 0], [[hx, -hy, -hz], [hx, hy, -hz], [hx, hy, hz], [hx, -hy, hz]]], [[-1, 0, 0], [[-hx, -hy, hz], [-hx, hy, hz], [-hx, hy, -hz], [-hx, -hy, -hz]]], [[0, 1, 0], [[-hx, hy, -hz], [-hx, hy, hz], [hx, hy, hz], [hx, hy, -hz]]], [[0, 0, 1], [[-hx, -hy, hz], [hx, -hy, hz], [hx, hy, hz], [-hx, hy, hz]]], [[0, 0, -1], [[hx, -hy, -hz], [-hx, -hy, -hz], [-hx, hy, -hz], [hx, hy, -hz]]]];
+      faces.forEach(([n, vs]) => { const nn = [n[0] * c + n[2] * s, n[1], -n[0] * s + n[2] * c]; const ids = vs.map((v) => { const [x, z] = rot(v[0], v[2]); return vtx(M, x, cy + v[1], z, nn[0], nn[1], nn[2], m); }); M.i.push(ids[0], ids[1], ids[2], ids[0], ids[2], ids[3]); });
+    };
+    const arc = (prof, cr, cy, R, a0, a1, n, m) => { for (let i = 1; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; prof.push([Math.max(0, cr + R * Math.cos(a)), cy + R * Math.sin(a), m || 0]); } };
+    const D = Math.PI / 180;
+    const ball = (M, x, y, z, R, m) => { const pr = [[0, -R, m]]; arc(pr, 0, 0, R, -90 * D, 90 * D, 8, m); lathe(M, pr, 14, x, y, z, 1); };
+    // الهلال (مبثوق)
+    const crescent = (M, cx, cy, cz, R, th, m) => {
+      const N = 20, outer = [], inner = [], c = 0.55 * R, R2 = R * Math.hypot(0.906, 0.55 + 0.423);
+      const ia0 = Math.atan2(-0.423 - 0.55, -0.906), ia1 = Math.atan2(-0.423 - 0.55, 0.906);
+      for (let i = 0; i <= N; i++) { const a = (205 + 130 * i / N) * D; outer.push([R * Math.cos(a), R * Math.sin(a)]); const b = (227 + 86 * i / N) * D; inner.push([R2 / R * R * Math.cos(b), c + R2 * Math.sin(b)]); }
+      const strip = (z, nz) => { const ids = []; for (let i = 0; i <= N; i++) ids.push([vtx(M, cx + outer[i][0], cy + outer[i][1], cz + z, 0, 0, nz, m), vtx(M, cx + inner[i][0], cy + inner[i][1], cz + z, 0, 0, nz, m)]); for (let i = 0; i < N; i++) M.i.push(ids[i][0], ids[i][1], ids[i + 1][0], ids[i][1], ids[i + 1][1], ids[i + 1][0]); };
+      strip(th / 2, 1); strip(-th / 2, -1);
+      const side = (P, sg) => { for (let i = 0; i < N; i++) { const a = P[i], b = P[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = sg * dy / l, ny = -sg * dx / l; const q = [vtx(M, cx + a[0], cy + a[1], cz + th / 2, nx, ny, 0, m), vtx(M, cx + a[0], cy + a[1], cz - th / 2, nx, ny, 0, m), vtx(M, cx + b[0], cy + b[1], cz + th / 2, nx, ny, 0, m), vtx(M, cx + b[0], cy + b[1], cz - th / 2, nx, ny, 0, m)]; M.i.push(q[0], q[1], q[2], q[1], q[3], q[2]); } };
+      side(outer, -1); side(inner, 1);
+    };
+
+    // ---- قاعدة مشتركة (ركيزة + حلقة ذهبية) ----
+    const baseProf = () => [[0, 0, 0, 1], [0.44, 0, 0, 1], [0.46, 0.02, 0], [0.46, 0.075, 0], [0.42, 0.105, 0, 1], [0.43, 0.105, 1, 1], [0.43, 0.15, 1], [0.41, 0.17, 1, 1], [0.40, 0.17, 0, 1], [0.375, 0.2, 0], [0.31, 0.25, 0]];
+    const BODY = (prof, pts) => pts.forEach((p) => prof.push(p));
+    const crown = (M, y0, rim, points, kind) => {
+      // كأس التاج: يتّسع للأعلى
+      const pr = [[0.215, y0, 0, 1], [0.25, y0 + 0.07, 0], [rim * 0.92, y0 + 0.2, 0], [rim, y0 + 0.28, 0], [rim, y0 + 0.30, 1, 1], [rim - 0.005, y0 + 0.34, 1], [rim - 0.06, y0 + 0.345, 0, 1]];
+      lathe(M, pr, 40);
+      for (let k = 0; k < points; k++) { const a = k / points * Math.PI * 2, rr = rim - 0.02; const cone = [[0.055, 0, 0, 1], [0.0, 0.17, 0]]; const cx = Math.cos(a) * rr, cz = Math.sin(a) * rr; lathe(M, cone, 10, cx, y0 + 0.335, cz); ball(M, cx, y0 + 0.335 + 0.2, cz, 0.04, 1); }
+      // قبة داخلية
+      const dome = [[rim - 0.06, y0 + 0.345, 0, 1]]; for (let i = 1; i <= 10; i++) { const a = i / 10 * Math.PI / 2; dome.push([(rim - 0.06) * Math.cos(a), y0 + 0.345 + 0.13 * Math.sin(a), 0]); } lathe(M, dome, 32);
+    };
+    const buildPiece = (t) => {
+      const M = newMesh(), pr = baseProf();
+      if (t === "P") {
+        BODY(pr, [[0.27, 0.33], [0.215, 0.5], [0.165, 0.68], [0.135, 0.82], [0.21, 0.835, 1, 1], [0.21, 0.88, 1], [0.12, 0.905, 1, 1], [0.1, 0.92, 0, 1]]);
+        arc(pr, 0, 1.12, 0.215, -62 * D, 90 * D, 12, 0);
+      } else if (t === "R") {
+        BODY(pr, [[0.28, 0.36], [0.245, 0.62], [0.225, 0.95], [0.3, 1.0], [0.345, 1.03, 1, 1], [0.345, 1.09, 1], [0.3, 1.1, 1, 1], [0.3, 1.2, 0, 1], [0.32, 1.22], [0.32, 1.26, 0, 1], [0.0, 1.26, 0, 1]]);
+      } else if (t === "B") {
+        BODY(pr, [[0.28, 0.36], [0.235, 0.62], [0.19, 0.95], [0.16, 1.1], [0.255, 1.13, 1, 1], [0.255, 1.18, 1], [0.15, 1.205, 1, 1], [0.15, 1.22, 0, 1]]);
+        // رأس الفيل (بيضاوي)
+        pr.push([0.19, 1.28, 0], [0.225, 1.4, 0], [0.225, 1.52, 0], [0.19, 1.65, 0], [0.12, 1.77, 0], [0.04, 1.84, 0], [0, 1.85, 0]);
+      } else if (t === "N") {
+        BODY(pr, [[0.3, 0.33, 0], [0.34, 0.38, 0, 1], [0.34, 0.42, 0, 1]]);
+        pr.push([0.36, 0.42, 1, 1], [0.36, 0.47, 1], [0.335, 0.485, 1, 1], [0.32, 0.485, 0, 1], [0.0, 0.485, 0, 1]);
+      } else if (t === "Q" || t === "K") {
+        const top = t === "K" ? 1.65 : 1.55;
+        BODY(pr, [[0.29, 0.38], [0.25, 0.75], [0.2, 1.2], [0.19, top - 0.06], [0.34, top - 0.03, 1, 1], [0.34, top + 0.03, 1], [0.215, top + 0.045, 1, 1]]);
+      }
+      lathe(M, pr, 44);
+      if (t === "P") { /* مفيش إضافات */ }
+      if (t === "R") { for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + Math.PI / 8; box(M, Math.cos(a) * 0.255, 1.26 + 0.11, Math.sin(a) * 0.255, 0.1, 0.22, 0.175, -a, 0); } }
+      if (t === "B") { ball(M, 0, 1.92, 0, 0.075, 1); }
+      if (t === "N") {
+        const s = 0.043, y0 = 0.485 - 0.03;
+        const W = 260, S = W / 45, cvs = document.createElement("canvas"); cvs.width = cvs.height = W; const cx = cvs.getContext("2d");
+        const sil = new Path2D(KN_HEAD);
+        cx.scale(S, S); cx.fillStyle = "#000"; cx.fill(sil); const mk = cx.getImageData(0, 0, W, W).data;
+        const inside = new Uint8Array(W * W); for (let i = 0; i < W * W; i++) inside[i] = mk[i * 4 + 3] > 127 ? 1 : 0;
+        // قناع العرف الذهبي
+        cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, W); cx.scale(S, S); cx.strokeStyle = "#000"; cx.lineCap = "round"; cx.lineJoin = "round";
+        KN_MANE.forEach(([d, w]) => { cx.lineWidth = w; cx.stroke(new Path2D(d)); });
+        const mm = cx.getImageData(0, 0, W, W).data; const gold = new Float32Array(W * W); for (let i = 0; i < W * W; i++) gold[i] = inside[i] && mm[i * 4 + 3] > 127 ? 1 : 0;
+        // مسافة لأقرب نقطة خارج الشكل
+        const dist = new Float32Array(W * W); for (let i = 0; i < W * W; i++) dist[i] = inside[i] ? 1e9 : 0;
+        for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!inside[i]) continue; dist[i] = Math.min(dist[i], dist[i - 1] + 1, dist[i - W] + 1, dist[i - W - 1] + 1.414, dist[i - W + 1] + 1.414); }
+        for (let y = W - 2; y > 0; y--) for (let x = W - 2; x > 0; x--) { const i = y * W + x; if (!inside[i]) continue; dist[i] = Math.min(dist[i], dist[i + 1] + 1, dist[i + W] + 1, dist[i + W + 1] + 1.414, dist[i + W - 1] + 1.414); }
+        let H = new Float32Array(W * W); const DM = 4.2 * S, T = 0.23;
+        for (let i = 0; i < W * W; i++) if (inside[i]) { const q = Math.min(dist[i] / DM, 1); H[i] = T * (1 - Math.pow(1 - q, 2.3)); }
+        for (let pass = 0; pass < 4; pass++) { const H2 = new Float32Array(W * W); for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!inside[i]) continue; H2[i] = (H[i] * 4 + H[i - 1] + H[i + 1] + H[i - W] + H[i + W]) / 8; } H = H2; }
+        const px = s / S; const idxF = new Int32Array(W * W).fill(-1), idxB = new Int32Array(W * W).fill(-1);
+        const wz = (x) => (x / S - 22.5) * s, wy = (y) => y0 + (34.3 - y / S) * s;
+        for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) {
+          const i = y * W + x; if (!inside[i]) continue;
+          const i2 = (x > 2 && x < W - 3 && y > 2 && y < W - 3) ? 2 : 1, hy = (H[i + i2 * W] - H[i - i2 * W]) / (2 * i2 * px) * -1, hz = (H[i + i2] - H[i - i2]) / (2 * i2 * px); // y الصورة معكوس بالنسبة للعالم
+          const gm = gold[i];
+          let nf = V.norm([1, -hy, -hz]), nb = V.norm([-1, -hy, -hz]);
+          idxF[i] = vtx(M, H[i], wy(y), wz(x), nf[0], nf[1], nf[2], gm); idxB[i] = vtx(M, -H[i], wy(y), wz(x), nb[0], nb[1], nb[2], gm);
+        }
+        for (let y = 1; y < W - 2; y++) for (let x = 1; x < W - 2; x++) {
+          const a = y * W + x, b = a + 1, c = a + W, d = c + 1; if (idxF[a] < 0 || idxF[b] < 0 || idxF[c] < 0 || idxF[d] < 0) continue;
+          M.i.push(idxF[a], idxF[c], idxF[b], idxF[b], idxF[c], idxF[d]); M.i.push(idxB[a], idxB[b], idxB[c], idxB[b], idxB[d], idxB[c]);
+        }
+        // العين
+        const ey = wy(14.6 * S), ez = wz(19.8 * S); [-1, 1].forEach((sg) => { const ex = sg * (H[Math.round(14.6 * S) * W + Math.round(19.8 * S)] || 0.18); const e = [[0, -0.02, 2]]; arc(e, 0, 0, 0.02, -90 * D, 90 * D, 5, 2); lathe(M, e, 10, ex, ey, ez); });
+      }
+      if (t === "Q") crown(M, 1.595, 0.34, 8);
+      if (t === "K") {
+        crown(M, 1.695, 0.34, 4);
+        const yk = 1.695 + 0.345 + 0.16;
+        lathe(M, [[0.035, yk - 0.12, 1, 1], [0.035, yk + 0.1, 1]], 12); crescent(M, 0, yk + 0.25, 0, 0.27, 0.09, 1);
+        ball(M, 0, yk + 0.02, 0, 0.04, 1);
+      }
+      return M;
+    };
+    const KN_HEAD = "M13.2 34.2c-.6-8.5 2-13 6-17-2.3.5-4.6-.6-6.2-2.6l-.4-3.6 3.9-4.7-.3-3.9 4.2 2.7c6.6.4 13.2 5.6 13.7 15.8.2 4.6.1 8.6.1 12.3z";
+    const KN_MANE = [["M22.5 8.7c5.6 1.3 10 5.8 11 13.8", 3.2], ["M21.5 7.2c6.5.8 11.4 6.5 12.6 14", 2.2], ["M27 11c4 2 6 8 6.6 18", 2.6], ["M30 15c1.8 3 2.6 9 2.6 16", 2.2]];
+
+    // ---- GL ----
+    const VS = "attribute vec3 aP;attribute vec3 aN;attribute float aM;uniform mat4 uVP;uniform mat4 uM;varying vec3 vN;varying vec3 vW;varying float vM;void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=mat3(uM)*aN;vM=aM;gl_Position=uVP*w;}";
+    const FS = "precision mediump float;varying vec3 vN;varying vec3 vW;varying float vM;uniform vec3 uBody;uniform vec3 uGold;uniform vec3 uEye;uniform float uDim;uniform float uSpec;vec3 lin(vec3 c){return pow(c,vec3(2.2));}void main(){vec3 N=normalize(vN);vec3 V=normalize(uEye-vW);float g=clamp(vM,0.,1.);float bk=step(.6,uSpec);vec3 base=mix(lin(uBody),lin(uGold),g);if(vM>1.5)base=vec3(.004);vec3 L1=normalize(vec3(-.45,.9,.55));vec3 L2=normalize(vec3(.65,.3,-.45));vec3 L3=normalize(vec3(0.,.4,1.));float w1=clamp((dot(N,L1)+.25)/1.25,0.,1.);float d2=max(dot(N,L2),0.);float d3=max(dot(N,L3),0.);float sky=.5+.5*N.y;vec3 amb=mix(vec3(.10,.09,.085),vec3(.26,.28,.34),sky);vec3 diff=base*(amb+vec3(1.,.95,.85)*w1*1.05+vec3(.5,.6,.9)*d2*.28+vec3(.9,.85,.8)*d3*.2);float ndv=max(dot(N,V),0.);diff+=(1.-g)*(1.-bk)*base*vec3(.12,.06,.01)*pow(1.-ndv,2.);vec3 H=normalize(L1+V);float sp=pow(max(dot(N,H),0.),mix(70.,150.,g))*mix(uSpec,1.6,g);vec3 R=reflect(-V,N);float box=smoothstep(.55,.9,dot(R,normalize(vec3(-.35,.85,.45))))*.9+smoothstep(.6,.95,dot(R,normalize(vec3(.8,.35,-.2))))*.4;float hor=smoothstep(-.1,.6,R.y);vec3 env=mix(vec3(.05,.045,.05),vec3(.45,.5,.6),hor)+vec3(1.)*box;float F=.04+.96*pow(1.-ndv,5.);float refl=mix(mix(.10,.60,bk),.85,g);vec3 tint=mix(vec3(1.),base*2.2,g);vec3 col=diff*(1.-refl*.25)+env*tint*(refl*(.25+.75*F))+vec3(1.,.96,.88)*sp;col=pow(col*uDim,vec3(1./2.2));gl_FragColor=vec4(col,1.);}";
+    const VF = "attribute vec3 aP;attribute vec2 aU;attribute vec4 aC;attribute float aS;uniform mat4 uVP;varying vec2 vU;varying vec4 vC;varying float vS;varying vec3 vP;void main(){vU=aU;vC=aC;vS=aS;vP=aP;gl_Position=uVP*vec4(aP,1.);}";
+    const FF = "precision mediump float;varying vec2 vU;varying vec4 vC;varying float vS;varying vec3 vP;uniform sampler2D uT;void main(){float l=length(vU);float a=vC.a;vec3 c=vC.rgb;if(vS>4.5){float gr=texture2D(uT,vec2(vP.x*.045+vP.z*.01,vP.z*1.3)).g;c*=.55+.95*gr;}else if(vS>3.5){float mb=texture2D(uT,vP.xz*.16+.5).r;c*=.72+.36*mb;}else if(vS>2.5){a*=smoothstep(.98,.7,l)*smoothstep(.5,.72,l);}else if(vS>1.5){a*=smoothstep(1.,.85,l);}else if(vS>.5){a*=smoothstep(1.,0.,l);a*=a;}gl_FragColor=vec4(c,a);}";
+
+    const MC = {};
+    const makeTex = (gl) => {
+      const W = 256, d = new Uint8Array(W * W * 4); const rnd = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
+      const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); const a = rnd(xi, yi), b = rnd(xi + 1, yi), c = rnd(xi, yi + 1), e = rnd(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v; };
+      const fbm = (x, y) => { let t = 0, a = 0.5, f = 1; for (let o = 0; o < 4; o++) { t += a * vn(x * f, y * f); f *= 2; a *= 0.5; } return t; };
+      for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
+        const n = fbm(x / 40, y / 40), vein = Math.pow(1 - Math.abs(Math.sin((x + y * 0.6) / 20 + n * 7)), 14), vein2 = Math.pow(1 - Math.abs(Math.sin((x * 0.5 - y) / 31 + n * 5)), 18);
+        const mb = Math.max(0, Math.min(1, 0.82 + 0.2 * (n - 0.5) - 0.16 * vein - 0.1 * vein2 + 0.04 * (rnd(x, y) - 0.5)));
+        const gr = Math.max(0, Math.min(1, 0.62 + 0.28 * fbm(x / 70, y / 2.5) + 0.12 * Math.sin(y * 0.55 + fbm(x / 50, y / 20) * 5)));
+        const i = (y * W + x) * 4; d[i] = mb * 255; d[i + 1] = gr * 255; d[i + 2] = 128; d[i + 3] = 255;
+      }
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, W, 0, gl.RGBA, gl.UNSIGNED_BYTE, d);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t;
+    };
+    const hex = (h) => { h = String(h || "#888").replace("#", ""); if (h.length === 3) h = h.split("").map((c) => c + c).join(""); const n = parseInt(h, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+
+    function create(cv) {
+      const gl = cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: false }) || cv.getContext("experimental-webgl");
+      if (!gl) return null;
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link"); return p; };
+      let P1, P2; try { P1 = prog(VS, FS); P2 = prog(VF, FF); } catch (e) { return null; }
+      const U1 = (n) => gl.getUniformLocation(P1, n), U2 = (n) => gl.getUniformLocation(P2, n);
+      const meshes = {};
+      "PRBNQK".split("").forEach((t) => {
+        const M = MC[t] || (MC[t] = buildPiece(t)), pb = gl.createBuffer(), nb = gl.createBuffer(), mb = gl.createBuffer(), ib = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(M.p), gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(M.n), gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, mb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(M.m), gl.STATIC_DRAW);
+        const big = M.m.length > 65000; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+        if (big && !gl.getExtension("OES_element_index_uint")) { meshes[t] = null; return; }
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, big ? new Uint32Array(M.i) : new Uint16Array(M.i), gl.STATIC_DRAW);
+        meshes[t] = { pb, nb, mb, ib, n: M.i.length, type: big ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT };
+      });
+      const dyn = gl.createBuffer(), TEX = makeTex(gl);
+      const A1 = { p: gl.getAttribLocation(P1, "aP"), n: gl.getAttribLocation(P1, "aN"), m: gl.getAttribLocation(P1, "aM") };
+      const A2 = { p: gl.getAttribLocation(P2, "aP"), u: gl.getAttribLocation(P2, "aU"), c: gl.getAttribLocation(P2, "aC"), s: gl.getAttribLocation(P2, "aS") };
+      let cam = null;
+
+      function quads(list, VP) { // list: [x,y,z, ux,uy,uz, vx,vy,vz, r,g,b,a, shape]
+        const data = []; const push = (x, y, z, u, v, c, s) => data.push(x, y, z, u, v, c[0], c[1], c[2], c[3], s);
+        list.forEach((q) => { const [cx, cy, cz, ax, ay, az, bx, by, bz, col, shp] = q; const P = (su, sv) => [cx + ax * su + bx * sv, cy + ay * su + by * sv, cz + az * su + bz * sv];
+          const p00 = P(-1, -1), p10 = P(1, -1), p11 = P(1, 1), p01 = P(-1, 1);
+          push(...p00, -1, -1, col, shp); push(...p10, 1, -1, col, shp); push(...p11, 1, 1, col, shp); push(...p00, -1, -1, col, shp); push(...p11, 1, 1, col, shp); push(...p01, -1, 1, col, shp); });
+        if (!data.length) return;
+        gl.useProgram(P2); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TEX); gl.uniform1i(U2("uT"), 0); gl.uniformMatrix4fv(U2("uVP"), false, VP); gl.bindBuffer(gl.ARRAY_BUFFER, dyn); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.DYNAMIC_DRAW);
+        const st = 40; gl.enableVertexAttribArray(A2.p); gl.vertexAttribPointer(A2.p, 3, gl.FLOAT, false, st, 0); gl.enableVertexAttribArray(A2.u); gl.vertexAttribPointer(A2.u, 2, gl.FLOAT, false, st, 12); gl.enableVertexAttribArray(A2.c); gl.vertexAttribPointer(A2.c, 4, gl.FLOAT, false, st, 20); gl.enableVertexAttribArray(A2.s); gl.vertexAttribPointer(A2.s, 1, gl.FLOAT, false, st, 36);
+        gl.drawArrays(gl.TRIANGLES, 0, data.length / 10);
+        [A2.p, A2.u, A2.c, A2.s].forEach((a) => gl.disableVertexAttribArray(a));
+      }
+      function drawPiece(t, M, body, gold, eye, dim, spec, VP) {
+        const m = meshes[t]; if (!m) return;
+        gl.useProgram(P1); gl.uniformMatrix4fv(U1("uVP"), false, VP); gl.uniformMatrix4fv(U1("uM"), false, M); gl.uniform3fv(U1("uBody"), body); gl.uniform3fv(U1("uGold"), gold); gl.uniform3fv(U1("uEye"), eye); gl.uniform1f(U1("uDim"), dim); gl.uniform1f(U1("uSpec"), spec);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.pb); gl.enableVertexAttribArray(A1.p); gl.vertexAttribPointer(A1.p, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.nb); gl.enableVertexAttribArray(A1.n); gl.vertexAttribPointer(A1.n, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.mb); gl.enableVertexAttribArray(A1.m); gl.vertexAttribPointer(A1.m, 1, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.drawElements(gl.TRIANGLES, m.n, m.type, 0);
+        [A1.p, A1.n, A1.m].forEach((a) => gl.disableVertexAttribArray(a));
+      }
+
+      // opts: {S, fl, sel, moves:[{t,...}], last, hint, check, anim:{f,t,k}, cols:{l,d,body:[w,b],gold}, ck}
+      function render(o) {
+        const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(10, cv.clientWidth), h = Math.max(10, cv.clientHeight);
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+        gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+        const asp = w / h, pit = (o.pitch || 54) * D, dist = o.dist || 15.4, sgn = o.fl ? -1 : 1, tgt = o.tgt || [0, 0.35, 0.35 * sgn];
+        const eye = [tgt[0], tgt[1] + Math.sin(pit) * dist, tgt[2] + sgn * Math.cos(pit) * dist];
+        const VP = mul(persp(34 * D, asp, 1, 60), look(eye, tgt, [0, 1, 0]));
+        cam = { eye, tgt, asp, fov: 34 * D, sgn };
+        const sx = (c) => (c - 3.5), sz = (r) => (r - 3.5);
+        const body = [hex(o.cols.w), hex(o.cols.b)], gold = hex(o.cols.gold), colL = hex(o.cols.l), colD = hex(o.cols.d);
+        // انعكاس القطع على اللوح
+        gl.disable(gl.BLEND);
+        const pcs = []; for (let i = 0; i < 64; i++) { const p = o.S.b[i]; if (!p) continue; const r = i >> 3, c = i & 7; let x = sx(c), z = sz(r), y = 0; const white = p === p.toUpperCase(); if (o.anim && o.anim.t === i) { const k = o.anim.k, e = k * k * (3 - 2 * k), fr = o.anim.f >> 3, fc = o.anim.f & 7; x = sx(fc) + (x - sx(fc)) * e; z = sz(fr) + (z - sz(fr)) * e; y = Math.sin(k * Math.PI) * 0.5; } if (o.sel === i) y += 0.12; pcs.push({ t: p.toUpperCase(), white, x, y, z, c: (o.anim && o.anim.t === i) ? (o.anim.t & 7) : c }); }
+        const yaw = (w_, q) => (w_ ? 0 : Math.PI) + (q && q.t === 'N' ? (w_ ? 1 : -1) * (q.c < 4 ? -1 : 1) * 55 * D : 0);
+        pcs.forEach((q) => drawPiece(q.t, model(q.x, -q.y, q.z, yaw(q.white, q), -1), body[q.white ? 0 : 1], gold, eye, 0.42, q.white ? 0.5 : 0.8, VP));
+        // الإطار والجوانب
+        const q = [], BW = 4.55, T = 0.45, wood = [0.17, 0.11, 0.08, 1], wood2 = [0.30, 0.19, 0.12, 1], gd = [...gold, 1];
+        const flat = (cx, cy, cz, ax, ay, az, bx, by, bz, c, s) => q.push([cx, cy, cz, ax, ay, az, bx, by, bz, c, s || 0]);
+        flat(0, -T / 2, BW, BW, 0, 0, 0, T / 2, 0, wood2); flat(0, -T / 2, -BW, BW, 0, 0, 0, T / 2, 0, wood2); flat(BW, -T / 2, 0, 0, 0, BW, 0, T / 2, 0, wood2); flat(-BW, -T / 2, 0, 0, 0, BW, 0, T / 2, 0, wood2);
+        const ring = (a, b, c1, yy, sp) => { flat(0, yy, (a + b) / 2, BW, 0, 0, 0, 0, (b - a) / 2, c1, sp); flat(0, yy, -(a + b) / 2, BW, 0, 0, 0, 0, (b - a) / 2, c1, sp); flat((a + b) / 2, yy, 0, (b - a) / 2, 0, 0, 0, 0, a, c1, sp); flat(-(a + b) / 2, yy, 0, (b - a) / 2, 0, 0, 0, 0, a, c1, sp); };
+        ring(4.0, BW, [0.42, 0.25, 0.14, 1], 0, 5); ring(4.0, 4.08, gd, 0.003);
+        gl.disable(gl.BLEND); quads(q, VP);
+        // مربعات اللوح (شفافة جزئيًا لإظهار الانعكاس)
+        gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        const sqs = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const dk = (r + c) & 1, col = dk ? colD : colL; sqs.push([sx(c), 0.001, sz(r), 0.5, 0, 0, 0, 0, 0.5, [col[0], col[1], col[2], 0.86], 4]); }
+        quads(sqs, VP);
+        gl.depthMask(false);
+        const ov = [], mark = (i, c, s, k) => { const r = i >> 3, cc = i & 7; ov.push([sx(cc), 0.004, sz(r), k || 0.5, 0, 0, 0, 0, k || 0.5, c, s || 0]); };
+        if (o.last) { mark(o.last.f, [1, 0.85, 0.2, 0.30]); mark(o.last.t, [1, 0.85, 0.2, 0.42]); }
+        if (o.hint) { mark(o.hint.f, [0.3, 0.6, 1, 0.5]); mark(o.hint.t, [0.3, 0.6, 1, 0.6]); }
+        if (o.sel >= 0) mark(o.sel, [0.35, 1, 0.55, 0.45]);
+        if (o.ck >= 0) mark(o.ck, [1, 0.15, 0.15, 0.55], 1, 0.9);
+        pcs.forEach((p) => { ov.push([p.x + 0.16, 0.005, p.z - 0.11, 0.78, 0, 0, 0, 0, 0.78, [0, 0, 0, 0.30], 1]); ov.push([p.x + 0.03, 0.006, p.z - 0.02, 0.48, 0, 0, 0, 0, 0.48, [0, 0, 0, 0.55], 1]); });
+        (o.moves || []).forEach((m) => { const cap = o.S.b[m.t] || m.e; mark(m.t, cap ? [1, 0.3, 0.3, 0.85] : [0.25, 0.95, 0.45, 0.8], cap ? 3 : 2, cap ? 0.46 : 0.17); });
+        quads(ov, VP);
+        gl.depthMask(true); gl.disable(gl.BLEND);
+        // القطع
+        pcs.forEach((q2) => drawPiece(q2.t, model(q2.x, q2.y, q2.z, yaw(q2.white, q2), 1), body[q2.white ? 0 : 1], gold, eye, 1, q2.white ? 0.4 : 0.75, VP));
+      }
+      function pick(px, py) { // إحداثيات نسبة للكانفس (0..1) → فهرس مربع أو -1
+        if (!cam) return -1; const nx = px * 2 - 1, ny = 1 - py * 2, f = Math.tan(cam.fov / 2);
+        const fw = V.norm(V.sub(cam.tgt, cam.eye)), rt = V.norm(V.cross(fw, [0, 1, 0])), up = V.cross(rt, fw);
+        const d = V.norm([fw[0] + rt[0] * nx * f * cam.asp + up[0] * ny * f, fw[1] + rt[1] * nx * f * cam.asp + up[1] * ny * f, fw[2] + rt[2] * nx * f * cam.asp + up[2] * ny * f]);
+        const py0 = 0.25; if (Math.abs(d[1]) < 1e-5) return -1; const t = (py0 - cam.eye[1]) / d[1]; if (t < 0) return -1;
+        const x = cam.eye[0] + d[0] * t, z = cam.eye[2] + d[2] * t, c = Math.floor(x + 4), r = Math.floor(z + 4);
+        return c < 0 || c > 7 || r < 0 || r > 7 ? -1 : r * 8 + c;
+      }
+      return { render, pick };
+    }
+    return { create };
+  })();
+
   function mountBoard(host, o) {
     host.innerHTML = "";
-    const frame = el("div", "chs-frame"), grid = el("div", "chs-grid"); frame.appendChild(grid); host.appendChild(frame);
+    const frame = el("div", "chs-frame"), grid = el("div", "chs-grid"), cv = el("canvas", "chs-cv"); frame.appendChild(grid); frame.appendChild(cv); host.appendChild(frame);
+    let r3 = null, r3fail = false, anim = null;
+    const vb = el("button", "chs-v3"); frame.appendChild(vb);
+    const paintVB = () => { vb.textContent = CSET().view === "3d" ? "2D" : "3D"; vb.title = "تبديل العرض 2D / 3D"; };
+    vb.onclick = (e) => { e.stopPropagation(); const c = CSET(); c.view = c.view === "3d" ? "2d" : "3d"; lsSet("venom_chess_set", c); r3fail = false; draw(); };
     let S = null, last = null, flip = false, flipO = false, sel = -1, moves = [], hint = null, prevKey = null, drag = null;
-    const applyTheme = () => { const t = THEMES[lsGet("venom_chess_theme", "venom")] || THEMES.green; ["l1", "l2", "d1", "d2"].forEach((k, n) => frame.style.setProperty("--" + k, t[n])); frame.style.background = t[4]; const psn = PSETS[CSET().pset] ? CSET().pset : "classic", ps = PSETS[psn]; frame.style.setProperty("--wp", ps[0]); frame.style.setProperty("--bp", ps[1]); frame.style.setProperty("--wps", ps[2] || "#2b2b2b"); frame.style.setProperty("--bps", ps[3] || "#000"); frame.dataset.ps = psn; };
+    const applyTheme = () => { const t = THEMES[lsGet("venom_chess_theme", "venom")] || THEMES.green; ["l1", "l2", "d1", "d2"].forEach((k, n) => frame.style.setProperty("--" + k, t[n])); frame.style.background = t[4]; const psn = PSETS[CSET().pset] ? CSET().pset : "classic", ps = PSETS[psn]; frame.style.setProperty("--wp", ps[0]); frame.style.setProperty("--bp", ps[1]); frame.style.setProperty("--wps", ps[2] || "#2b2b2b"); frame.style.setProperty("--bps", ps[3] || "#000"); frame.style.setProperty("--gd", ps[4] || ps[0]); frame.style.setProperty("--gs", ps[5] || ps[2] || "#2b2b2b"); frame.dataset.ps = psn; };
+    function draw3(k) {
+      const t = THEMES[lsGet("venom_chess_theme", "venom")] || THEMES.green, ps = PSETS[CSET().pset] || PSETS.royal;
+      r3.render({ S, fl: flip !== flipO, sel, moves: sel >= 0 ? moves : [], last, hint, ck: C.inCheck(S, S.t) ? C.kingSq(S, S.t) : -1, anim: anim && k != null ? { f: anim.f, t: anim.t, k } : null, cols: { w: ps[0], b: ps[1], gold: ps[4] || "#d9b24a", l: t[0], d: t[2] } });
+    }
+    function tick() { if (!anim) return; const k = (performance.now() - anim.t0) / 280; if (k >= 1) { anim = null; if (r3 && CSET().view === "3d") draw3(); return; } draw3(k); requestAnimationFrame(tick); }
     function draw() {
+      paintVB();
+      if (CSET().view === "3d" && S) {
+        cv.style.display = "block"; grid.style.display = "none";
+        if (!r3 && !r3fail) { try { r3 = R3D.create(cv); } catch (e) { r3 = null; } if (!r3) { r3fail = true; toast("جهازك مش بيدعم عرض 3D"); } }
+        if (r3) { draw3(anim ? 0 : null); if (anim) requestAnimationFrame(tick); return; }
+        const c = CSET(); c.view = "2d"; lsSet("venom_chess_set", c); paintVB();
+      }
+      cv.style.display = "none"; grid.style.display = "";
       grid.innerHTML = ""; if (!S) return;
       const ck = C.inCheck(S, S.t) ? C.kingSq(S, S.t) : -1;
       const fl = flip !== flipO, CF = CSET();
@@ -4185,7 +4458,7 @@ const CHESS = (() => {
       if (CSET().aq && cand.find((m) => m.p === "q")) return fire(cand.find((m) => m.p === "q"));
       const ov = el("div", "chs-pr");
       ["q", "r", "b", "n"].forEach((k) => { const b = el("button", ""); b.appendChild(pieceEl(S.t === "w" ? k.toUpperCase() : k)); b.onclick = () => { ov.remove(); fire(cand.find((m) => m.p === k)); }; ov.appendChild(b); });
-      grid.appendChild(ov);
+      (grid.style.display === "none" ? frame : grid).appendChild(ov);
     }
     // سحب وإفلات + ضغط
     grid.style.touchAction = "none";
@@ -4213,12 +4486,17 @@ const CHESS = (() => {
       if (q && grid.contains(q)) { const ti = +q.dataset.i; if (ti !== d.i && sel === d.i) { const cand = moves.filter((m) => m.t === ti); if (cand.length) { if (cand[0].p) return promo(cand); return fire(cand[0]); } } }
       draw();
     };
+    cv.style.touchAction = "none"; let dn = -1;
+    const pk = (e) => { const rc = cv.getBoundingClientRect(); return r3 ? r3.pick((e.clientX - rc.left) / rc.width, (e.clientY - rc.top) / rc.height) : -1; };
+    cv.addEventListener("pointerdown", (e) => { if (!r3 || !S || !o.canMove(S)) return; const i = pk(e); if (i < 0) return; dn = i; click(i); });
+    cv.addEventListener("pointerup", (e) => { const d = dn; dn = -1; if (d < 0 || !r3 || !S) return; const i2 = pk(e); if (i2 >= 0 && i2 !== d && sel === d) { const cand = moves.filter((m) => m.t === i2); if (cand.length) { if (cand[0].p) return promo(cand); return fire(cand[0]); } } });
+    try { new ResizeObserver(() => { if (CSET().view === "3d" && r3 && S) draw3(); }).observe(frame); } catch (_) {}
     grid.addEventListener("pointerup", (e) => endDrag(e, false)); grid.addEventListener("pointercancel", (e) => endDrag(e, true));
     return {
       set(state, lastMove, f, quiet) {
         const key = lastMove ? lastMove.f + "-" + lastMove.t + "-" + state.fm + state.t : "";
         if (!quiet && prevKey !== null && key && key !== prevKey) beep(C.inCheck(state, state.t) ? "chk" : lastMove.x ? "cap" : "move");
-        prevKey = key; S = state; last = lastMove; flip = !!f; sel = -1; moves = []; hint = null; applyTheme(); draw();
+        if (key && key !== prevKey && prevKey !== null && lastMove && CSET().view === "3d") anim = { f: lastMove.f, t: lastMove.t, t0: performance.now() }; prevKey = key; S = state; last = lastMove; flip = !!f; sel = -1; moves = []; hint = null; applyTheme(); draw();
       },
       hint(m) { hint = m; draw(); }, redraw() { applyTheme(); draw(); }, flip() { flipO = !flipO; draw(); }
     };
@@ -4661,7 +4939,7 @@ const CHESS = (() => {
   // ---------- أوسمة وإحصائيات ----------
   const ACH = [
     ["first", "🥇 أول فوز", "اكسب أول لعبة ضد بوت", (c) => c.ai.w >= 1], ["w10", "🏅 10 انتصارات", "10 انتصارات ضد البوتات", (c) => c.ai.w >= 10], ["w50", "🏆 50 انتصار", "50 انتصار ضد البوتات", (c) => c.ai.w >= 50],
-    ["bots3", "🤖 صيّاد بوتات", "اهزم 3 بوتات مختلفة", (c) => Object.keys(c.beat).length >= 3], ["bots8", "🤖 قاهر البوتات", "اهزم 8 بوتات", (c) => Object.keys(c.beat).length >= 8], ["botsAll", "🐍 ملك البوتات", "اهزم كل البوتات الـ12", (c) => Object.keys(c.beat).length >= 12],
+    ["bots3", "🤖 صيّاد بوتات", "اهزم 3 بوتات مختلفة", (c) => Object.keys(c.beat).length >= 3], ["bots8", "🤖 قاهر البوتات", "اهزم 8 بوتات", (c) => Object.keys(c.beat).length >= 8], ["botsAll", "🖤 ملك البوتات", "اهزم كل البوتات الـ12", (c) => Object.keys(c.beat).length >= 12],
     ["fast", "⚡ كش مات سريع", "اكسب في أقل من 20 حركة", (c) => c.fast >= 1], ["rev", "📊 محلل", "راجع 5 مباريات", (c) => c.rev >= 5],
     ["pz10", "🧩 حلّال ألغاز", "حل 10 ألغاز", () => PZ().n >= 10], ["pz50", "🧠 عبقري الألغاز", "حل 50 لغز", () => PZ().n >= 50], ["pzs5", "🔥 سلسلة نار", "حل 5 ألغاز ورا بعض", () => PZ().best >= 5],
     ["st10", "⚡ عاصفة 10", "اجمع 10 في عاصفة الألغاز", (c) => c.storm >= 10], ["st25", "🌪 عاصفة 25", "اجمع 25 في عاصفة الألغاز", (c) => c.storm >= 25],
@@ -4700,13 +4978,15 @@ const CHESS = (() => {
     runCleanup(); body.innerHTML = ""; body.appendChild(el("div", "font-bold mb-2", "⚙ إعدادات الشطرنج"));
     const set = (k, v) => { const c = CSET(); c[k] = v; lsSet("venom_chess_set", c); };
     const tog = (label, key) => { const r = el("label", "flex items-center justify-between bg-zinc-900 rounded-xl p-3 mb-2 text-sm"); r.appendChild(el("span", "", label)); const cb = el("input"); cb.type = "checkbox"; cb.checked = !!CSET()[key]; cb.onchange = () => set(key, cb.checked); r.appendChild(cb); body.appendChild(r); };
+    const vr = el("div", "flex gap-2 mb-2"); [["2d", "🖼 2D"], ["3d", "🧊 3D (مجسمات)"]].forEach(([k, lb]) => { const b = el("button", "px-3 py-2 rounded-xl text-sm border border-zinc-700", lb); if ((CSET().view || "2d") === k) b.style.outline = "3px solid #ffd54a"; b.onclick = () => { set("view", k); renderChessSettings(body); }; vr.appendChild(b); });
+    body.appendChild(el("div", "text-xs text-zinc-400 mb-1", "نمط العرض")); body.appendChild(vr);
     tog("ترقية تلقائية لوزير", "aq"); tog("إظهار الحركات المتاحة (النقط)", "dots"); tog("إظهار الإحداثيات على اللوحة", "coords");
     const sr = el("label", "flex items-center justify-between bg-zinc-900 rounded-xl p-3 mb-2 text-sm"); sr.appendChild(el("span", "", "الصوت")); const sc = el("input"); sc.type = "checkbox"; sc.checked = SND.on; sc.onchange = () => { SND.on = sc.checked; lsSet("venom_chess_snd", SND.on); }; sr.appendChild(sc); body.appendChild(sr);
     body.appendChild(el("div", "text-xs text-zinc-400 mt-3 mb-1", "ثيم اللوحة")); const tr = el("div", "flex flex-wrap gap-2 mb-2");
-    const TN = { venom: "🐍 فينوم", wood: "🪵 خشب", green: "🌿 أخضر", blue: "🔵 أزرق", night: "🌙 ليلي", rose: "🌸 وردي" };
+    const TN = { venom: "🖤 فينوم", wood: "🪵 خشب", green: "🌿 أخضر", blue: "🔵 أزرق", night: "🌙 ليلي", rose: "🌸 وردي" };
     Object.keys(THEMES).forEach((k) => { const b = el("button", "px-3 py-2 rounded-xl text-sm border border-zinc-700", TN[k] || k); b.style.background = THEMES[k][2]; b.style.color = "#fff"; if (lsGet("venom_chess_theme", "venom") === k) b.style.outline = "3px solid #ffd54a"; b.onclick = () => { lsSet("venom_chess_theme", k); renderChessSettings(body); }; tr.appendChild(b); }); body.appendChild(tr);
     body.appendChild(el("div", "text-xs text-zinc-400 mt-3 mb-1", "ألوان القطع")); const pr = el("div", "flex flex-wrap gap-2");
-    const PN = { venom: "🐍 فينوم", classic: "كلاسيك", gold: "ذهبي", ice: "ثلجي", rose: "وردي", mono: "أبيض/أسود" };
+    const PN = { royal: "👑 ملكي (أبيض وذهبي)", venom: "🖤 فينوم", classic: "كلاسيك", gold: "ذهبي", ice: "ثلجي", rose: "وردي", mono: "أبيض/أسود" };
     Object.keys(PSETS).forEach((k) => { const b = el("button", "px-3 py-2 rounded-xl text-sm border border-zinc-700", PN[k] || k); b.style.background = "linear-gradient(90deg," + PSETS[k][0] + " 50%," + PSETS[k][1] + " 50%)"; b.style.color = "#888"; b.style.textShadow = "0 0 3px #000, 0 0 3px #fff"; if (CSET().pset === k) b.style.outline = "3px solid #ffd54a"; b.onclick = () => { set("pset", k); renderChessSettings(body); }; pr.appendChild(b); }); body.appendChild(pr);
     body.appendChild(backBtn(body));
   }
@@ -5176,8 +5456,8 @@ const GENQ = (() => {
   const anchor = document.querySelector('#sidebar header button[title="الإعدادات"]'); if (anchor) anchor.before(chip);
   if (anchor && typeof theme !== "undefined" && !document.getElementById("skin-chip")) {
     const sk = el("button", "text-zinc-300 hover:text-white text-lg px-1"); sk.id = "skin-chip";
-    const paint = () => { const v = (theme.skin || "venom") === "venom"; sk.textContent = v ? "🐍" : "⚫"; sk.title = v ? "ثيم فينوم — اضغط للكلاسيك" : "الثيم الكلاسيك — اضغط لفينوم"; };
-    paint(); sk.onclick = () => { saveTheme({ skin: (theme.skin || "venom") === "venom" ? "classic" : "venom" }); paint(); toast((theme.skin === "venom") ? "🐍 ثيم فينوم" : "⚫ الثيم الكلاسيك"); };
+    const paint = () => { const v = (theme.skin || "venom") === "venom"; sk.textContent = v ? "🖤" : "⚫"; sk.title = v ? "ثيم فينوم — اضغط للكلاسيك" : "الثيم الكلاسيك — اضغط لفينوم"; };
+    paint(); sk.onclick = () => { saveTheme({ skin: (theme.skin || "venom") === "venom" ? "classic" : "venom" }); paint(); toast((theme.skin === "venom") ? "🖤 ثيم فينوم" : "⚫ الثيم الكلاسيك"); };
     anchor.before(sk);
   }
   const pg = el("div", "page hidden"); pg.id = "page-arena";
@@ -5275,9 +5555,9 @@ const SETTINGS = {
   },
 
   appearance(body) {
-    const sk = sect("🐍 ثيم فينوم", "الشكل الأساسي لموقعنا: خلفية حية بألوان سامة وزجاج وتوهج. تقدر ترجع للكلاسيك في أي وقت.");
+    const sk = sect("🖤 ثيم فينوم", "الشكل الأساسي لموقعنا: أسود لامع زي سائل الرمز الفضائي مع توهج أبيض/أزرق وزجاج. تقدر ترجع للكلاسيك في أي وقت.");
     const sr = document.createElement("div"); sr.className = "flex gap-2 flex-wrap mb-2";
-    [["venom", "🐍 فينوم (الأساسي)"], ["classic", "⚫ كلاسيك"]].forEach(([k, l]) => sr.appendChild(mkBtn(l, (theme.skin || "venom") === k ? "btn-gold" : "btn-gray", () => { saveTheme({ skin: k }); renderPage("settings"); })));
+    [["venom", "🖤 فينوم (الأساسي)"], ["classic", "⚫ كلاسيك"]].forEach(([k, l]) => sr.appendChild(mkBtn(l, (theme.skin || "venom") === k ? "btn-gold" : "btn-gray", () => { saveTheme({ skin: k }); renderPage("settings"); })));
     sk.appendChild(sr);
     [["aurora", "✨ حركة الخلفية (الشفق)"], ["glass", "🧊 تأثير الزجاج الشفاف"]].forEach(([k, l]) => { const r = document.createElement("label"); r.className = "flex items-center justify-between py-2 text-sm"; r.innerHTML = `<span>${l}</span>`; const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = theme[k] !== false; cb.onchange = () => saveTheme({ [k]: cb.checked }); r.appendChild(cb); sk.appendChild(r); });
     body.appendChild(sk);
