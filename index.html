@@ -80,6 +80,69 @@
   .light .text-amber-400 { color: #b45309 !important; }
   .light .gold { background: linear-gradient(90deg, #b45309, #f59e0b 50%, #b45309); -webkit-background-clip: text; background-clip: text; }
 </style>
+<style id="venom-skin">
+  :root { --hero: linear-gradient(135deg,#2a2112,#16120a); }
+  /* ============ ثيم فينوم 🐍 — الثيم الأساسي ============ */
+  body.venom { --card: rgba(16,11,30,.72); --line: rgba(120,255,180,.16); --glow: rgba(57,255,136,.38); --hero: linear-gradient(135deg,#0c2a1d 0%,#160a36 100%); }
+  body.venom::before { content:""; position:fixed; inset:-22%; z-index:-1; pointer-events:none;
+    background: radial-gradient(40% 35% at 18% 24%, rgba(57,255,136,.22), transparent 70%), radial-gradient(45% 40% at 82% 18%, rgba(139,92,246,.30), transparent 70%), radial-gradient(50% 45% at 62% 86%, rgba(34,211,238,.15), transparent 70%);
+    animation: vAurora 24s ease-in-out infinite alternate; }
+  body.venom::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24'%3E%3Cpath d='M0 12a14 12 0 0 1 28 0M-14 24a14 12 0 0 1 28 0M14 24a14 12 0 0 1 28 0' fill='none' stroke='%2339ff88' stroke-width='1'/%3E%3C/svg%3E"); background-size:28px 24px; }
+  @keyframes vAurora { 0% { transform:translate3d(0,0,0) scale(1) } 50% { transform:translate3d(3%,-2%,0) scale(1.1) rotate(2deg) } 100% { transform:translate3d(-3%,3%,0) scale(1.04) rotate(-2deg) } }
+  body.venom.no-aurora::before { animation:none }
+  body.venom .bg-black { background: transparent !important; }
+  body.venom .page { background: rgba(5,3,10,.80); -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25); }
+  body.venom .bg-zinc-950 { background: rgba(10,7,20,.74) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  body.venom .bg-zinc-900, body.venom .bg-zinc-900\/80, body.venom .bg-zinc-900\/50 { background: rgba(255,255,255,.055) !important; }
+  body.venom .bg-zinc-800 { background: rgba(255,255,255,.09) !important; }
+  body.venom .hover\:bg-zinc-900:hover, body.venom .hover\:bg-zinc-800:hover { background: rgba(57,255,136,.10) !important; }
+  body.venom .border-zinc-800, body.venom .border-zinc-700 { border-color: rgba(255,255,255,.09) !important; }
+  body.venom.no-glass .bg-zinc-950, body.venom.no-glass .page { -webkit-backdrop-filter:none; backdrop-filter:none; background:#0a0714 !important; }
+  body.venom .text-zinc-500 { color: #8d86a8; } body.venom .text-zinc-400 { color: #b2abcc; }
+  body.venom ::selection { background: rgba(57,255,136,.35); }
+  body.venom ::-webkit-scrollbar-thumb { background: linear-gradient(var(--acc), #8b5cf6); }
+  body.venom .gold { background: linear-gradient(90deg,#b6ffd9,#39ff88 28%,#22d3ee 52%,#a78bfa 78%,#b6ffd9); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:vShimmer 7s linear infinite; filter:drop-shadow(0 0 14px rgba(57,255,136,.35)); }
+  @keyframes vShimmer { to { background-position: 200% center } }
+  body.venom .inp { background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.12); transition: box-shadow .2s, border-color .2s; }
+  body.venom .inp:focus { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(57,255,136,.14), 0 0 20px rgba(57,255,136,.18); }
+  body.venom .btn { position:relative; overflow:hidden; transition: transform .12s, filter .15s, box-shadow .25s; }
+  body.venom .btn:active { transform: scale(.95); }
+  body.venom .btn-gold { background: linear-gradient(135deg,#8dffbf,var(--acc) 55%,#19d3a0); color:#03150b; box-shadow: 0 0 0 1px rgba(255,255,255,.28) inset, 0 8px 24px -8px var(--glow); }
+  body.venom .btn-gold::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%); transform:translateX(-120%); transition:transform .65s; }
+  body.venom .btn-gold:hover::after { transform: translateX(120%); }
+  body.venom .btn-gray { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.10); color:#ece8ff; }
+  body.venom .btn-gray:hover { border-color: rgba(57,255,136,.45); box-shadow: 0 0 16px -6px var(--glow); }
+  body.venom .modal > div { background: rgba(14,10,26,.88); border: 1px solid var(--line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 -10px 60px -20px var(--glow); }
+  body.venom #auth-screen > div { position:relative; background: var(--card) !important; border: 1px solid var(--line) !important; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 24px 70px -24px #000, 0 0 70px -24px var(--glow); }
+  @property --ang { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+  body.venom #auth-screen > div::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px; pointer-events:none; background:conic-gradient(from var(--ang), transparent 0 55%, var(--acc), #8b5cf6 80%, transparent 92%); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:vSpin 6s linear infinite; }
+  @keyframes vSpin { to { --ang: 360deg } }
+  body.venom .b-mine { background: linear-gradient(135deg, var(--mine), color-mix(in srgb, var(--mine) 72%, #39ff88 28%)); box-shadow: 0 0 0 1px rgba(57,255,136,.32), 0 8px 22px -10px var(--glow); }
+  body.venom .b-other { background: var(--other); box-shadow: 0 0 0 1px rgba(255,255,255,.07); }
+  body.venom .b-ai { background: linear-gradient(135deg,#1b0b4a,#3a1a8a); }
+  body.venom .chat-row.active { background: linear-gradient(90deg, rgba(57,255,136,.13), transparent); border-inline-start: 3px solid var(--acc); }
+  body.venom .text-amber-400, body.venom .text-amber-300, body.venom .text-amber-500, body.venom .hover\:text-amber-400:hover { color: var(--acc) !important; }
+  body.venom .border-amber-400, body.venom .hover\:border-amber-400:hover, body.venom .border-amber-500\/40, body.venom .border-amber-500\/50, body.venom .border-amber-500\/60, body.venom .border-amber-600\/50, body.venom .border-amber-600\/60 { border-color: color-mix(in srgb, var(--acc) 55%, transparent) !important; }
+  body.venom .bg-amber-500, body.venom .bg-amber-400, body.venom .bg-amber-600 { background: var(--acc) !important; color:#03150b !important; }
+  body.venom .accent-amber-500 { accent-color: var(--acc); }
+  body.venom #toast > div { background: rgba(12,9,24,.92) !important; border-color: var(--acc) !important; box-shadow: 0 10px 34px -10px var(--glow); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  body.venom #empty-state::before { content:"🐍"; font-size:72px; filter:drop-shadow(0 0 26px rgba(57,255,136,.75)); animation:vFloat 4.5s ease-in-out infinite; margin-bottom:6px; }
+  @keyframes vFloat { 50% { transform: translateY(-9px) rotate(-3deg) } }
+  /* الشطرنج بشكل فينوم */
+  body.venom .chs-frame { box-shadow: 0 0 0 1px rgba(57,255,136,.38), 0 0 44px -8px rgba(57,255,136,.38), 0 20px 50px -12px #000; }
+  body.venom .chs-plate { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.10); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  body.venom .chs-plate.turn { border-color: var(--acc); box-shadow: 0 0 18px -4px var(--glow); }
+  body.venom .chs-clk { background: rgba(255,255,255,.08); } body.venom .chs-clk.on { background: var(--acc); color:#03150b; }
+  body.venom .chs-moves { background: rgba(255,255,255,.05); }
+  body.venom .chs-over { background: rgba(14,10,26,.9); border-color: var(--acc); box-shadow: 0 0 46px -10px var(--glow); }
+  body.venom .chs-sq.lm::before, body.venom .chs-sq.sel::before { background: rgba(57,255,136,.36); }
+  .chs-frame[data-ps="venom"] .chs-p.b svg { filter: drop-shadow(0 0 3px rgba(57,255,136,.75)); }
+  .chs-frame[data-ps="venom"] .chs-p.w svg { filter: drop-shadow(0 0 3px rgba(167,139,250,.7)); }
+  .vpart { position:fixed; z-index:200; pointer-events:none; width:9px; height:9px; border-radius:2px; }
+  @media (prefers-reduced-motion: reduce) { body.venom::before, body.venom .gold, body.venom #auth-screen > div::before, body.venom #empty-state::before { animation: none !important; } }
+</style>
+
 </head>
 <body data-view="list" class="text-zinc-100 overflow-hidden">
 
@@ -431,7 +494,7 @@ let recoveryCache = [], deviceReqsAll = [], myDeviceReqs = [], invitesCache = []
 let generalMeta = {}, publicOpen = true;
 let presence = {}, typingMap = {}, receipts = {}, storiesCache = [];
 let kainomPhoto = "";
-let theme = { mode: "dark", accent: "#f59e0b", mine: "#09090b", other: "#ffffff", bg: "" };
+let theme = { mode: "dark", accent: "#f59e0b", mine: "#09090b", other: "#ffffff", bg: "", skin: "venom", aurora: true, glass: true };
 let wall = {}, chatWall = {};
 let myStickers = [];
 
@@ -604,10 +667,13 @@ function applyTheme() {
   if (mode === "auto") mode = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   document.body.classList.toggle("light", mode === "light");
   const s = document.documentElement.style;
-  const acc = hexOk(theme.accent) ? theme.accent : "#f59e0b";
-  const bg = hexOk(theme.bg) ? theme.bg : (mode === "light" ? "#f4f4f5" : "#000000");
-  const mine = hexOk(theme.mine) ? theme.mine : "#09090b";
-  const other = hexOk(theme.other) ? theme.other : "#ffffff";
+  const skinV = (theme.skin || "venom") === "venom", venom = skinV && mode !== "light";
+  document.body.classList.toggle("venom", venom); document.body.classList.toggle("no-aurora", theme.aurora === false); document.body.classList.toggle("no-glass", theme.glass === false);
+  const dflt = (v, d) => !hexOk(v) || v.toLowerCase() === d;
+  const acc = skinV && dflt(theme.accent, "#f59e0b") ? (mode === "light" ? "#0ea66b" : "#39ff88") : (hexOk(theme.accent) ? theme.accent : "#f59e0b");
+  const bg = hexOk(theme.bg) ? theme.bg : (mode === "light" ? "#f4f4f5" : venom ? "#05030a" : "#000000");
+  const mine = venom && dflt(theme.mine, "#09090b") ? "#2a1460" : (hexOk(theme.mine) ? theme.mine : "#09090b");
+  const other = venom && dflt(theme.other, "#ffffff") ? "#1a1430" : (hexOk(theme.other) ? theme.other : "#ffffff");
   s.setProperty("--acc", acc); s.setProperty("--bg", bg);
   s.setProperty("--mine", mine); s.setProperty("--mine-t", lum(mine) > 0.55 ? "#18181b" : "#ffffff");
   s.setProperty("--other", other); s.setProperty("--other-t", lum(other) > 0.55 ? "#18181b" : "#ffffff");
@@ -3894,7 +3960,53 @@ const CHESS = (() => {
     for (const m of order(s, ms)) { const v = -negamax(make(s, m), depth - 1, -Infinity, Infinity, 1) + Math.random() * noise; if (v > bv) { bv = v; best = m; } }
     return best;
   }
-  return { init, legal, make, inCheck, kingSq, status, replay, parse, toStr, aiMove, col, SQ, posKey };
+  function fromFen(f) {
+    const [pp, t, cs, ep, hm, fm] = f.split(" "), b = [];
+    for (const row of pp.split("/")) for (const ch of row) { if (/\d/.test(ch)) for (let k = 0; k < +ch; k++) b.push(""); else b.push(ch); }
+    return { b, t: t || "w", c: { K: (cs || "").includes("K") ? 1 : 0, Q: (cs || "").includes("Q") ? 1 : 0, k: (cs || "").includes("k") ? 1 : 0, q: (cs || "").includes("q") ? 1 : 0 }, ep: !ep || ep === "-" ? -1 : fromSq(ep), hm: +hm || 0, fm: +fm || 1 };
+  }
+  function toFen(s) {
+    let o = ""; for (let r = 0; r < 8; r++) { let e = 0; for (let c = 0; c < 8; c++) { const p = s.b[r * 8 + c]; if (!p) e++; else { if (e) { o += e; e = 0; } o += p; } } if (e) o += e; if (r < 7) o += "/"; }
+    const cs = (s.c.K ? "K" : "") + (s.c.Q ? "Q" : "") + (s.c.k ? "k" : "") + (s.c.q ? "q" : "");
+    return o + " " + s.t + " " + (cs || "-") + " " + (s.ep >= 0 ? SQ(s.ep) : "-") + " " + s.hm + " " + s.fm;
+  }
+  function san(s, m) {
+    const p = s.b[m.f], u = p.toUpperCase(); let txt;
+    if (u === "K" && Math.abs((m.t & 7) - (m.f & 7)) === 2) txt = (m.t & 7) > (m.f & 7) ? "O-O" : "O-O-O";
+    else {
+      let t = "";
+      if (u !== "P") { t = u; const oth = legal(s).filter((o) => o.t === m.t && o.f !== m.f && s.b[o.f] === p); if (oth.length) { const sf = oth.some((o) => (o.f & 7) === (m.f & 7)), sr = oth.some((o) => (o.f >> 3) === (m.f >> 3)); if (!sf) t += "abcdefgh"[m.f & 7]; else if (!sr) t += 8 - (m.f >> 3); else t += SQ(m.f); } }
+      else if (m.x) t += "abcdefgh"[m.f & 7];
+      txt = t + (m.x ? "x" : "") + SQ(m.t) + (m.p ? "=" + m.p.toUpperCase() : "");
+    }
+    const ns = make(s, m); if (inCheck(ns, ns.t)) txt += legal(ns).length ? "+" : "#";
+    return txt;
+  }
+  function pgn(moves, h) {
+    h = Object.assign({ Event: "Venom Chess", Site: "Venom", Date: new Date().toISOString().slice(0, 10).replace(/-/g, "."), White: "?", Black: "?", Result: "*" }, h || {});
+    let s = init(), out = "", line = ""; Object.keys(h).forEach((k) => { out += "[" + k + ' "' + String(h[k]).replace(/"/g, "'") + '"]\n'; });
+    moves.forEach((mv, i) => { const m = parse(s, mv); if (!m) return; line += (i % 2 === 0 ? (i / 2 + 1) + ". " : "") + san(s, m) + " "; s = make(s, m); });
+    return out + "\n" + line.trim() + " " + h.Result + "\n";
+  }
+  function fromSan(tokens) {
+    let s = init(); const out = [];
+    for (const raw of tokens) {
+      const t = raw.replace(/[+#!?]/g, "").replace(/0/g, "O"); const m = legal(s).find((x) => san(s, x).replace(/[+#]/g, "") === t);
+      if (!m) return { moves: out, bad: raw }; out.push(SQ(m.f) + SQ(m.t) + (m.p || "")); s = make(s, m);
+    }
+    return { moves: out, bad: "" };
+  }
+  function parsePgn(txt) {
+    const body = txt.replace(/\[[^\]]*\]/g, " ").replace(/\{[^}]*\}/g, " ").replace(/\([^)]*\)/g, " ").replace(/\$\d+/g, " ").replace(/\d+\.(\.\.)?/g, " ");
+    return fromSan(body.split(/\s+/).filter((x) => x && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(x)));
+  }
+  function search(s, d) {
+    const ms = legal(s); if (!ms.length) return null;
+    let best = null, bv = -Infinity;
+    for (const m of order(s, ms)) { const v = -negamax(make(s, m), d - 1, -Infinity, Infinity, 1); if (v > bv) { bv = v; best = m; } }
+    return { move: best, score: s.t === "w" ? bv : -bv };
+  }
+  return { init, legal, make, inCheck, kingSq, status, replay, parse, toStr, aiMove, search, col, SQ, posKey, fromFen, toFen, san, pgn, parsePgn, fromSan };
 })();
 
 
@@ -3911,30 +4023,62 @@ const CHESS = (() => {
   const titleOf = (r) => { let t = TITLES[0][1]; TITLES.forEach(([m, n]) => { if (r >= m) t = n; }); return t; };
   const AI_NAMES = ["", "🟢 مبتدئ", "🟡 متوسط", "🟠 قوي", "🔴 خبير"];
   const weekId = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const w1 = new Date(d.getFullYear(), 0, 4); return d.getFullYear() + "-W" + String(1 + Math.round(((d - w1) / 864e5 - 3 + ((w1.getDay() + 6) % 7)) / 7)).padStart(2, "0"); };
-  const CS = () => Object.assign({ beat: {}, ai: { w: 0, l: 0, d: 0 }, rated: [] }, lsGet("venom_chess", {}));
+  const CS = () => Object.assign({ beat: {}, ai: { w: 0, l: 0, d: 0 }, rated: [], bots: {}, rev: 0, lessons: [], drills: 0, storm: 0, coord: 0, fast: 0, daily: 0, dstreak: 0, dlast: "", ana: 0, flags: 0 }, lsGet("venom_chess", {}));
+  const CSET = () => Object.assign({ aq: false, dots: true, coords: true, pset: "venom" }, lsGet("venom_chess_set", {}));
+  const BOTS = [
+    { id: "b1", n: "نونو", av: "🐣", lv: 1, elo: 250, bl: 1, hi: "أنا لسه بتعلم الشطرنج 😅", win: "يييي كسبت! 🎉", lose: "برافو عليك، إنت أشطر مني!" },
+    { id: "b2", n: "ميمي", av: "🐱", lv: 2, elo: 450, bl: 0.7, hi: "ميااو! يلا نلعب 🐾", win: "ميااو! فزت 😸", lose: "ميااو... كسبتني 😿" },
+    { id: "b3", n: "حودة", av: "🧒", lv: 2, elo: 650, bl: 0.45, hi: "هغلبك بسهولة! 😎", win: "قلتلك هغلبك 😎", lose: "غشيت أكيد 😤" },
+    { id: "b4", n: "تيتة سعاد", av: "👵", lv: 2, elo: 850, bl: 0.3, hi: "اقعد يا حبيبي وفكر كويس 🍪", win: "كلي بسكوتة وحاول تاني 🍪", lose: "ما شاء الله عليك يا ولد!" },
+    { id: "b5", n: "عم سيد", av: "🧔", lv: 3, elo: 1050, bl: 0.35, hi: "أنا ألعب شطرنج من أيام الملك فاروق 🎩", win: "الخبرة يا بني ☕", lose: "لسه فيه أمل في الجيل ده!" },
+    { id: "b6", n: "الشيف", av: "👨‍🍳", lv: 3, elo: 1250, bl: 0.2, hi: "هطبخلك كش مات على نار هادية 🍳", win: "اتحرقت! 🔥", lose: "الأكلة اتحرقت عندي 😭" },
+    { id: "b7", n: "الأستاذ", av: "👨‍🏫", lv: 3, elo: 1450, bl: 0.12, hi: "ركّز في الافتتاحية يا بطل 📚", win: "راجع أخطاءك بعد اللعبة 📝", lose: "نجحت بامتياز 🌟" },
+    { id: "b8", n: "الكابتن", av: "🧑‍✈️", lv: 4, elo: 1650, bl: 0.18, hi: "استعد للإقلاع ✈️", win: "هبطنا بسلام ✈️", lose: "هبوط اضطراري! 🛬" },
+    { id: "b9", n: "الملكة", av: "👸", lv: 4, elo: 1850, bl: 0.1, hi: "في حضرة الملكة 👑", win: "الملكة دايمًا تكسب 👑", lose: "تستحق التاج... النهارده 👑" },
+    { id: "b10", n: "الساحر", av: "🧙", lv: 4, elo: 2050, bl: 0.05, hi: "عندي خدعة أو اتنين 🪄", win: "سحر! ✨", lose: "إزاي؟! دي مش في الكتاب 😮" },
+    { id: "b11", n: "روبوت-9", av: "🤖", lv: 4, elo: 2250, bl: 0.02, hi: "جاري تحليل نقاط ضعفك... 🔍", win: "نتيجة التحليل: فوز ✅", lose: "خطأ 404: الفوز غير موجود" },
+    { id: "b12", n: "فينوم", av: "🐍", lv: 4, elo: 2450, bl: 0, hi: "أنا اسم الموقع كله... مستعد؟ 🐍", win: "السم وصل 💀", lose: "...مبروك. دي حاجة نادرة." }
+  ];
+  const botMove = (S, bot) => { if (rndf() < bot.bl) { const ms = C.legal(S); return ms[rnd(ms.length)]; } return C.aiMove(S, bot.lv); };
+  const GK = "venom_chess_games";
+  const archive = (rec) => { const a = lsGet(GK, []); a.unshift(rec); lsSet(GK, a.slice(0, 80)); };
+  const copyText = (t) => { try { navigator.clipboard.writeText(t).then(() => toast("📋 اتنسخ"), () => toast("مقدرتش أنسخ، حدده ونسخه بإيدك")); } catch (_) { toast("مقدرتش أنسخ"); } };
+  const PSETS = { venom: ["#d9ffe9", "#241148", "#0b7a43", "#39ff88"], classic: ["#ffffff", "#4a4a4f"], gold: ["#ffe29a", "#5b3a1a"], ice: ["#d8efff", "#1d3557"], rose: ["#ffd6e0", "#6a1b3d"], mono: ["#f2f2f2", "#111111"] };
   const saveCS = (c) => lsSet("venom_chess", c);
 
   // ---------- ستايل فخم ----------
   const st = document.createElement("style");
   st.textContent = `
-  .chs-frame{padding:11px;border-radius:20px;background:linear-gradient(145deg,#f7dc86,#b8862b 45%,#6b4a12);box-shadow:0 12px 34px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.28);width:min(94vw,31rem);margin:0 auto}
-  .chs-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border-radius:9px;overflow:hidden;box-shadow:0 0 0 3px #3b2a0a;direction:ltr;position:relative}
-  .chs-sq{min-width:0;min-height:0;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:calc(min(94vw,31rem)/8*.74);line-height:1;user-select:none;-webkit-user-select:none}
-  .chs-sq.l{background:linear-gradient(135deg,#f6e7c4,#e8d29f)}.chs-sq.d{background:linear-gradient(135deg,#ab7c4b,#8a5d33)}
-  .chs-sq.lm{box-shadow:inset 0 0 0 100px rgba(255,214,74,.42)}.chs-sq.sel{box-shadow:inset 0 0 0 4px #ffd54a,inset 0 0 0 100px rgba(255,214,74,.3)}
-  .chs-sq.chk{background:radial-gradient(circle,#ff3b30 0,rgba(255,59,48,.25) 72%)}
-  .chs-p{z-index:1;transition:transform .12s}.chs-sq:hover .chs-p{transform:scale(1.06)}
-  .chs-p.w{color:#fff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 3px 5px rgba(0,0,0,.5)}
-  .chs-p.b{color:#17120c;text-shadow:0 0 1px rgba(255,255,255,.4),0 2px 4px rgba(0,0,0,.45)}
-  .chs-dot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.28);z-index:2;pointer-events:none}
-  .chs-dot.cap{width:88%;height:88%;background:transparent;border:5px solid rgba(0,0,0,.3)}
-  .chs-co{position:absolute;font:700 10px sans-serif;opacity:.55;z-index:0}
-  .chs-pr{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;gap:8px;z-index:5}
-  .chs-pr button{font-size:calc(min(94vw,31rem)/8*.8);background:#f6e7c4;border-radius:12px;width:18%;aspect-ratio:1;color:#17120c;line-height:1}
-  .chs-plate{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#1c1917,#292524);border:1px solid #57481f;border-radius:12px;padding:6px 10px;margin:8px auto;width:min(94vw,31rem)}
-  .chs-plate.turn{border-color:#ffd54a;box-shadow:0 0 12px rgba(255,213,74,.35)}
-  .chs-cap{font-size:15px;letter-spacing:-2px;min-height:18px;opacity:.9;direction:ltr}
-  .chs-moves{max-height:6.5rem;overflow-y:auto;font-size:12px;color:#a8a29e;direction:ltr;line-height:1.9;display:flex;flex-wrap:wrap;gap:2px 10px}
+  .chs-frame{border-radius:6px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.55);width:min(96vw,34rem);margin:0 auto;--ps:#222}
+  .chs-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;overflow:hidden;direction:ltr;position:relative}
+  .chs-sq{min-width:0;min-height:0;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+  .chs-sq.l{background:var(--l1,#eeeed2)}.chs-sq.d{background:var(--d1,#769656)}
+  .chs-sq.lm::before,.chs-sq.sel::before{content:"";position:absolute;inset:0;background:rgba(255,235,59,.5)}
+  .chs-sq.hint::before{content:"";position:absolute;inset:0;background:rgba(34,197,94,.55)}
+  .chs-sq.chk{background:radial-gradient(circle,#ff2a2a 0,#e83030 35%,rgba(232,48,48,0) 72%),var(--l1)}.chs-sq.chk.d{background:radial-gradient(circle,#ff2a2a 0,#e83030 35%,rgba(232,48,48,0) 72%),var(--d1)}
+  .chs-p{position:relative;z-index:1;width:100%;height:100%;display:block;transition:transform .1s;--pf:#fff;--ps:#222}
+  .chs-p svg{display:block;fill:var(--pf);stroke:var(--ps);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.35))}
+  .chs-p.b{--pf:var(--bp,#4a4a4f);--ps:var(--bps,#000)}.chs-p.w{--pf:var(--wp,#fff);--ps:var(--wps,#2b2b2b)}
+  .chs-sq:hover .chs-p{transform:scale(1.05)}
+  .chs-dot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.2);z-index:2;pointer-events:none}
+  .chs-dot.cap{width:92%;height:92%;background:transparent;border:5px solid rgba(0,0,0,.2)}
+  .chs-co{position:absolute;font:700 11px/1 sans-serif;z-index:0;pointer-events:none}
+  .chs-co.rk{top:3px;left:3px}.chs-co.fl{bottom:2px;right:3px}
+  .chs-sq.l .chs-co{color:var(--d1,#769656)}.chs-sq.d .chs-co{color:var(--l1,#eeeed2)}
+  .chs-pr{position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;gap:8px;z-index:5}
+  .chs-pr button{background:#f1f1e6;border-radius:10px;width:19%;aspect-ratio:1;padding:3px}
+  .chs-plate{display:flex;align-items:center;gap:10px;background:#262421;border-radius:8px;padding:6px 10px;margin:6px auto;width:min(96vw,34rem);border:1px solid #3a3733}
+  .chs-plate.turn{border-color:#81b64c}
+  .chs-av{width:36px;height:36px;border-radius:6px;background:#3c3a36;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+  .chs-clk{font:700 20px/1 ui-monospace,Menlo,monospace;background:#3c3a36;color:#aaa;border-radius:6px;padding:7px 10px;min-width:4.6rem;text-align:center;direction:ltr;flex:none}
+  .chs-clk.on{background:#fff;color:#111}.chs-clk.low{background:#c0392b;color:#fff}
+  .chs-clk:empty,.chs-clk.off{display:none}
+  .chs-cap{font-size:14px;letter-spacing:-3px;min-height:16px;opacity:.9;direction:ltr;color:#cfcfcf}
+  .chs-moves{max-height:5.2rem;overflow-y:auto;font-size:12.5px;color:#bdbdbd;direction:ltr;line-height:1.8;display:flex;flex-wrap:wrap;gap:2px 10px;background:#262421;border-radius:8px;padding:6px 10px;width:min(96vw,34rem);margin-left:auto;margin-right:auto}
+  .chs-over{background:#262421;border:1px solid #81b64c;border-radius:12px;padding:12px;text-align:center;width:min(96vw,34rem);margin:8px auto}
+  .chs-over .t{font-size:20px;font-weight:800}
+  .chs-ev{width:14px;border-radius:4px;overflow:hidden;background:#222;position:relative;flex:none}
+  .chs-ev>i{position:absolute;left:0;right:0;bottom:0;background:#f1f1f1;transition:height .3s}
   .bt-ring{position:relative;width:min(88vw,19rem);aspect-ratio:1;margin:12px auto;border-radius:50%;background:radial-gradient(circle,#292524 0,#1c1917 60%,#0c0a09 100%);border:3px solid #b8862b;box-shadow:0 0 24px rgba(184,134,43,.35)}
   .bt-pl{position:absolute;transform:translate(-50%,-50%);font-size:11px;background:#44403c;border-radius:999px;padding:3px 9px;white-space:nowrap;max-width:7rem;overflow:hidden;text-overflow:ellipsis}
   .bt-pl.hit{background:#ffd54a;color:#000;font-weight:700;box-shadow:0 0 14px #ffd54a}
@@ -3946,23 +4090,86 @@ const CHESS = (() => {
   `;
   document.head.appendChild(st);
 
+  // ---------- قطع شطرنج (SVG مرسومة يدويًا) ----------
+  const _B = '<path d="M8.5 40h28v-3.200c-3.500-1.300-9-1.800-14-1.800s-10.500.5-14 1.800z"/><path d="M11 35.500h23" style="fill:none"/>';
+  const PIECE = {
+ P: _B+'<path d="M22.500 8a5.200 5.200 0 0 1 3 9.500c3.800 1.600 6.200 5.600 6.200 11.200 0 2.700.8 4.200 2 5.300H11.300c1.200-1.100 2-2.600 2-5.300 0-5.600 2.400-9.600 6.200-11.200A5.200 5.200 0 0 1 22.500 8z"/><path d="M17.500 17.700h10M15 28.500h15" style="fill:none"/>',
+ R: _B+'<path d="M13.500 35.500V32h18v3.500zM15 32V19.500h15V32z"/><path d="M11.500 19.500l1.300-3V9h4.500v3h3.200V9h4.600v3h3.200V9h4.500v7.500l1.300 3z"/><path d="M15 19.500h15M15 23h15" style="fill:none"/>',
+ B: _B+'<path d="M14.500 35.500c0-4.500 1.800-6.500 4.500-8.500-3.200-2-4.800-5-4.800-8.300 0-4.300 3.300-8 8.300-10.200 5 2.200 8.300 5.900 8.300 10.200 0 3.300-1.600 6.300-4.800 8.300 2.700 2 4.500 4 4.500 8.500z"/><circle cx="22.500" cy="7.600" r="3"/><path d="M19.800 15.500l5.700 6.200M16.500 29h12" style="fill:none"/>',
+ N: _B+'<path d="M11.500 35.500c-.6-9.500 3-12.500 6.800-17.200-2.700.7-5.300-.4-7-2.700l-.6-3.700 4.800-5.700-.4-4.200 4.800 3c8.300.3 16.300 6 16.800 17.800.2 5 .1 9.500.1 13z"/><circle cx="21" cy="14.200" r="1.500" style="fill:var(--ps)"/><path d="M12.500 17.500l2 .3M22 9.700c5.200 1 9.500 5.200 10.800 12.800" style="fill:none"/>',
+ Q: _B+'<path d="M11 34.200L7.800 14.800l7.700 9 2.600-13.300 4.400 11.800 4.400-11.800 2.600 13.300 7.700-9L34 34.200c-3.500-1.300-7.600-1.700-11.500-1.700s-8 .4-11.500 1.700z"/><circle cx="7.800" cy="12.300" r="2.500"/><circle cx="17.200" cy="8.300" r="2.500"/><circle cx="22.500" cy="6.300" r="2.500"/><circle cx="27.800" cy="8.300" r="2.500"/><circle cx="37.200" cy="12.300" r="2.500"/><path d="M12.500 29.500c6-1.600 14.500-1.600 20 0" style="fill:none"/>',
+ K: _B+'<path d="M12.500 34.200c-4.500-8-4.500-13.800 1-15.800 3.200-1.100 6.200.2 9 3.200 2.800-3 5.800-4.300 9-3.200 5.500 2 5.500 7.800 1 15.800-3.500-1.300-7.700-1.700-10-1.700s-6.500.4-10 1.700z"/><path d="M20.500 20.500V10h4v10.500z"/><path d="M14.500 2.500A8.200 8.200 0 0 0 30.500 2.500 10 10 0 0 1 14.500 2.500z" transform="translate(0 4.200)"/><circle cx="22.500" cy="3.800" r="1.500" style="fill:var(--ps)"/><path d="M13 29.500c6-1.600 13-1.600 19 0" style="fill:none"/>'
+  };
+  const pieceEl = (p) => { const s = el("span", "chs-p " + (C.col(p) === "w" ? "w" : "b")); s.innerHTML = '<svg viewBox="0 0 45 45" width="100%" height="100%">' + PIECE[p.toUpperCase()] + "</svg>"; return s; };
+
+  // ---------- أصوات + ثيمات + افتتاحيات ----------
+  const SND = { on: lsGet("venom_chess_snd", true) };
+  let _ac = null;
+  function burst(n) {
+    try {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const cols = ["#39ff88", "#8b5cf6", "#22d3ee", "#b6ffd9", "#f0abfc"], cx = innerWidth / 2, cy = innerHeight * 0.35;
+      for (let i = 0; i < (n || 46); i++) {
+        const p = document.createElement("i"); p.className = "vpart"; p.style.background = cols[i % cols.length]; p.style.left = cx + "px"; p.style.top = cy + "px"; document.body.appendChild(p);
+        const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 260;
+        p.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: "translate(" + Math.cos(a) * d + "px," + (Math.sin(a) * d + 160) + "px) rotate(" + Math.random() * 720 + "deg)", opacity: 0 }], { duration: 1100 + Math.random() * 700, easing: "cubic-bezier(.15,.8,.3,1)" }).onfinish = () => p.remove();
+      }
+    } catch (_) {}
+  }
+  function beep(kind) {
+    if (!SND.on) return;
+    try {
+      _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = _ac.createOscillator(), g = _ac.createGain(), t = _ac.currentTime;
+      o.type = kind === "cap" ? "square" : "sine"; o.frequency.value = { move: 420, cap: 250, chk: 700, end: 520 }[kind] || 400;
+      g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(kind === "cap" ? 0.12 : 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      o.connect(g); g.connect(_ac.destination); o.start(t); o.stop(t + 0.17);
+    } catch (_) {}
+  }
+  const THEMES = {
+    venom: ["#cfeedd", "#b7e3cc", "#3a2670", "#2d1d57", "linear-gradient(145deg,#39ff88,#8b5cf6)"],
+    wood: ["#f6e7c4", "#e8d29f", "#ab7c4b", "#8a5d33", "linear-gradient(145deg,#f7dc86,#b8862b 45%,#6b4a12)"],
+    green: ["#eeeed2", "#dcdcb4", "#769656", "#5f7d44", "linear-gradient(145deg,#6a8f55,#2d4423)"],
+    blue: ["#dee3e6", "#c5cdd3", "#6d8fb3", "#587a9e", "linear-gradient(145deg,#5b7fa6,#2f4a6b)"],
+    night: ["#9aa3b5", "#8791a6", "#3d4660", "#2f364c", "linear-gradient(145deg,#2a2f45,#12141f)"],
+    rose: ["#fbe3ea", "#f1cdd8", "#c9708a", "#b05672", "linear-gradient(145deg,#e8a3b8,#8f3b58)"]
+  };
+  const OPEN = [
+    ["e2e4", "افتتاحية بيدق الملك (1.e4)"], ["d2d4", "افتتاحية بيدق الوزير (1.d4)"], ["c2c4", "الافتتاحية الإنجليزية"], ["g1f3", "افتتاحية ريتي"], ["f2f4", "افتتاحية بيرد"], ["b2b3", "افتتاحية لارسن"],
+    ["e2e4 e7e5", "الملك المفتوح (Open Game)"], ["e2e4 c7c5", "الدفاع الصقلي (Sicilian)"], ["e2e4 e7e6", "الدفاع الفرنسي (French)"], ["e2e4 c7c6", "دفاع كارو-كان"], ["e2e4 d7d5", "الدفاع الاسكندنافي"], ["e2e4 g8f6", "دفاع ألخين"], ["e2e4 d7d6", "دفاع بيرتس/الفلاحي"],
+    ["e2e4 e7e5 g1f3", "هجوم الحصان الملكي"], ["e2e4 e7e5 g1f3 b8c6", "الحصانان — خط الملك"], ["e2e4 e7e5 g1f3 b8c6 f1b5", "روي لوبيز (Ruy Lopez)"], ["e2e4 e7e5 g1f3 b8c6 f1c4", "الافتتاحية الإيطالية"], ["e2e4 e7e5 g1f3 b8c6 f1c4 f8c5", "جيوكو بيانو"], ["e2e4 e7e5 g1f3 b8c6 f1c4 g8f6", "دفاع الحصانين"], ["e2e4 e7e5 g1f3 b8c6 d2d4", "الافتتاحية الاسكتلندية"], ["e2e4 e7e5 g1f3 g8f6", "دفاع بيتروف (Petrov)"], ["e2e4 e7e5 f2f4", "جامبيت الملك (King's Gambit)"], ["e2e4 e7e5 b1c3", "افتتاحية فيينا"],
+    ["d2d4 d7d5", "بيدق الوزير — الدفاع المتماثل"], ["d2d4 d7d5 c2c4", "جامبيت الوزير (Queen's Gambit)"], ["d2d4 d7d5 c2c4 e7e6", "جامبيت الوزير المرفوض"], ["d2d4 d7d5 c2c4 d5c4", "جامبيت الوزير المقبول"], ["d2d4 g8f6", "الدفاع الهندي"], ["d2d4 g8f6 c2c4 g7g6", "الدفاع الهندي الملكي (King's Indian)"], ["d2d4 g8f6 c2c4 e7e6", "الدفاع الهندي — خط نيمزو/الوزير"], ["d2d4 g8f6 c2c4 e7e6 b1c3 f8b4", "دفاع نيمزو-الهندي"], ["d2d4 f7f5", "الدفاع الهولندي"]
+  ];
+  function openingName(moves) {
+    let best = "", bl = 0; const j = moves.join(" ");
+    OPEN.forEach(([k, n]) => { if ((j === k || j.startsWith(k + " ")) && k.split(" ").length > bl) { bl = k.split(" ").length; best = n; } });
+    return best;
+  }
+  function miniSettings(row, board) {
+    const sb = mkBtn(SND.on ? "🔊" : "🔇", "btn-gray", () => { SND.on = !SND.on; lsSet("venom_chess_snd", SND.on); sb.textContent = SND.on ? "🔊" : "🔇"; if (SND.on) beep("move"); });
+    const tb = mkBtn("🎨 ثيم", "btn-gray", () => { const ks = Object.keys(THEMES), cur = lsGet("venom_chess_theme", "venom"); lsSet("venom_chess_theme", ks[(ks.indexOf(cur) + 1) % ks.length]); if (board) board.redraw(); });
+    row.appendChild(sb); row.appendChild(tb); if (board) row.appendChild(mkBtn("🔄", "btn-gray", () => board.flip()));
+  }
+
   // ---------- لوحة الشطرنج ----------
   function mountBoard(host, o) {
     host.innerHTML = "";
     const frame = el("div", "chs-frame"), grid = el("div", "chs-grid"); frame.appendChild(grid); host.appendChild(frame);
-    let S = null, last = null, flip = false, sel = -1, moves = [];
+    let S = null, last = null, flip = false, flipO = false, sel = -1, moves = [], hint = null, prevKey = null, drag = null;
+    const applyTheme = () => { const t = THEMES[lsGet("venom_chess_theme", "venom")] || THEMES.green; ["l1", "l2", "d1", "d2"].forEach((k, n) => frame.style.setProperty("--" + k, t[n])); frame.style.background = t[4]; const psn = PSETS[CSET().pset] ? CSET().pset : "classic", ps = PSETS[psn]; frame.style.setProperty("--wp", ps[0]); frame.style.setProperty("--bp", ps[1]); frame.style.setProperty("--wps", ps[2] || "#2b2b2b"); frame.style.setProperty("--bps", ps[3] || "#000"); frame.dataset.ps = psn; };
     function draw() {
       grid.innerHTML = ""; if (!S) return;
       const ck = C.inCheck(S, S.t) ? C.kingSq(S, S.t) : -1;
+      const fl = flip !== flipO, CF = CSET();
       for (let vr = 0; vr < 8; vr++) for (let vc = 0; vc < 8; vc++) {
-        const r = flip ? 7 - vr : vr, c = flip ? 7 - vc : vc, i = r * 8 + c, p = S.b[i];
-        const sq = el("div", "chs-sq " + (((r + c) & 1) ? "d" : "l") + (i === sel ? " sel" : "") + (last && (i === last.f || i === last.t) ? " lm" : "") + (i === ck ? " chk" : ""));
-        if (p) sq.appendChild(el("span", "chs-p " + (C.col(p) === "w" ? "w" : "b"), GL[p.toUpperCase()]));
+        const r = fl ? 7 - vr : vr, c = fl ? 7 - vc : vc, i = r * 8 + c, p = S.b[i];
+        const sq = el("div", "chs-sq " + (((r + c) & 1) ? "d" : "l") + (i === sel ? " sel" : "") + (last && (i === last.f || i === last.t) ? " lm" : "") + (hint && (i === hint.f || i === hint.t) ? " hint" : "") + (i === ck ? " chk" : ""));
+        sq.dataset.i = i;
+        if (p) sq.appendChild(pieceEl(p));
         const mv = sel >= 0 ? moves.filter((m) => m.t === i) : [];
-        if (mv.length) sq.appendChild(el("i", "chs-dot" + (p || mv[0].e ? " cap" : "")));
-        if (vc === 0) { const l = el("span", "chs-co", String(8 - r)); l.style.cssText = "top:2px;left:3px;color:" + (((r + c) & 1) ? "#f6e7c4" : "#8a5d33"); sq.appendChild(l); }
-        if (vr === 7) { const l = el("span", "chs-co", "abcdefgh"[c]); l.style.cssText = "bottom:1px;right:3px;color:" + (((r + c) & 1) ? "#f6e7c4" : "#8a5d33"); sq.appendChild(l); }
-        sq.onclick = () => click(i);
+        if (mv.length && CF.dots) sq.appendChild(el("i", "chs-dot" + (p || mv[0].e ? " cap" : "")));
+        if (vc === 0 && CF.coords) sq.appendChild(el("span", "chs-co rk", String(8 - r)));
+        if (vr === 7 && CF.coords) sq.appendChild(el("span", "chs-co fl", "abcdefgh"[c]));
         grid.appendChild(sq);
       }
     }
@@ -3973,13 +4180,48 @@ const CHESS = (() => {
       if (p && C.col(p) === S.t) { sel = i; moves = C.legal(S).filter((m) => m.f === i); } else { sel = -1; moves = []; }
       draw();
     }
-    function fire(m) { sel = -1; moves = []; draw(); o.onMove(m); }
+    function fire(m) { sel = -1; moves = []; hint = null; draw(); o.onMove(m); }
     function promo(cand) {
+      if (CSET().aq && cand.find((m) => m.p === "q")) return fire(cand.find((m) => m.p === "q"));
       const ov = el("div", "chs-pr");
-      ["q", "r", "b", "n"].forEach((k) => { const b = el("button", "", GL[k.toUpperCase()]); b.onclick = () => { ov.remove(); fire(cand.find((m) => m.p === k)); }; ov.appendChild(b); });
+      ["q", "r", "b", "n"].forEach((k) => { const b = el("button", ""); b.appendChild(pieceEl(S.t === "w" ? k.toUpperCase() : k)); b.onclick = () => { ov.remove(); fire(cand.find((m) => m.p === k)); }; ov.appendChild(b); });
       grid.appendChild(ov);
     }
-    return { set(state, lastMove, f) { S = state; last = lastMove; flip = !!f; sel = -1; moves = []; draw(); } };
+    // سحب وإفلات + ضغط
+    grid.style.touchAction = "none";
+    grid.addEventListener("pointerdown", (e) => {
+      const q = e.target.closest ? e.target.closest(".chs-sq") : null; if (!q || !S || !o.canMove(S)) return;
+      const i = +q.dataset.i, p = S.b[i];
+      drag = { i, x: e.clientX, y: e.clientY, ghost: null, own: !!(p && C.col(p) === S.t) };
+      try { grid.setPointerCapture(e.pointerId); } catch (_) {}
+      click(i);
+    });
+    grid.addEventListener("pointermove", (e) => {
+      if (!drag || !drag.own) return;
+      if (!drag.ghost) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+        const src = grid.querySelector('.chs-sq[data-i="' + drag.i + '"] .chs-p'); if (!src) return;
+        const g = src.cloneNode(true); g.style.cssText = "position:fixed;z-index:99;pointer-events:none;line-height:1;transform:translate(-50%,-50%) scale(1.25);font-size:" + getComputedStyle(src).fontSize;
+        g.className = src.className; document.body.appendChild(g); src.style.opacity = ".25"; drag.ghost = g;
+      }
+      drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+    });
+    const endDrag = (e, cancel) => {
+      const d = drag; drag = null; if (!d || !d.ghost) return; d.ghost.remove();
+      if (cancel) { draw(); return; }
+      const t = document.elementFromPoint(e.clientX, e.clientY), q = t && t.closest ? t.closest(".chs-sq") : null;
+      if (q && grid.contains(q)) { const ti = +q.dataset.i; if (ti !== d.i && sel === d.i) { const cand = moves.filter((m) => m.t === ti); if (cand.length) { if (cand[0].p) return promo(cand); return fire(cand[0]); } } }
+      draw();
+    };
+    grid.addEventListener("pointerup", (e) => endDrag(e, false)); grid.addEventListener("pointercancel", (e) => endDrag(e, true));
+    return {
+      set(state, lastMove, f, quiet) {
+        const key = lastMove ? lastMove.f + "-" + lastMove.t + "-" + state.fm + state.t : "";
+        if (!quiet && prevKey !== null && key && key !== prevKey) beep(C.inCheck(state, state.t) ? "chk" : lastMove.x ? "cap" : "move");
+        prevKey = key; S = state; last = lastMove; flip = !!f; sel = -1; moves = []; hint = null; applyTheme(); draw();
+      },
+      hint(m) { hint = m; draw(); }, redraw() { applyTheme(); draw(); }, flip() { flipO = !flipO; draw(); }
+    };
   }
   const START_CNT = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
   function capturedOf(S) { // القطع اللي اتاخدت: {w: [قطع سودا اتاخدت], b: [قطع بيضا اتاخدت]}
@@ -3989,47 +4231,495 @@ const CHESS = (() => {
     return out;
   }
   function moveText(states, moves) { return moves.slice(0, Math.max(0, states.length - 1)).map((mv, i) => { const f = C.parse(states[i], mv); const p = states[i].b[f ? f.f : 0]; return (i % 2 === 0 ? (Math.floor(i / 2) + 1) + ". " : "") + (p ? GL[p.toUpperCase()] : "") + mv.slice(0, 2) + (f && f.x ? "×" : "–") + mv.slice(2); }); }
-  const plate = (name, sub, turn) => { const d = el("div", "chs-plate" + (turn ? " turn" : "")); const n = el("div", "flex-1 min-w-0"); n.appendChild(el("div", "text-sm font-bold truncate", name)); n.appendChild(el("div", "text-[11px] text-zinc-400", sub || "")); d.appendChild(n); const c = el("div", "chs-cap"); d.appendChild(c); d._cap = c; return d; };
+  const VALP = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
+  const matDiff = (S) => { let d = 0; S.b.forEach((p) => { if (p && VALP[p.toUpperCase()]) d += (C.col(p) === "w" ? 1 : -1) * VALP[p.toUpperCase()]; }); return d; };
+  const fmtClk = (ms) => { ms = Math.max(0, ms); const s = Math.floor(ms / 1000), m = Math.floor(s / 60); return ms < 10000 ? (s % 60) + "." + Math.floor((ms % 1000) / 100) : m + ":" + String(s % 60).padStart(2, "0"); };
+  const plate = (name, sub, turn, av) => {
+    const d = el("div", "chs-plate" + (turn ? " turn" : "")); d.appendChild(el("div", "chs-av", av || "👤"));
+    const n = el("div", "flex-1 min-w-0"); n.appendChild(el("div", "text-sm font-bold truncate", name)); n.appendChild(el("div", "text-[11px] text-zinc-400", sub || ""));
+    const c = el("div", "chs-cap"); n.appendChild(c); d.appendChild(n); d._cap = c;
+    const k = el("div", "chs-clk off"); d.appendChild(k); d._clk = k; return d;
+  };
+  const TCS = [["0", "♾ بدون ساعة"], ["3+0", "⚡ 3 د"], ["5+0", "⚡ 5 د"], ["10+0", "⏱ 10 د"], ["3+2", "⚡ 3|2"], ["5+3", "⚡ 5|3"], ["10+5", "⏱ 10|5"], ["15+10", "🕰 15|10"]];
 
-  // ---------- شطرنج ضد الكمبيوتر ----------
-  function aiGame(host, level, myColor) {
-    host.innerHTML = "";
-    let moves = [], over = false, thinking = false, busy = 0;
-    const top = plate("🤖 الكمبيوتر — " + AI_NAMES[level], "مستوى " + level + " من 4", false), bm = el("div"), bot = plate("أنت", "", false), info = el("div", "text-center text-sm my-2 min-h-[1.5rem]"), mv = el("div", "chs-moves my-2"), ctl = el("div", "flex flex-wrap gap-2 justify-center");
-    host.appendChild(top); host.appendChild(bm); host.appendChild(bot); host.appendChild(info); host.appendChild(ctl); host.appendChild(mv);
+  // ---------- تجهيز لعبة ضد بوت (زي chess.com) ----------
+  function aiSetup(host, bot) {
+    runCleanup(); host.innerHTML = "";
+    const hd = el("div", "flex items-center gap-3 mb-3"); hd.appendChild(el("div", "chs-av", bot.av)); const hn = el("div"); hn.appendChild(el("div", "font-bold", bot.n + " — تصنيف " + bot.elo)); hn.appendChild(el("div", "text-[12px] text-amber-300", "💬 " + bot.hi)); hd.appendChild(hn); host.appendChild(hd);
+    let col = "w", tc = lsGet("venom_chess_tc", "0");
+    const chipRow = (title, arr, get, set) => {
+      host.appendChild(el("div", "text-xs text-zinc-400 mb-1 mt-2", title)); const r = el("div", "flex flex-wrap gap-2");
+      const draw = () => { r.innerHTML = ""; arr.forEach(([k, l]) => { const b = el("button", "px-3 py-2 rounded-xl text-sm border " + (get() === k ? "bg-[#81b64c] text-black border-[#81b64c] font-bold" : "bg-zinc-900 border-zinc-700"), l); b.onclick = () => { set(k); draw(); }; r.appendChild(b); }); };
+      draw(); host.appendChild(r);
+    };
+    chipRow("لونك", [["w", "⚪ أبيض"], ["b", "⚫ أسود"], ["r", "🎲 عشوائي"]], () => col, (k) => (col = k));
+    chipRow("الوقت", TCS, () => tc, (k) => { tc = k; lsSet("venom_chess_tc", k); });
+    const row = el("div", "flex gap-2 mt-5");
+    row.appendChild(mkBtn("▶ ابدأ اللعب", "btn-gold !py-3 flex-1 text-lg", () => aiGame(host, bot, col === "r" ? (rnd(2) ? "w" : "b") : col, tc)));
+    row.appendChild(mkBtn("➜ رجوع", "btn-gray", () => renderChess(host))); host.appendChild(row);
+  }
+
+  // ---------- شطرنج ضد بوت ----------
+  function aiGame(host, bot, myColor, tc) {
+    runCleanup(); host.innerHTML = "";
+    const level = bot.lv, T = tc && tc !== "0" ? tc.split("+").map(Number) : null, inc = T ? T[1] * 1000 : 0, tm = { w: T ? T[0] * 60000 : 0, b: T ? T[0] * 60000 : 0 };
+    let moves = [], over = false, thinking = false, running = false, tickAt = 0, hints = 3;
+    const oc = myColor === "w" ? "b" : "w";
+    const top = plate(bot.n, "تصنيف " + bot.elo, false, bot.av), bm = el("div"), bot2 = plate(currentUserDoc && currentUserDoc.name ? currentUserDoc.name : "أنت", "أنت" + (myBoard ? " · " + myBoard.rating : ""), false, "🙂"), info = el("div", "text-center text-sm mt-2 min-h-[1.4rem]"), opn = el("div", "text-center text-[11px] text-amber-300 min-h-[1rem]"), mv = el("div", "chs-moves my-2"), ctl = el("div", "flex flex-wrap gap-2 justify-center my-2");
+    [top, bm, bot2, info, opn, ctl, mv].forEach((x) => host.appendChild(x));
+    const plOf = (c) => (c === myColor ? bot2 : top);
+    if (T) { top._clk.classList.remove("off"); bot2._clk.classList.remove("off"); }
     const board = mountBoard(bm, { canMove: (S) => !over && !thinking && S.t === myColor, onMove: (m) => play(m) });
+    const left = (c) => (running && (moves.length % 2 === 0 ? "w" : "b") === c ? tm[c] - (performance.now() - tickAt) : tm[c]);
+    function paintClocks() {
+      if (!T) return;
+      ["w", "b"].forEach((c) => { const p = plOf(c), ms = left(c), turnC = moves.length % 2 === 0 ? "w" : "b"; p._clk.textContent = fmtClk(ms); p._clk.classList.toggle("on", !over && running && turnC === c); p._clk.classList.toggle("low", ms < 20000 && !over); });
+      if (!over && running) { const c = moves.length % 2 === 0 ? "w" : "b"; if (left(c) <= 0) { tm[c] = 0; paintClocks(); finish({ result: c === "w" ? "b" : "w", why: "انتهى الوقت ⏱" }); } }
+    }
+    if (T) { paintClocks(); cleanup.push(setInterval(paintClocks, 150)); }
+    function stamp() { if (!T) return; const mover = moves.length % 2 === 1 ? "w" : "b", now = performance.now(); if (running) tm[mover] = Math.max(0, tm[mover] - (now - tickAt)) + inc; running = true; tickAt = now; }
     function refresh() {
       const rp = C.replay(moves), S = rp.states[rp.states.length - 1], stt = C.status(S, rp.rep);
       const lastM = moves.length ? C.parse(rp.states[rp.states.length - 2], moves[moves.length - 1]) : null;
       board.set(S, lastM, myColor === "b");
-      const cp = capturedOf(S); top._cap.textContent = (myColor === "w" ? cp.b : cp.w).join(""); bot._cap.textContent = (myColor === "w" ? cp.w : cp.b).join("");
-      top.classList.toggle("turn", !over && S.t !== myColor); bot.classList.toggle("turn", !over && S.t === myColor);
+      const cp = capturedOf(S), md = matDiff(S) * (myColor === "w" ? 1 : -1);
+      top._cap.textContent = (myColor === "w" ? cp.b : cp.w).join("") + (md < 0 ? "  +" + -md : ""); bot2._cap.textContent = (myColor === "w" ? cp.w : cp.b).join("") + (md > 0 ? "  +" + md : "");
+      top.classList.toggle("turn", !over && S.t !== myColor); bot2.classList.toggle("turn", !over && S.t === myColor);
       mv.innerHTML = ""; moveText(rp.states, moves).forEach((t) => mv.appendChild(el("span", "", t))); mv.scrollTop = mv.scrollHeight;
-      if (stt.over) { finish(stt); } else info.textContent = thinking ? "🤔 الكمبيوتر بيفكر..." : S.t === myColor ? (stt.check ? "⚠ كش! دورك" : "دورك") : "دور الكمبيوتر";
+      opn.textContent = moves.length ? (openingName(moves) ? "📖 " + openingName(moves) : "") : "💬 " + bot.av + " " + bot.hi;
+      paintClocks();
+      if (stt.over) finish(stt); else info.textContent = thinking ? "🤔 " + bot.n + " بيفكر..." : S.t === myColor ? (stt.check ? "⚠ كش! دورك" : "دورك") : "دور " + bot.n;
       return { S, stt };
     }
     function finish(stt) {
-      if (over) return; over = true;
-      const win = stt.result === myColor, draw = stt.result === "d";
-      info.textContent = (win ? "🎉 كسبت! " : draw ? "🤝 تعادل. " : "الكمبيوتر كسب 😅 ") + stt.why;
-      const cs = CS(); if (win) { cs.ai.w++; cs.beat[level] = (cs.beat[level] || 0) + 1; } else if (draw) cs.ai.d++; else cs.ai.l++; saveCS(cs);
-      FUN() && FUN().addXp(win ? level * 8 + 4 : draw ? level * 3 : 1, win ? "فوز على الكمبيوتر" : "");
-      ctl.innerHTML = ""; ctl.appendChild(mkBtn("🔄 لعبة جديدة", "btn-gold", () => renderChess(host.parentNode.parentNode ? host : host)));
+      if (over) return; over = true; paintClocks(); beep("end");
+      const win = stt.result === myColor, draw = stt.result === "d"; if (win) burst();
+      info.textContent = "";
+      const cs = CS(); const bs = cs.bots[bot.id] || (cs.bots[bot.id] = { w: 0, l: 0, d: 0 });
+      if (win) { cs.ai.w++; bs.w++; cs.beat[bot.id] = (cs.beat[bot.id] || 0) + 1; if (moves.length <= 40) cs.fast++; } else if (draw) { cs.ai.d++; bs.d++; } else { cs.ai.l++; bs.l++; } if (stt.why && /الوقت/.test(stt.why) && !win) cs.flags++; saveCS(cs);
+      archive({ t: Date.now(), mode: "bot", opp: bot.n, av: bot.av, me: myColor, res: stt.result, moves: moves.slice(), tc: tc || "0", why: stt.why || "" });
+      FUN() && FUN().addXp(win ? Math.round(bot.elo / 150) + 4 : draw ? Math.round(bot.elo / 400) + 2 : 1, win ? "فوز على " + bot.n : "");
+      ctl.innerHTML = ""; const card = el("div", "chs-over"); card.appendChild(el("div", "t", win ? "🎉 كسبت!" : draw ? "🤝 تعادل" : "😅 " + bot.n + " كسب")); card.appendChild(el("div", "text-xs text-zinc-400 mb-1", stt.why || "")); card.appendChild(el("div", "text-sm text-amber-300 mb-3", bot.av + " " + (win ? bot.lose : draw ? "تعادل مستاهل!" : bot.win)));
+      const r = el("div", "flex flex-wrap gap-2 justify-center");
+      r.appendChild(mkBtn("📊 مراجعة المباراة", "btn-gold", () => reviewGame(host, moves.slice(), myColor, () => renderChess(host))));
+      r.appendChild(mkBtn("🔁 ريماتش", "btn-gray", () => aiGame(host, bot, oc, tc)));
+      r.appendChild(mkBtn("📋 PGN", "btn-gray", () => copyText(C.pgn(moves, { White: myColor === "w" ? (currentUserDoc.name || "أنا") : bot.n, Black: myColor === "w" ? bot.n : (currentUserDoc.name || "أنا"), Result: stt.result === "w" ? "1-0" : stt.result === "b" ? "0-1" : "1/2-1/2" }))));
+      r.appendChild(mkBtn("🆕 لعبة جديدة", "btn-gray", () => aiSetup(host, bot))); r.appendChild(mkBtn("✕ خروج", "btn-gray", () => renderChess(host))); card.appendChild(r); ctl.appendChild(card);
     }
-    function play(m) { moves.push(C.toStr(m)); const r = refresh(); if (!r.stt.over) aiTurn(); }
+    function play(m) { moves.push(C.toStr(m)); stamp(); const r = refresh(); if (!r.stt.over) aiTurn(); }
     function aiTurn() {
       const rp = C.replay(moves), S = rp.states[rp.states.length - 1]; if (S.t === myColor || over) return;
-      thinking = true; info.textContent = "🤔 الكمبيوتر بيفكر...";
-      setTimeout(() => { if (over) return; const m = C.aiMove(S, level); thinking = false; if (m) { moves.push(C.toStr(m)); } refresh(); }, 250);
+      thinking = true; info.textContent = "🤔 " + bot.n + " بيفكر...";
+      setTimeout(() => { if (over) return; const m = botMove(S, bot); thinking = false; if (m) { moves.push(C.toStr(m)); stamp(); } refresh(); }, 350 + rnd(500));
     }
-    ctl.appendChild(mkBtn("↩ تراجع", "btn-gray", () => { if (over || thinking || !moves.length) return; const rp = C.replay(moves); moves.pop(); if (C.replay(moves).states.slice(-1)[0].t !== myColor && moves.length) moves.pop(); refresh(); aiTurn(); }));
-    ctl.appendChild(mkBtn("🏳 استسلام", "btn-red", () => { if (!over && confirm("تستسلم؟")) finish({ result: myColor === "w" ? "b" : "w", why: "استسلام" }); }));
-    ctl.appendChild(mkBtn("✕ خروج", "btn-gray", () => renderChess(host)));
+    if (!T) ctl.appendChild(mkBtn("↩ تراجع", "btn-gray", () => { if (over || thinking || !moves.length) return; moves.pop(); if (C.replay(moves).states.slice(-1)[0].t !== myColor && moves.length) moves.pop(); refresh(); }));
+    ctl.appendChild(mkBtn("💡 تلميح", "btn-gray", () => {
+      if (over || thinking) return; const rp = C.replay(moves), S = rp.states[rp.states.length - 1]; if (S.t !== myColor) return;
+      if (hints <= 0) return toast("خلصت التلميحات");
+      hints--; const r = C.search(S, 3); if (r && r.move) { board.hint(r.move); toast("💡 جرّب " + C.toStr(r.move).slice(0, 2) + "–" + C.toStr(r.move).slice(2, 4) + " (متبقي " + hints + ")"); }
+    }));
+    miniSettings(ctl, board);
+    ctl.appendChild(mkBtn("🏳 استسلام", "btn-red", () => { if (!over && confirm("تستسلم؟")) finish({ result: oc, why: "استسلام" }); }));
+    ctl.appendChild(mkBtn("✕", "btn-gray", () => renderChess(host)));
     refresh(); if (myColor === "b") aiTurn();
+  }
+
+  // ---------- مراجعة المباراة (تحليل تقريبي) ----------
+  function reviewGame(host, moves, myColor, back) {
+    runCleanup(); host.innerHTML = "";
+    const rp = C.replay(moves), states = rp.states, n = states.length - 1;
+    host.appendChild(el("div", "font-bold mb-1", "📊 مراجعة المباراة"));
+    const on = openingName(moves); if (on) host.appendChild(el("div", "text-[12px] text-amber-300 mb-1", "📖 الافتتاحية: " + on));
+    const prog = el("div", "text-xs text-zinc-400 mb-2", "⏳ بحلل الحركات... 0%"), wrap = el("div", "flex gap-2 justify-center items-stretch"), evb = el("div", "chs-ev"), evi = el("i"), bm = el("div", "min-w-0");
+    evb.appendChild(evi); wrap.appendChild(evb); wrap.appendChild(bm);
+    const info = el("div", "text-center text-sm my-2 min-h-[2.4rem]"), nav = el("div", "flex gap-2 justify-center my-2"), gr = el("div", "my-2"), sum = el("div", "text-sm my-2"), lst = el("div", "chs-moves my-2");
+    [prog, wrap, info, nav, gr, sum, lst].forEach((x) => host.appendChild(x));
+    const board = mountBoard(bm, { canMove: () => false }), flip = myColor === "b";
+    let cur = n, alive = true; const ev = new Array(n + 1).fill(0), best = new Array(n + 1).fill(null), cls = new Array(n).fill(-1);
+    cleanup.push(() => { alive = false; });
+    const wp = (cp) => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
+    const CL = [["ممتاز ✓", "#81b64c", "✓"], ["جيد", "#a3c97a", ""], ["غير دقيق", "#f0c24b", "?!"], ["خطأ", "#e8903a", "?"], ["خطأ فادح", "#d9453b", "??"]];
+    const texts = moveText(states, moves);
+    function graph() {
+      const W = 300, H = 70, pts = ev.map((v, i) => (n ? (i / n) * W : 0).toFixed(1) + "," + (H / 2 - (Math.max(-600, Math.min(600, v)) / 600) * (H / 2 - 2)).toFixed(1));
+      gr.innerHTML = '<svg viewBox="0 0 300 70" style="width:100%;border-radius:8px;background:#262421;cursor:pointer"><line x1="0" y1="35" x2="300" y2="35" stroke="#555" stroke-width="1"/><polyline fill="none" stroke="#81b64c" stroke-width="2" points="' + pts.join(" ") + '"/><line x1="' + (n ? (cur / n) * W : 0).toFixed(1) + '" y1="0" x2="' + (n ? (cur / n) * W : 0).toFixed(1) + '" y2="70" stroke="#ffd54a" stroke-width="1.5"/></svg>';
+      gr.firstChild.onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); show(Math.max(0, Math.min(n, Math.round(((e.clientX - r.left) / r.width) * n)))); };
+    }
+    function show(k) {
+      cur = k; board.set(states[k], k > 0 ? C.parse(states[k - 1], moves[k - 1]) : null, flip, true);
+      evi.style.height = (flip ? 100 - wp(ev[k]) : wp(ev[k])).toFixed(0) + "%"; evb.style.background = "#222";
+      if (k === 0) info.textContent = "الوضع الابتدائي"; else {
+        const c = cls[k - 1]; info.innerHTML = ""; const t = el("div", "font-bold", texts[k - 1]); info.appendChild(t);
+        if (c >= 0) { const b = el("span", "text-xs", CL[c][0] + " " + CL[c][2]); b.style.color = CL[c][1]; info.appendChild(b); if (c >= 3 && best[k - 1]) { const bs = C.toStr(best[k - 1]); info.appendChild(el("div", "text-[11px] text-zinc-400", "الأفضل كان: " + bs.slice(0, 2) + "–" + bs.slice(2, 4))); } }
+      }
+      graph(); [...lst.children].forEach((s, i) => { s.style.background = i === k - 1 ? "#3c3a36" : ""; });
+    }
+    nav.appendChild(mkBtn("⏮", "btn-gray", () => show(0))); nav.appendChild(mkBtn("◀", "btn-gray", () => show(Math.max(0, cur - 1)))); nav.appendChild(mkBtn("▶", "btn-gray", () => show(Math.min(n, cur + 1)))); nav.appendChild(mkBtn("⏭", "btn-gray", () => show(n)));
+    host.appendChild(mkBtn("➜ رجوع", "btn-gray mt-3", back));
+    show(n);
+    const depth = n <= 40 ? 3 : 2; let k = 0;
+    function step() {
+      if (!alive) return; const t0 = Date.now();
+      while (k <= n && Date.now() - t0 < 50) { const s = states[k], r = C.search(s, depth); if (r) { ev[k] = Math.max(-1500, Math.min(1500, r.score)); best[k] = r.move; } else ev[k] = C.inCheck(s, s.t) ? (s.t === "w" ? -1500 : 1500) : 0; k++; }
+      prog.textContent = "⏳ بحلل الحركات... " + Math.round((100 * k) / (n + 1)) + "%";
+      if (k <= n) setTimeout(step, 0); else done();
+    }
+    function done() {
+      { const c0 = CS(); c0.rev++; saveCS(c0); checkAch(); }
+      prog.textContent = "تحليل تقريبي (عمق " + depth + ") — مش بقوة محركات chess.com لكنه بيدّيك فكرة عن الأخطاء.";
+      const acc = { w: [], b: [] }, cnt = { w: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] };
+      for (let i = 0; i < n; i++) {
+        const mover = states[i].t, a = wp(ev[i]), b2 = wp(ev[i + 1]), before = mover === "w" ? a : 100 - a, after = mover === "w" ? b2 : 100 - b2;
+        let loss = Math.max(0, before - after); if (best[i] && C.toStr(best[i]) === moves[i]) loss = 0;
+        acc[mover].push(Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * loss) - 3.1669)));
+        cls[i] = loss < 2 ? 0 : loss < 5 ? 1 : loss < 10 ? 2 : loss < 20 ? 3 : 4; cnt[mover][cls[i]]++;
+      }
+      const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0);
+      sum.innerHTML = ""; [["w", "⚪ الأبيض"], ["b", "⚫ الأسود"]].forEach(([c, nm]) => {
+        const r = el("div", "bg-zinc-900 rounded-xl p-2 mb-2"); r.appendChild(el("div", "font-bold", nm + (c === myColor ? " (أنت)" : "") + " — الدقة " + avg(acc[c]) + "%"));
+        r.appendChild(el("div", "text-[11px] text-zinc-400", "ممتاز " + cnt[c][0] + " · جيد " + cnt[c][1] + " · غير دقيق " + cnt[c][2] + " · خطأ " + cnt[c][3] + " · فادح " + cnt[c][4])); sum.appendChild(r);
+      });
+      lst.innerHTML = ""; texts.forEach((t, i) => { const s = el("span", "cursor-pointer px-1 rounded", t + " " + CL[cls[i]][2]); s.style.color = CL[cls[i]][1]; s.onclick = () => show(i + 1); lst.appendChild(s); });
+      show(cur);
+    }
+    if (n < 1) { prog.textContent = "مفيش حركات تتراجع."; return; }
+    setTimeout(step, 30);
+  }
+
+  // ---------- ألغاز كش مات ----------
+  const PZ = () => Object.assign({ r: 400, s: 0, best: 0, n: 0 }, lsGet("venom_pz", {}));
+  const mates = (s) => C.legal(s).filter((m) => { const ns = C.make(s, m); return C.inCheck(ns, ns.t) && !C.legal(ns).length; });
+  // ======================= حزمة chess.com-style =======================
+  const mulb = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  const backBtn = (body) => mkBtn("➜ رجوع", "btn-gray mt-3", () => renderChess(body));
+  const card = (title, sub, fn) => { const b = el("button", "text-right rounded-xl p-3 border border-zinc-700 bg-zinc-900 hover:border-amber-400 w-full"); b.appendChild(el("div", "font-bold text-sm", title)); b.appendChild(el("div", "text-[11px] text-zinc-500", sub)); b.onclick = fn; return b; };
+
+  // ---------- مولّد ألغاز سريع (بذرة اختيارية للّغز اليومي) ----------
+  function mate2first(s, fast) {
+    const out = [];
+    for (const m of C.legal(s)) { const ns = C.make(s, m); if (fast && !C.inCheck(ns, ns.t)) continue; const rs = C.legal(ns); if (!rs.length) continue; let ok = true; for (const r of rs) { if (!mates(C.make(ns, r)).length) { ok = false; break; } } if (ok) out.push(m); }
+    return out;
+  }
+  function genPuz(kind, rf, budget) {
+    const t0 = Date.now(), R = (n) => Math.floor(rf() * n);
+    while (Date.now() - t0 < budget) {
+      let s = C.init();
+      for (let k = 0; k < 80; k++) {
+        const ms = C.legal(s); if (!ms.length) break;
+        const caps = ms.filter((m) => m.x), m = caps.length && rf() < 0.5 ? caps[R(caps.length)] : ms[R(ms.length)]; s = C.make(s, m);
+        if (k >= 14 && !C.inCheck(s, s.t) && C.legal(s).length) {
+          if (kind === 1) { if (mates(s).length) return { s, kind }; }
+          else if (rf() < 0.6 && !mates(s).length && mate2first(s, true).length) return { s, kind };
+        }
+      }
+    }
+    return null;
+  }
+  function renderPuzzles(body, opts) {
+    runCleanup(); body.innerHTML = ""; opts = opts || {};
+    let pz = PZ(), cur = null, st2 = null, step = 0, over = true, failed = false;
+    body.appendChild(el("div", "font-bold mb-1", opts.daily ? "📅 لغز اليوم" : "🧩 ألغاز الشطرنج"));
+    const head = el("div", "text-sm text-amber-300 mb-2"), info = el("div", "text-center text-sm my-2 min-h-[2.4rem]"), bm = el("div"), ctl = el("div", "flex flex-wrap gap-2 justify-center my-2");
+    [head, bm, info, ctl].forEach((x) => body.appendChild(x));
+    const board = mountBoard(bm, { canMove: (S) => cur && !over && S.t === cur.turn, onMove: onMv });
+    const paintHead = () => { head.textContent = opts.daily ? "ألغاز يومية محلولة: " + CS().daily + " · سلسلة أيام: " + CS().dstreak : "تصنيف الألغاز: " + pz.r + "  ·  حليت " + pz.n + "  ·  سلسلة " + pz.s + " (أفضل " + pz.best + ")"; };
+    const save = () => lsSet("venom_pz", pz);
+    function fail(msg) { if (!failed) { failed = true; if (!opts.daily) { pz.r = Math.max(0, pz.r - 10); pz.s = 0; save(); } paintHead(); } info.textContent = msg; }
+    function win() {
+      over = true; beep("end");
+      if (opts.daily) { const cs = CS(); if (cs.dlast !== todayStr()) { const y = new Date(Date.now() - 864e5), ys = y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate(); cs.dstreak = cs.dlast === ys ? cs.dstreak + 1 : 1; cs.dlast = todayStr(); cs.daily++; saveCS(cs); FUN() && FUN().addXp(failed ? 2 : 12, "لغز اليوم"); } burst(40); info.textContent = "✅ حليت لغز اليوم! تعالى بكرة لغز جديد."; paintHead(); ctl.innerHTML = ""; ctl.appendChild(backBtn(body)); checkAch(); return; }
+      pz.n++; pz.s++; pz.best = Math.max(pz.best, pz.s); if (!failed) pz.r += cur.kind === 2 ? 16 : 10; save(); paintHead(); burst(30);
+      FUN() && FUN().addXp(failed ? 1 : cur.kind === 2 ? 8 : 5, "لغز شطرنج"); info.textContent = failed ? "✅ حليته (من غير نقاط لأنك غلطت قبل كده)" : "✅ ممتاز! +" + (cur.kind === 2 ? 16 : 10);
+      ctl.innerHTML = ""; ctl.appendChild(mkBtn("▶ اللغز الجاي", "btn-gold", next)); ctl.appendChild(mkBtn("➜ رجوع", "btn-gray", () => renderChess(body))); checkAch();
+    }
+    function onMv(m) {
+      const str = C.toStr(m);
+      if (cur.kind === 1) { if (mates(cur.s).some((x) => C.toStr(x) === str)) { board.set(C.make(cur.s, m), m, cur.turn === "b"); win(); } else { fail("❌ مش كش مات — جرّب حاجة تانية"); board.set(cur.s, null, cur.turn === "b", true); } return; }
+      if (step === 0) {
+        if (mate2first(cur.s, false).some((x) => C.toStr(x) === str)) {
+          const ns = C.make(cur.s, m), rs = C.legal(ns), r = rs[rnd(rs.length)]; board.set(ns, m, cur.turn === "b"); info.textContent = "الخصم لعب… كمّل: كش مات في الحركة الجاية";
+          setTimeout(() => { st2 = C.make(ns, r); step = 1; board.set(st2, r, cur.turn === "b"); }, 500);
+        } else { fail("❌ الحركة دي مش بتجبر كش مات في حركتين"); board.set(cur.s, null, cur.turn === "b", true); }
+      } else { if (mates(st2).some((x) => C.toStr(x) === str)) { board.set(C.make(st2, m), m, cur.turn === "b"); win(); } else { fail("❌ فيه كش مات أسرع — دوّر تاني"); board.set(st2, null, cur.turn === "b", true); } }
+    }
+    function next() {
+      over = true; failed = false; step = 0; info.textContent = "⏳ بجهز لغز..."; ctl.innerHTML = "";
+      setTimeout(() => {
+        let p;
+        if (opts.daily) { const d = new Date(), seed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(), kind = seed % 3 === 0 ? 2 : 1; p = genPuz(kind, mulb(seed), 8000) || genPuz(1, mulb(seed + 1), 8000); }
+        else { const want = pz.r >= 600 && rndf() < Math.min(0.8, (pz.r - 500) / 900) ? 2 : 1; p = genPuz(want, rndf, 2500) || genPuz(1, rndf, 3000); }
+        if (!p) { info.textContent = "معرفتش أجهز لغز، جرّب تاني."; ctl.appendChild(mkBtn("🔄 تاني", "btn-gold", next)); return; }
+        cur = { s: p.s, kind: p.kind, turn: p.s.t }; over = false; board.set(p.s, null, p.s.t === "b", true);
+        info.textContent = "♟ " + (p.s.t === "w" ? "الأبيض" : "الأسود") + " يلعب — كش مات في " + (p.kind === 1 ? "حركة واحدة" : "حركتين");
+        ctl.appendChild(mkBtn("💡 أظهر الحل", "btn-gray", () => { const sol = cur.kind === 1 ? mates(cur.s)[0] : step === 0 ? mate2first(cur.s, false)[0] : mates(st2)[0]; if (sol) { fail("💡 الحل: " + C.toStr(sol).slice(0, 2) + "–" + C.toStr(sol).slice(2, 4)); board.hint(sol); } }));
+        if (!opts.daily) ctl.appendChild(mkBtn("⏭ غيّر اللغز", "btn-gray", next));
+        miniSettings(ctl, board); ctl.appendChild(mkBtn("➜ رجوع", "btn-gray", () => renderChess(body)));
+      }, 40);
+    }
+    paintHead(); next();
+  }
+
+  // ---------- عاصفة الألغاز (3 دقايق) ----------
+  function renderStorm(body) {
+    runCleanup(); body.innerHTML = "";
+    body.appendChild(el("div", "font-bold mb-1", "⚡ عاصفة الألغاز"));
+    body.appendChild(el("div", "text-[11px] text-zinc-500 mb-2", "كش مات في حركة. 3 دقايق، وتخرج بعد 3 غلطات. أحسن نتيجة: " + CS().storm));
+    const head = el("div", "text-center text-lg font-bold my-2"), bm = el("div"), info = el("div", "text-center text-sm my-2 min-h-[1.4rem]"), ctl = el("div", "flex flex-wrap gap-2 justify-center my-2");
+    [head, bm, info, ctl].forEach((x) => body.appendChild(x));
+    let score = 0, strikes = 0, endAt = 0, cur = null, running = false;
+    const board = mountBoard(bm, { canMove: (S) => running && cur && S.t === cur.turn, onMove: onMv });
+    const paint = () => { const t = Math.max(0, endAt - performance.now()); head.textContent = running ? "⏱ " + fmtClk(t).replace(/\.\d$/, "") + "   ✅ " + score + "   ❌ " + "✖".repeat(strikes) : "جاهز؟"; if (running && t <= 0) fin(); };
+    function nextP() { const p = genPuz(1, rndf, 1500); if (!p) { fin(); return; } cur = { s: p.s, turn: p.s.t }; board.set(p.s, null, p.s.t === "b", true); info.textContent = (p.s.t === "w" ? "الأبيض" : "الأسود") + " يلعب — كش مات!"; }
+    function onMv(m) { if (mates(cur.s).some((x) => C.toStr(x) === C.toStr(m))) { score++; beep("chk"); nextP(); } else { strikes++; beep("cap"); if (strikes >= 3) fin(); else board.set(cur.s, null, cur.turn === "b", true); } paint(); }
+    function fin() {
+      if (!running) return; running = false; const cs = CS(); const nb = score > cs.storm; if (nb) { cs.storm = score; saveCS(cs); } FUN() && FUN().addXp(Math.min(40, score * 2), "عاصفة ألغاز");
+      if (nb) burst(); info.textContent = "🏁 خلصت! نتيجتك " + score + (nb ? " — رقم قياسي جديد 🎉" : "") ; paint(); ctl.innerHTML = ""; ctl.appendChild(mkBtn("🔁 تاني", "btn-gold", start)); ctl.appendChild(backBtn(body)); checkAch();
+    }
+    function start() { score = 0; strikes = 0; running = true; endAt = performance.now() + 180000; ctl.innerHTML = ""; ctl.appendChild(mkBtn("⏹ إنهاء", "btn-red", fin)); nextP(); paint(); }
+    cleanup.push(setInterval(paint, 250));
+    ctl.appendChild(mkBtn("▶ ابدأ", "btn-gold !px-8", start)); ctl.appendChild(backBtn(body)); paint();
+    board.set(C.init(), null, false, true);
+  }
+
+  // ---------- تدريب الإحداثيات (الرؤية) ----------
+  function renderCoords(body) {
+    runCleanup(); body.innerHTML = "";
+    body.appendChild(el("div", "font-bold mb-1", "👁 تدريب الإحداثيات"));
+    body.appendChild(el("div", "text-[11px] text-zinc-500 mb-2", "اضغط على المربع المطلوب بأسرع ما تقدر. 30 ثانية. أحسن نتيجة: " + CS().coord));
+    const head = el("div", "text-center my-2"), tgt = el("div", "text-5xl font-bold text-center text-amber-300 my-2"), frame = el("div", "chs-frame"), grid = el("div", "chs-grid"); frame.appendChild(grid);
+    const ctl = el("div", "flex flex-wrap gap-2 justify-center my-3");
+    [head, tgt, frame, ctl].forEach((x) => body.appendChild(x));
+    const t = THEMES[lsGet("venom_chess_theme", "venom")] || THEMES.green; ["l1", "l2", "d1", "d2"].forEach((k, n) => frame.style.setProperty("--" + k, t[n]));
+    let flip = false, running = false, score = 0, wrong = 0, endAt = 0, target = "";
+    const name = (r, c) => "abcdefgh"[c] + (8 - r);
+    function drawG() { grid.innerHTML = ""; for (let vr = 0; vr < 8; vr++) for (let vc = 0; vc < 8; vc++) { const r = flip ? 7 - vr : vr, c = flip ? 7 - vc : vc, sq = el("div", "chs-sq " + (((r + c) & 1) ? "d" : "l")); sq.onclick = () => pick(name(r, c), sq); grid.appendChild(sq); } }
+    const nextT = () => { let n; do { n = name(rnd(8), rnd(8)); } while (n === target); target = n; tgt.textContent = n; };
+    function pick(n, sq) { if (!running) return; if (n === target) { score++; sq.style.boxShadow = "inset 0 0 0 100px rgba(46,204,113,.7)"; beep("move"); nextT(); } else { wrong++; sq.style.boxShadow = "inset 0 0 0 100px rgba(231,76,60,.7)"; beep("cap"); } setTimeout(() => { sq.style.boxShadow = ""; }, 250); }
+    const paint = () => { const left = Math.max(0, endAt - performance.now()); head.textContent = running ? "⏱ " + Math.ceil(left / 1000) + "ث   ✅ " + score + "   ❌ " + wrong : "جاهز؟"; if (running && left <= 0) fin(); };
+    function fin() { running = false; const cs = CS(), nb = score > cs.coord; if (nb) { cs.coord = score; saveCS(cs); } FUN() && FUN().addXp(Math.min(30, score), "تدريب إحداثيات"); tgt.textContent = "🏁 " + score; head.textContent = (nb ? "رقم قياسي جديد! 🎉" : "نتيجتك") + "   ✅ " + score + "   ❌ " + wrong; ctl.innerHTML = ""; start0(); checkAch(); }
+    function start() { score = 0; wrong = 0; running = true; endAt = performance.now() + 30000; ctl.innerHTML = ""; nextT(); paint(); }
+    function start0() { ctl.appendChild(mkBtn("▶ ابدأ", "btn-gold !px-8", start)); ctl.appendChild(mkBtn(flip ? "⚫ من ناحية الأسود" : "⚪ من ناحية الأبيض", "btn-gray", () => { flip = !flip; drawG(); ctl.innerHTML = ""; start0(); })); ctl.appendChild(backBtn(body)); }
+    cleanup.push(setInterval(paint, 200)); drawG(); start0(); paint();
+  }
+
+  // ---------- تدريبات الإنهاء (كش مات بقطع قليلة) ----------
+  const cheb = (a, b) => Math.max(Math.abs((a & 7) - (b & 7)), Math.abs((a >> 3) - (b >> 3)));
+  function drillPos(kind) {
+    for (let tries = 0; tries < 500; tries++) {
+      const b = Array(64).fill(""), free = () => { let q; do { q = rnd(64); } while (b[q]); return q; };
+      const wk = free(); b[wk] = "K"; let bk; do { bk = free(); } while (cheb(wk, bk) < 2); b[bk] = "k";
+      const pcs = kind === "q" ? ["Q"] : kind === "r" ? ["R"] : ["R", "R"];
+      let ok = true; pcs.forEach((p) => { const q = free(); b[q] = p; if (cheb(q, bk) < 2 && cheb(q, wk) > 1) ok = false; });
+      const s = { b, t: "w", c: { K: 0, Q: 0, k: 0, q: 0 }, ep: -1, hm: 0, fm: 1 };
+      if (!ok || C.inCheck(s, "b") || C.status(s, 1).over) continue; return s;
+    }
+    return C.fromFen("7k/8/6K1/8/8/8/8/Q7 w - - 0 1");
+  }
+  function renderDrills(body, kind) {
+    runCleanup(); body.innerHTML = "";
+    if (!kind) {
+      body.appendChild(el("div", "font-bold mb-2", "♚ تدريبات الإنهاء"));
+      body.appendChild(el("div", "text-[11px] text-zinc-500 mb-3", "المطلوب: كش مات في أقل من 30 حركة. بتلعب بالأبيض والكمبيوتر بيدافع. حلّيت: " + CS().drills));
+      const g = el("div", "grid grid-cols-1 gap-2"); g.appendChild(card("👑 كش مات بالوزير والملك", "أسهل تدريب", () => renderDrills(body, "q"))); g.appendChild(card("🏰 كش مات بقلعة والملك", "محتاج تفهم المعارضة والتضييق", () => renderDrills(body, "r"))); g.appendChild(card("🏰🏰 كش مات بقلعتين (السلم)", "تقنية السلم", () => renderDrills(body, "rr")));
+      body.appendChild(g); body.appendChild(backBtn(body)); return;
+    }
+    body.appendChild(el("div", "font-bold mb-1", kind === "q" ? "👑 وزير + ملك ضد ملك" : kind === "r" ? "🏰 قلعة + ملك ضد ملك" : "🏰🏰 قلعتين + ملك"));
+    const info = el("div", "text-center text-sm my-2 min-h-[1.4rem]"), bm = el("div"), ctl = el("div", "flex flex-wrap gap-2 justify-center my-2");
+    [bm, info, ctl].forEach((x) => body.appendChild(x));
+    let S = null, n = 0, done = false;
+    const board = mountBoard(bm, { canMove: (s) => !done && s.t === "w", onMove: (m) => { S = C.make(S, m); n++; board.set(S, m, false); const st = C.status(S, 1); if (st.over) return end(st); if (n >= 30) return end({ over: 1, result: "d", why: "عدّى 30 حركة" }); info.textContent = "حركة " + n + " من 30"; setTimeout(() => { const r = C.aiMove(S, 2); if (!r) return end(C.status(S, 1)); S = C.make(S, r); board.set(S, r, false); const st2 = C.status(S, 1); if (st2.over) end(st2); }, 350); } });
+    function end(st) { done = true; const ok = st.result === "w"; info.textContent = ok ? "🎉 كش مات في " + n + " حركة!" : "❌ " + (st.why || "ماتمش") + " — جرّب تاني"; if (ok) { burst(34); const cs = CS(); cs.drills++; saveCS(cs); FUN() && FUN().addXp(8, "تدريب إنهاء"); beep("end"); checkAch(); } }
+    function newP() { S = drillPos(kind); n = 0; done = false; board.set(S, null, false, true); info.textContent = "دورك — أبيض يلعب"; }
+    ctl.appendChild(mkBtn("🔄 وضع جديد", "btn-gold", newP));
+    ctl.appendChild(mkBtn("💡 تلميح", "btn-gray", () => { if (done) return; const r = C.search(S, 3); if (r && r.move) board.hint(r.move); }));
+    miniSettings(ctl, board); ctl.appendChild(mkBtn("➜ رجوع", "btn-gray", () => renderDrills(body))); newP();
+  }
+
+  // ---------- دروس ----------
+  const LESSONS = [
+    { id: "l_rook", t: "🏰 القلعة", txt: "القلعة بتتحرك أفقي ورأسي لأي عدد من المربعات. جرّب تحرك القلعة وشوف الدواير.", fen: "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1", free: 1 },
+    { id: "l_bishop", t: "🐘 الفيل", txt: "الفيل بيمشي بالقُطر، وفضل طول عمره على نفس لون المربعات.", fen: "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1", free: 1 },
+    { id: "l_knight", t: "🐴 الحصان", txt: "الحصان بيتحرك على شكل حرف L وبيقدر يقفز فوق القطع.", fen: "4k3/8/8/8/3N4/8/8/4K3 w - - 0 1", free: 1 },
+    { id: "l_queen", t: "👸 الوزير", txt: "الوزير أقوى قطعة: قلعة وفيل في واحد.", fen: "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1", free: 1 },
+    { id: "l_king", t: "👑 الملك", txt: "الملك بيتحرك مربع واحد في أي اتجاه، ومينفعش يروح لمربع متهدد.", fen: "4k3/8/8/8/3K4/8/8/7k w - - 0 1".replace("7k", "7k"), free: 1 },
+    { id: "l_pawn", t: "♙ البيدق", txt: "البيدق بيمشي لقدّام، وأول حركة ممكن تبقى مربعين. وبياكل بالقُطر.", fen: "4k3/8/8/8/8/3p4/4P3/4K3 w - - 0 1", free: 1 },
+    { id: "l_castle", t: "🏰 التبييت", txt: "التبييت: الملك بيتحرك مربعين ناحية القلعة والقلعة بتقفز فوقه. اعمل تبييت!", fen: "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1", ok: ["e1g1", "e1c1"] },
+    { id: "l_ep", t: "🎯 الأخذ بالمرور", txt: "الخصم لسه عامل بيدق من d7 لـ d5 مربعين. تقدر تاكله كأنه وقف على d6! اعملها.", fen: "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1", ok: ["e5d6"] },
+    { id: "l_promo", t: "⭐ الترقية", txt: "لما البيدق يوصل لآخر صف بيتحول لقطعة. رقّيه لوزير!", fen: "8/P6k/8/8/8/8/8/K7 w - - 0 1", ok: ["a7a8q"] },
+    { id: "l_fork", t: "🍴 الشوكة", txt: "الشوكة: قطعة واحدة بتهاجم قطعتين في نفس الوقت. اعمل شوكة بالحصان على الملك والقلعة!", fen: "4k3/7r/8/3N4/8/8/8/4K3 w - - 0 1", ok: ["d5f6"] },
+    { id: "l_back", t: "🚪 كش مات الصف الخلفي", txt: "الملك محبوس ورا بيادقه. اعمل كش مات بالقلعة!", fen: "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", mate: 1 },
+    { id: "l_ladder", t: "🪜 كش مات السلم", txt: "قلعتين بيعملوا سلم. اعمل كش مات في حركة!", fen: "7k/R7/8/8/8/8/8/1R4K1 w - - 0 1", mate: 1 },
+    { id: "l_queen2", t: "👸 كش مات بالوزير", txt: "الوزير ومعاه الملك. لاقي الحركة اللي بتعمل كش مات!", fen: "7k/8/6K1/8/8/8/8/Q7 w - - 0 1", mate: 1 }
+  ];
+  function renderLessons(body, id) {
+    runCleanup(); body.innerHTML = "";
+    const cs = CS();
+    if (!id) {
+      body.appendChild(el("div", "font-bold mb-2", "🎓 دروس الشطرنج (" + cs.lessons.length + "/" + LESSONS.length + ")"));
+      const g = el("div", "grid grid-cols-1 gap-2"); LESSONS.forEach((l) => g.appendChild(card((cs.lessons.includes(l.id) ? "✅ " : "") + l.t, l.free ? "تعرّف على القطعة" : "تمرين تفاعلي", () => renderLessons(body, l.id))));
+      body.appendChild(g); body.appendChild(backBtn(body)); return;
+    }
+    const L = LESSONS.find((x) => x.id === id), idx = LESSONS.indexOf(L);
+    body.appendChild(el("div", "font-bold mb-1", L.t)); body.appendChild(el("div", "text-sm text-zinc-300 mb-2", L.txt));
+    const bm = el("div"), info = el("div", "text-center text-sm my-2 min-h-[1.4rem]"), ctl = el("div", "flex flex-wrap gap-2 justify-center my-2");
+    [bm, info, ctl].forEach((x) => body.appendChild(x));
+    let S0 = C.fromFen(L.fen), S = S0, done = false;
+    const complete = () => { if (done) return; done = true; const c = CS(); if (!c.lessons.includes(L.id)) { c.lessons.push(L.id); saveCS(c); FUN() && FUN().addXp(6, "درس شطرنج"); } beep("end"); checkAch(); ctl.innerHTML = ""; if (LESSONS[idx + 1]) ctl.appendChild(mkBtn("▶ الدرس الجاي", "btn-gold", () => renderLessons(body, LESSONS[idx + 1].id))); ctl.appendChild(mkBtn("📚 القايمة", "btn-gray", () => renderLessons(body))); };
+    const board = mountBoard(bm, { canMove: (s) => !done && s.t === "w", onMove: (m) => {
+      const str = C.toStr(m), ns = C.make(S, m);
+      if (L.free) { S = ns; board.set(S, m, false); S = Object.assign({}, S, { t: "w" }); board.set(S, m, false, true); info.textContent = "ممتاز! كمّل جرّب وشوف الحركات، ولما تخلص اضغط تم ✓"; return; }
+      const good = L.mate ? C.inCheck(ns, ns.t) && !C.legal(ns).length : L.ok.includes(str);
+      if (good) { board.set(ns, m, false); info.textContent = "✅ برافو!"; complete(); } else { info.textContent = "❌ مش دي، جرّب تاني"; board.set(S0, null, false, true); }
+    } });
+    board.set(S0, null, false, true); info.textContent = L.free ? "جرّب تحرك القطعة 👆" : "دورك — أبيض يلعب";
+    if (L.free) ctl.appendChild(mkBtn("تم ✓", "btn-gold", complete));
+    else ctl.appendChild(mkBtn("💡 تلميح", "btn-gray", () => { const r = C.search(S0, 3); if (r && r.move) board.hint(r.move); }));
+    ctl.appendChild(mkBtn("📚 القايمة", "btn-gray", () => renderLessons(body)));
+  }
+
+  // ---------- مركز التدريب ----------
+  function renderTrain(body) {
+    runCleanup(); body.innerHTML = "";
+    body.appendChild(el("div", "font-bold mb-2", "🎓 مركز التدريب"));
+    const g = el("div", "grid grid-cols-1 gap-2");
+    g.appendChild(card("🎓 دروس تفاعلية", "13 درس: حركة القطع، تبييت، شوكة، كش مات...", () => renderLessons(body)));
+    g.appendChild(card("📅 لغز اليوم", "لغز جديد كل يوم ونفسه لكل الأعضاء — سلسلة أيام", () => renderPuzzles(body, { daily: true })));
+    g.appendChild(card("🧩 ألغاز بتصنيف", "كش مات في حركة أو حركتين وبتتدرج", () => renderPuzzles(body)));
+    g.appendChild(card("⚡ عاصفة الألغاز", "3 دقايق — كام لغز تحل؟", () => renderStorm(body)));
+    g.appendChild(card("♚ تدريبات الإنهاء", "كش مات بوزير أو قلعة أو قلعتين", () => renderDrills(body)));
+    g.appendChild(card("👁 تدريب الإحداثيات", "اتعلم أسماء المربعات بسرعة", () => renderCoords(body)));
+    g.appendChild(card("📖 موسوعة الافتتاحيات", "اتفرج على الافتتاحيات المشهورة في لوحة التحليل", () => renderOpenings(body)));
+    body.appendChild(g); body.appendChild(backBtn(body));
+  }
+  function renderOpenings(body) {
+    runCleanup(); body.innerHTML = ""; body.appendChild(el("div", "font-bold mb-2", "📖 موسوعة الافتتاحيات"));
+    const g = el("div", "grid grid-cols-1 gap-2"); OPEN.filter(([k]) => k.split(" ").length >= 2).forEach(([k, n]) => g.appendChild(card(n, k.split(" ").length + " حركة نصف — اضغط تحللها", () => renderAnalysis(body, k.split(" ")))));
+    body.appendChild(g); body.appendChild(mkBtn("➜ رجوع", "btn-gray mt-3", () => renderTrain(body)));
+  }
+
+  // ---------- لوحة التحليل ----------
+  function renderAnalysis(body, startMoves, startFen) {
+    runCleanup(); body.innerHTML = ""; const cs0 = CS(); cs0.ana++; saveCS(cs0);
+    body.appendChild(el("div", "font-bold mb-1", "🔬 لوحة التحليل"));
+    const opn = el("div", "text-[12px] text-amber-300 min-h-[1rem] mb-1"), wrap = el("div", "flex gap-2 justify-center items-stretch"), evb = el("div", "chs-ev"), evi = el("i"), bm = el("div", "min-w-0");
+    evb.appendChild(evi); wrap.appendChild(evb); wrap.appendChild(bm);
+    const evt = el("div", "text-center text-sm my-2 min-h-[1.4rem]"), nav = el("div", "flex flex-wrap gap-2 justify-center my-2"), mvs = el("div", "chs-moves my-2"), io = el("div", "my-2");
+    [opn, wrap, evt, nav, mvs, io].forEach((x) => body.appendChild(x));
+    const base = startFen ? C.fromFen(startFen) : C.init(); let states = [base], moves = [], cur = 0, flip = false, tok = 0, showBest = false;
+    const board = mountBoard(bm, { canMove: () => true, onMove: (m) => { states = states.slice(0, cur + 1); moves = moves.slice(0, cur); states.push(C.make(states[cur], m)); moves.push(C.toStr(m)); cur++; render(); } });
+    const wp = (cp) => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
+    function render() {
+      const S = states[cur], lastM = cur > 0 ? C.parse(states[cur - 1], moves[cur - 1]) : null;
+      board.set(S, lastM, flip, false); opn.textContent = openingName(moves) ? "📖 " + openingName(moves) : "";
+      mvs.innerHTML = ""; moves.forEach((mv, i) => { const sp = el("span", "cursor-pointer px-1 rounded", (i % 2 === 0 ? (i / 2 + 1) + ". " : "") + C.san(states[i], C.parse(states[i], mv))); if (i === cur - 1) sp.style.background = "#3c3a36"; sp.onclick = () => { cur = i + 1; render(); }; mvs.appendChild(sp); });
+      const my = ++tok; evt.textContent = "⏳ بحلل..."; setTimeout(() => {
+        if (my !== tok) return; const r = C.search(S, 3), st = C.status(S, 1);
+        if (!r) { evt.textContent = st.over ? "🏁 " + st.why : "—"; evi.style.height = (st.result === "w" ? 100 : st.result === "b" ? 0 : 50) + "%"; return; }
+        const sc = Math.max(-1500, Math.min(1500, r.score)); evi.style.height = (flip ? 100 - wp(sc) : wp(sc)).toFixed(0) + "%";
+        evt.textContent = "التقييم: " + (Math.abs(sc) >= 1000 ? (sc > 0 ? "كش مات قريب للأبيض" : "كش مات قريب للأسود") : (sc / 100 > 0 ? "+" : "") + (sc / 100).toFixed(1)) + "   |   الأفضل: " + C.san(S, r.move);
+        if (showBest) board.hint(r.move);
+      }, 30);
+    }
+    const nb = (t, f) => nav.appendChild(mkBtn(t, "btn-gray", f));
+    nb("⏮", () => { cur = 0; render(); }); nb("◀", () => { cur = Math.max(0, cur - 1); render(); }); nb("▶", () => { cur = Math.min(moves.length, cur + 1); render(); }); nb("⏭", () => { cur = moves.length; render(); });
+    nb("🔄", () => { flip = !flip; render(); }); nb("↩", () => { if (cur > 0) { cur--; states = states.slice(0, cur + 1); moves = moves.slice(0, cur); render(); } }); nb("🗑", () => { states = [base]; moves = []; cur = 0; render(); });
+    nb("💡 أفضل حركة", () => { showBest = !showBest; render(); }); miniSettings(nav, board);
+    const ta = el("textarea", "inp w-full"); ta.rows = 3; ta.placeholder = "الصق FEN أو PGN هنا..."; ta.style.direction = "ltr"; io.appendChild(ta);
+    const r2 = el("div", "flex flex-wrap gap-2 mt-2"); io.appendChild(r2);
+    r2.appendChild(mkBtn("📋 نسخ FEN", "btn-gray", () => copyText(C.toFen(states[cur]))));
+    r2.appendChild(mkBtn("📋 نسخ PGN", "btn-gray", () => copyText(startFen ? "[FEN \"" + startFen + "\"]\n\n" + moves.map((mv, i) => (i % 2 === 0 ? (i / 2 + 1) + ". " : "") + C.san(states[i], C.parse(states[i], mv))).join(" ") : C.pgn(moves))));
+    r2.appendChild(mkBtn("📥 تحميل", "btn-gold", () => {
+      const t = ta.value.trim(); if (!t) return toast("الصق FEN أو PGN الأول");
+      if (/^[prnbqkPRNBQK1-8\/]+\s+[wb]\s/.test(t)) { try { const f = t.split("\n")[0].trim(), s0 = C.fromFen(f); if (s0.b.length !== 64 || C.kingSq(s0, "w") < 0 || C.kingSq(s0, "b") < 0) throw 0; renderAnalysis(body, [], f); } catch (_) { toast("FEN مش مظبوط"); } return; }
+      const r = C.parsePgn(t); if (r.bad) toast("وقفت عند حركة مش مفهومة: " + r.bad); if (r.moves.length) renderAnalysis(body, r.moves);
+    }));
+    r2.appendChild(mkBtn("➜ رجوع", "btn-gray", () => renderChess(body)));
+    if (startMoves && startMoves.length) { const rp = C.replay(startMoves); if (rp.bad < 0 && !startFen) { states = rp.states; moves = startMoves.slice(); cur = moves.length; } }
+    render();
+  }
+
+  // ---------- أرشيف مبارياتي ----------
+  function renderArchive(body) {
+    runCleanup(); body.innerHTML = ""; const a = lsGet(GK, []);
+    body.appendChild(el("div", "font-bold mb-2", "📁 مبارياتي (" + a.length + ")"));
+    if (!a.length) body.appendChild(el("div", "text-sm text-zinc-500", "لسه مفيش مباريات محفوظة. العب مباراة وهتتسجل هنا."));
+    a.forEach((g, i) => {
+      const win = g.res === g.me, dr = g.res === "d"; const r = el("div", "bg-zinc-900 border border-zinc-800 rounded-xl p-2 mb-2");
+      r.appendChild(el("div", "text-sm font-bold", (win ? "✅ " : dr ? "🤝 " : "❌ ") + (g.av || "") + " " + g.opp + " · " + (g.me === "w" ? "⚪" : "⚫") + (g.tc && g.tc !== "0" ? " · " + g.tc : "")));
+      r.appendChild(el("div", "text-[11px] text-zinc-500", new Date(g.t).toLocaleString("ar-EG") + " · " + g.moves.length + " نصف حركة" + (g.why ? " · " + g.why : "") + (openingName(g.moves) ? " · " + openingName(g.moves) : "")));
+      const b = el("div", "flex flex-wrap gap-2 mt-2");
+      b.appendChild(mkBtn("📊 مراجعة", "btn-gold", () => reviewGame(body, g.moves, g.me, () => renderArchive(body))));
+      b.appendChild(mkBtn("🔬 تحليل", "btn-gray", () => renderAnalysis(body, g.moves)));
+      b.appendChild(mkBtn("📋 PGN", "btn-gray", () => copyText(C.pgn(g.moves, { White: g.me === "w" ? "أنا" : g.opp, Black: g.me === "w" ? g.opp : "أنا", Result: g.res === "w" ? "1-0" : g.res === "b" ? "0-1" : "1/2-1/2" }))));
+      b.appendChild(mkBtn("🗑", "btn-gray", () => { const x = lsGet(GK, []); x.splice(i, 1); lsSet(GK, x); renderArchive(body); }));
+      r.appendChild(b); body.appendChild(r);
+    });
+    body.appendChild(backBtn(body));
+  }
+
+  // ---------- أوسمة وإحصائيات ----------
+  const ACH = [
+    ["first", "🥇 أول فوز", "اكسب أول لعبة ضد بوت", (c) => c.ai.w >= 1], ["w10", "🏅 10 انتصارات", "10 انتصارات ضد البوتات", (c) => c.ai.w >= 10], ["w50", "🏆 50 انتصار", "50 انتصار ضد البوتات", (c) => c.ai.w >= 50],
+    ["bots3", "🤖 صيّاد بوتات", "اهزم 3 بوتات مختلفة", (c) => Object.keys(c.beat).length >= 3], ["bots8", "🤖 قاهر البوتات", "اهزم 8 بوتات", (c) => Object.keys(c.beat).length >= 8], ["botsAll", "🐍 ملك البوتات", "اهزم كل البوتات الـ12", (c) => Object.keys(c.beat).length >= 12],
+    ["fast", "⚡ كش مات سريع", "اكسب في أقل من 20 حركة", (c) => c.fast >= 1], ["rev", "📊 محلل", "راجع 5 مباريات", (c) => c.rev >= 5],
+    ["pz10", "🧩 حلّال ألغاز", "حل 10 ألغاز", () => PZ().n >= 10], ["pz50", "🧠 عبقري الألغاز", "حل 50 لغز", () => PZ().n >= 50], ["pzs5", "🔥 سلسلة نار", "حل 5 ألغاز ورا بعض", () => PZ().best >= 5],
+    ["st10", "⚡ عاصفة 10", "اجمع 10 في عاصفة الألغاز", (c) => c.storm >= 10], ["st25", "🌪 عاصفة 25", "اجمع 25 في عاصفة الألغاز", (c) => c.storm >= 25],
+    ["co20", "👁 عين الصقر", "20 في تدريب الإحداثيات", (c) => c.coord >= 20], ["co40", "🦅 رؤية خارقة", "40 في تدريب الإحداثيات", (c) => c.coord >= 40],
+    ["les", "🎓 خريج الدروس", "أنهِ كل الدروس", (c) => c.lessons.length >= LESSONS.length], ["dr5", "♚ فنان الإنهاء", "5 تدريبات إنهاء", (c) => c.drills >= 5],
+    ["d7", "📅 مواظب", "7 ألغاز يومية", (c) => c.daily >= 7], ["ds3", "🔥 3 أيام متتالية", "لغز اليوم 3 أيام ورا بعض", (c) => c.dstreak >= 3],
+    ["ana", "🔬 باحث", "استخدم لوحة التحليل", (c) => c.ana >= 1], ["timed", "⏱ تحت الضغط", "العب مباراة بساعة", () => lsGet(GK, []).some((g) => g.tc && g.tc !== "0")],
+    ["onl", "🌐 لاعب أونلاين", "اكسب لعبة أونلاين", () => myBoard && myBoard.cw >= 1], ["r500", "📈 500 تصنيف", "وصّل تصنيفك 500", () => myBoard && myBoard.rating >= 500], ["r1000", "👑 1000 تصنيف", "وصّل تصنيفك 1000", () => myBoard && myBoard.rating >= 1000]
+  ];
+  function checkAch() {
+    const cs = CS(), have = lsGet("venom_chess_ach", []); let n = 0;
+    ACH.forEach(([id, t, , f]) => { let ok = false; try { ok = f(cs); } catch (_) {} if (ok && !have.includes(id)) { have.push(id); n++; toast("🏅 وسام جديد: " + t, 5000); burst(28); FUN() && FUN().addXp(10, "وسام: " + t); } });
+    if (n) lsSet("venom_chess_ach", have); return have;
+  }
+  function renderStats(body) {
+    runCleanup(); body.innerHTML = ""; const cs = CS(), a = lsGet(GK, []), have = checkAch();
+    body.appendChild(el("div", "font-bold mb-2", "📊 إحصائياتي وأوسمتي"));
+    const tot = cs.ai.w + cs.ai.l + cs.ai.d, wr = tot ? Math.round((cs.ai.w / tot) * 100) : 0;
+    const c1 = el("div", "bg-zinc-900 rounded-xl p-3 mb-2"); c1.appendChild(el("div", "text-sm font-bold", "ضد البوتات: " + tot + " لعبة — نسبة الفوز " + wr + "%"));
+    const bar = el("div", "flex h-3 rounded overflow-hidden my-2"); [["w", "#81b64c"], ["d", "#888"], ["l", "#d9453b"]].forEach(([k, col]) => { const d = el("div"); d.style.background = col; d.style.width = (tot ? (cs.ai[k] / tot) * 100 : 0) + "%"; bar.appendChild(d); }); c1.appendChild(bar);
+    c1.appendChild(el("div", "text-[11px] text-zinc-400", "فوز " + cs.ai.w + " · تعادل " + cs.ai.d + " · خسارة " + cs.ai.l));
+    let best = 0, run = 0; a.slice().reverse().forEach((g) => { if (g.res === g.me) { run++; best = Math.max(best, run); } else run = 0; });
+    const fav = {}; a.forEach((g) => { const o = openingName(g.moves); if (o) fav[o] = (fav[o] || 0) + 1; }); const fo = Object.entries(fav).sort((x, y) => y[1] - x[1])[0];
+    c1.appendChild(el("div", "text-[11px] text-zinc-400 mt-1", "أطول سلسلة فوز (آخر " + a.length + " لعبة): " + best + (a.length ? " · متوسط الحركات: " + Math.round(a.reduce((s, g) => s + g.moves.length / 2, 0) / a.length) : "") + (fo ? " · أكتر افتتاحية: " + fo[0] : "")));
+    body.appendChild(c1);
+    const c2 = el("div", "bg-zinc-900 rounded-xl p-3 mb-2"); c2.appendChild(el("div", "text-sm font-bold mb-1", "🤖 حسب البوت"));
+    BOTS.forEach((b) => { const s = cs.bots[b.id]; c2.appendChild(el("div", "text-[12px] text-zinc-300", b.av + " " + b.n + " (" + b.elo + "): " + (s ? s.w + " فوز · " + s.d + " تعادل · " + s.l + " خسارة" : "لسه ما لعبتش"))); }); body.appendChild(c2);
+    const c3 = el("div", "bg-zinc-900 rounded-xl p-3 mb-2 text-[12px] text-zinc-300"); c3.textContent = "🧩 ألغاز: " + PZ().n + " (تصنيف " + PZ().r + ") · ⚡ عاصفة: " + cs.storm + " · 👁 إحداثيات: " + cs.coord + " · ♚ إنهاء: " + cs.drills + " · 🎓 دروس: " + cs.lessons.length + "/" + LESSONS.length + " · 📅 يومي: " + cs.daily; body.appendChild(c3);
+    body.appendChild(el("div", "text-sm font-bold mt-3 mb-1", "🏅 الأوسمة (" + have.length + "/" + ACH.length + ")"));
+    const g = el("div", "grid grid-cols-2 gap-2"); ACH.forEach(([id, t, d]) => { const on = have.includes(id), x = el("div", "rounded-xl p-2 border text-center " + (on ? "border-amber-400 bg-zinc-900" : "border-zinc-800 opacity-45")); x.appendChild(el("div", "text-sm font-bold", t)); x.appendChild(el("div", "text-[10px] text-zinc-400", d)); g.appendChild(x); });
+    body.appendChild(g); body.appendChild(backBtn(body));
+  }
+
+  // ---------- إعدادات الشطرنج ----------
+  function renderChessSettings(body) {
+    runCleanup(); body.innerHTML = ""; body.appendChild(el("div", "font-bold mb-2", "⚙ إعدادات الشطرنج"));
+    const set = (k, v) => { const c = CSET(); c[k] = v; lsSet("venom_chess_set", c); };
+    const tog = (label, key) => { const r = el("label", "flex items-center justify-between bg-zinc-900 rounded-xl p-3 mb-2 text-sm"); r.appendChild(el("span", "", label)); const cb = el("input"); cb.type = "checkbox"; cb.checked = !!CSET()[key]; cb.onchange = () => set(key, cb.checked); r.appendChild(cb); body.appendChild(r); };
+    tog("ترقية تلقائية لوزير", "aq"); tog("إظهار الحركات المتاحة (النقط)", "dots"); tog("إظهار الإحداثيات على اللوحة", "coords");
+    const sr = el("label", "flex items-center justify-between bg-zinc-900 rounded-xl p-3 mb-2 text-sm"); sr.appendChild(el("span", "", "الصوت")); const sc = el("input"); sc.type = "checkbox"; sc.checked = SND.on; sc.onchange = () => { SND.on = sc.checked; lsSet("venom_chess_snd", SND.on); }; sr.appendChild(sc); body.appendChild(sr);
+    body.appendChild(el("div", "text-xs text-zinc-400 mt-3 mb-1", "ثيم اللوحة")); const tr = el("div", "flex flex-wrap gap-2 mb-2");
+    const TN = { venom: "🐍 فينوم", wood: "🪵 خشب", green: "🌿 أخضر", blue: "🔵 أزرق", night: "🌙 ليلي", rose: "🌸 وردي" };
+    Object.keys(THEMES).forEach((k) => { const b = el("button", "px-3 py-2 rounded-xl text-sm border border-zinc-700", TN[k] || k); b.style.background = THEMES[k][2]; b.style.color = "#fff"; if (lsGet("venom_chess_theme", "venom") === k) b.style.outline = "3px solid #ffd54a"; b.onclick = () => { lsSet("venom_chess_theme", k); renderChessSettings(body); }; tr.appendChild(b); }); body.appendChild(tr);
+    body.appendChild(el("div", "text-xs text-zinc-400 mt-3 mb-1", "ألوان القطع")); const pr = el("div", "flex flex-wrap gap-2");
+    const PN = { venom: "🐍 فينوم", classic: "كلاسيك", gold: "ذهبي", ice: "ثلجي", rose: "وردي", mono: "أبيض/أسود" };
+    Object.keys(PSETS).forEach((k) => { const b = el("button", "px-3 py-2 rounded-xl text-sm border border-zinc-700", PN[k] || k); b.style.background = "linear-gradient(90deg," + PSETS[k][0] + " 50%," + PSETS[k][1] + " 50%)"; b.style.color = "#888"; b.style.textShadow = "0 0 3px #000, 0 0 3px #fff"; if (CSET().pset === k) b.style.outline = "3px solid #ffd54a"; b.onclick = () => { set("pset", k); renderChessSettings(body); }; pr.appendChild(b); }); body.appendChild(pr);
+    body.appendChild(backBtn(body));
   }
 
   // ---------- إدارة اللوحة (الترتيب) ----------
   let boardCache = {}, myBoard = null;
+  // وقت السيرفر (من هيدر Date) عشان الساعة متتأثرش بساعة الجهاز
+  let SRV_OFF = 0;
+  const syncSrv = async () => { try { const t0 = Date.now(), r = await fetch(location.href.split("#")[0], { method: "HEAD", cache: "no-store" }), d = r.headers.get("date"); if (d) SRV_OFF = new Date(d).getTime() - (t0 + Date.now()) / 2; } catch (_) {} };
+  const srvNow = () => Date.now() + SRV_OFF;
+  const speedOf = (tc) => { if (!tc || tc === "0") return "rdy"; const b = +tc.split("+")[0]; return b < 3 ? "rbu" : b <= 5 ? "rbl" : "rrp"; };
+  const SPN = { rbu: "بوليت", rbl: "بليتز", rrp: "رابيد", rdy: "يومي" };
+  const ONL_TCS = [["0", "📅 بدون ساعة"], ["1+0", "🔫 1د"], ["3+0", "⚡ 3د"], ["3+2", "⚡ 3|2"], ["5+0", "⚡ 5د"], ["5+3", "⚡ 5|3"], ["10+0", "⏱ 10د"], ["10+5", "⏱ 10|5"], ["15+10", "🕰 15|10"]];
   async function syncBoard(extra) {
     if (!currentUserDoc || !FUN()) return myBoard;
     const ref = doc(db, "leaderboard", myUid());
@@ -4048,6 +4738,7 @@ const CHESS = (() => {
         name, g, xp: newXp, wk, wkXp: Math.min(newXp, (old.wk === wk ? (old.wkXp || 0) : 0) + gain),
         rating: Math.max(0, Math.min(3000, old.rating + (ex.dr || 0))), cw: old.cw + (ex.w ? 1 : 0), cl: old.cl + (ex.l ? 1 : 0), cd: old.cd + (ex.d ? 1 : 0),
       };
+      if (ex.sp) nb[ex.sp] = Math.max(0, Math.min(3000, (old[ex.sp] || 0) + (ex.dsp || 0)));
       const changed = Object.keys(nb).some((k) => nb[k] !== old[k]);
       if (changed) await updateDoc(ref, Object.assign({}, nb, { updatedAt: serverTimestamp() }));
       myBoard = Object.assign({}, snap.exists() ? snap.data() : old, nb); boardCache[myUid()] = myBoard;
@@ -4063,9 +4754,11 @@ const CHESS = (() => {
     const ob = await boardOf(opp), me0 = await syncBoard(), my = (me0 && me0.rating) || 0, or = (ob && ob.rating) || 0;
     const score = g.result === "d" ? 0.5 : g.result === mine ? 1 : 0, exp = 1 / (1 + Math.pow(10, (or - my) / 400));
     const dr = Math.max(-40, Math.min(40, Math.round(32 * (score - exp))));
-    await syncBoard({ dr, w: score === 1, l: score === 0, d: score === 0.5 });
+    const sk = speedOf(g.tc || "0"), myS = (me0 && me0[sk]) || 0, orS = (ob && ob[sk]) || 0, expS = 1 / (1 + Math.pow(10, (orS - myS) / 400)), dsp = Math.max(-40, Math.min(40, Math.round(32 * (score - expS))));
+    archive({ t: Date.now(), mode: "online", opp: (mine === "w" ? g.blackName : g.whiteName) || "عضو", av: "🌐", me: mine, res: g.result, moves: (g.moves || []).slice(), tc: g.tc || "0", why: "" });
+    await syncBoard({ dr, w: score === 1, l: score === 0, d: score === 0.5, sp: sk, dsp });
     FUN().addXp(score === 1 ? 25 : score === 0.5 ? 10 : 5, "شطرنج أونلاين");
-    toast((dr >= 0 ? "📈 +" : "📉 ") + dr + " تصنيف (" + (my + dr) + ")", 5000);
+    toast((dr >= 0 ? "📈 +" : "📉 ") + dr + " تصنيف (" + (my + dr) + ") · " + SPN[sk] + " " + (dsp >= 0 ? "+" : "") + dsp, 5000); checkAch();
   }
 
   // ---------- شطرنج أونلاين ----------
@@ -4077,10 +4770,30 @@ const CHESS = (() => {
     host.appendChild(top); host.appendChild(bm); host.appendChild(bot); host.appendChild(info); host.appendChild(ctl); host.appendChild(mv);
     let G = null, S = null, mine = "";
     const board = mountBoard(bm, { canMove: (s) => G && G.status === "active" && mine && s.t === mine, onMove: (m) => send(m) });
+    const timed = () => G && G.tc && G.tc !== "0" && typeof G.wMs === "number";
+    const running = () => timed() && G.status === "active" && G.moves.length >= 1 && G.lastAt;
+    const remain = (c) => { const base = c === "w" ? G.wMs : G.bMs; return running() && S && S.t === c ? base - Math.max(0, srvNow() - tsMs(G.lastAt)) : base; };
+    let flagAt = 0;
+    function paintClk() {
+      if (!G || !timed()) { top._clk.classList.add("off"); bot._clk.classList.add("off"); return; }
+      const topC = mine === "b" ? "w" : "b", botC = topC === "w" ? "b" : "w";
+      [[top, topC], [bot, botC]].forEach(([p, c]) => { const ms = remain(c); p._clk.classList.remove("off"); p._clk.textContent = fmtClk(ms); p._clk.classList.toggle("on", !!running() && S.t === c); p._clk.classList.toggle("low", ms < 20000 && G.status === "active"); });
+      if (running() && mine && Date.now() - flagAt > 3000) {
+        const c = S.t, ms = remain(c);
+        if (ms <= 0) { flagAt = Date.now(); if (c === mine) act({ status: "finished", result: mine === "w" ? "b" : "w" }); else act({ status: "finished", result: mine }); }
+      }
+    }
+    cleanup.push(setInterval(paintClk, 200));
     const label = async (uid, el2, nm) => { const b = uid ? await boardOf(uid) : null; el2.querySelector(".text-\\[11px\\]").textContent = b ? titleOf(b.rating) + " · " + b.rating : ""; };
     function send(m) {
       const nm = G.moves.concat([C.toStr(m)]), rp = C.replay(nm), ns = rp.states[rp.states.length - 1], stt = C.status(ns, rp.rep);
       const p = { moves: nm, turn: ns.t, updatedAt: serverTimestamp(), drawOffer: "" };
+      if (timed()) {
+        const old = mine === "w" ? G.wMs : G.bMs, el0 = G.moves.length === 0 || !G.lastAt ? 0 : Math.max(0, srvNow() - tsMs(G.lastAt));
+        const nw = G.moves.length === 0 ? old : Math.max(0, old - el0 + G.inc * 1000);
+        p[mine === "w" ? "wMs" : "bMs"] = Math.round(nw); p[mine === "w" ? "bMs" : "wMs"] = mine === "w" ? G.bMs : G.wMs; p.lastAt = serverTimestamp();
+        if (nw <= 0 && G.moves.length > 0) { act({ status: "finished", result: mine === "w" ? "b" : "w" }); return; }
+      }
       if (stt.over) { p.status = "finished"; p.result = stt.result; }
       updateDoc(doc(db, "games", gid), p).catch(showErr);
     }
@@ -4100,9 +4813,11 @@ const CHESS = (() => {
       if (rp.bad >= 0) info.textContent = "⚠ فيه حركة غير قانونية في اللعبة دي (غالبًا غش). اطلع من اللعبة.";
       else if (G.status === "waiting") { info.textContent = G.invited ? "⏳ مستني " + nameOf(G.invited) + " يقبل التحدي..." : "⏳ التحدي مفتوح، مستني حد يقبله..."; if (G.white === me) ctl.appendChild(mkBtn("إلغاء التحدي", "btn-red", () => { deleteDoc(doc(db, "games", gid)).then(() => renderChess(host)).catch(showErr); })); }
       else if (G.status === "finished") {
-        const w = G.result; let why = stt.over ? stt.why : (w === "d" ? "تعادل بالاتفاق" : "استسلام " + (w === "w" ? "الأسود" : "الأبيض"));
+        const w = G.result; let why = stt.over ? stt.why : (w === "d" ? "تعادل بالاتفاق" : timed() && remain(w === "w" ? "b" : "w") <= 0 ? "انتهى وقت " + (w === "w" ? "الأسود" : "الأبيض") + " ⏱" : "استسلام " + (w === "w" ? "الأسود" : "الأبيض"));
         info.textContent = (w === "d" ? "🤝 " : mine ? (w === mine ? "🎉 كسبت! " : "خسرت 😅 ") : (w === "w" ? "⚪ الأبيض كسب. " : "⚫ الأسود كسب. ")) + why;
         processResult(G, gid);
+        ctl.appendChild(mkBtn("📊 مراجعة", "btn-gold", () => reviewGame(host, G.moves.slice(), mine || "w", () => onlineGame(host, gid))));
+        { const oppU = mine === "w" ? G.black : mine === "b" ? G.white : ""; if (oppU) ctl.appendChild(mkBtn("🔁 تحدّيه تاني", "btn-gray", () => createGame(host, oppU))); }
       } else {
         info.textContent = !mine ? "👁 مشاهدة — دور " + (S.t === "w" ? "الأبيض" : "الأسود") : S.t === mine ? (stt.check ? "⚠ كش! دورك" : "دورك") : "دور خصمك...";
         if (mine) {
@@ -4112,15 +4827,16 @@ const CHESS = (() => {
           else if (G.moves.length >= 2) ctl.appendChild(mkBtn("🤝 عرض تعادل", "btn-gray", () => act({ drawOffer: me })));
         }
       }
+      paintClk(); miniSettings(ctl, board);
       ctl.appendChild(mkBtn("➜ للّوبي", "btn-gray", () => renderChess(host)));
     }
     const unsub = onSnapshot(doc(db, "games", gid), (s) => { if (!s.exists()) { info.textContent = "اللعبة اتمسحت."; return; } G = Object.assign({ moves: [] }, s.data()); render(); }, (e) => { info.textContent = "مقدرتش أفتح اللعبة: " + (e.code || e.message); });
     cleanup.push(unsub);
   }
   async function createGame(host, invited) {
-    const g = currentUserDoc.gender || "";
+    const g = currentUserDoc.gender || "", tc = lsGet("venom_chess_tc_on", "0"), tp = tc.split("+").map(Number), base = tc === "0" ? 0 : tp[0] * 60000;
     try {
-      const ref = await addDoc(collection(db, "games"), { white: myUid(), black: "", whiteName: currentUserDoc.name, blackName: "", g, status: "waiting", moves: [], turn: "w", result: "", drawOffer: "", invited: invited || "", createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      const ref = await addDoc(collection(db, "games"), { white: myUid(), black: "", whiteName: currentUserDoc.name, blackName: "", g, status: "waiting", moves: [], turn: "w", result: "", drawOffer: "", invited: invited || "", tc, inc: tc === "0" ? 0 : tp[1], wMs: base, bMs: base, lastAt: serverTimestamp(), createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
       onlineGame(host, ref.id);
     } catch (e) { showErr(e); }
   }
@@ -4140,12 +4856,15 @@ const CHESS = (() => {
     const me = myUid(), mg = currentUserDoc.gender;
     host.appendChild(el("div", "font-bold mb-2", "🌐 شطرنج أونلاين"));
     host.appendChild(el("div", "text-[11px] text-zinc-500 mb-3", "اللعب أونلاين مع أي عضو في الموقع. التصنيف بيتحسب لو اللعبة 6 حركات أو أكتر."));
+    syncSrv();
+    host.appendChild(el("div", "text-xs text-zinc-400 mb-1", "الوقت (بيحدد نوع التصنيف: بوليت / بليتز / رابيد / يومي)")); const tcr = el("div", "flex flex-wrap gap-2 mb-3");
+    const drawTc = () => { tcr.innerHTML = ""; ONL_TCS.forEach(([k, l]) => { const b = el("button", "px-3 py-1.5 rounded-xl text-xs border " + (lsGet("venom_chess_tc_on", "0") === k ? "bg-[#81b64c] text-black border-[#81b64c] font-bold" : "bg-zinc-900 border-zinc-700"), l); b.onclick = () => { lsSet("venom_chess_tc_on", k); drawTc(); }; tcr.appendChild(b); }); }; drawTc(); host.appendChild(tcr);
     const r = el("div", "flex flex-wrap gap-2 mb-3"); r.appendChild(mkBtn("➕ تحدي مفتوح", "btn-gold", () => createGame(host, ""))); r.appendChild(mkBtn("🎯 تحدّي عضو", "btn-gray", () => memberPicker(host))); r.appendChild(mkBtn("➜ رجوع", "btn-gray", () => renderChess(host))); host.appendChild(r);
     const box = el("div"); host.appendChild(box);
     const unsub = onSnapshot(query(collection(db, "games"), where("status", "in", ["waiting", "active"])), (snap) => {
       const gs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => tsMs(b.updatedAt) - tsMs(a.updatedAt));
       box.innerHTML = "";
-      const sec = (t, arr, fn) => { if (!arr.length) return; box.appendChild(el("div", "text-sm font-bold text-zinc-300 mt-3 mb-1", t)); arr.forEach((g) => { const row = el("div", "flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl p-2 mb-1"); row.appendChild(el("span", "flex-1 text-sm", "⚪ " + g.whiteName + (g.black ? "  vs  ⚫ " + g.blackName : "  (مستني خصم)"))); fn(row, g); box.appendChild(row); }); };
+      const sec = (t, arr, fn) => { if (!arr.length) return; box.appendChild(el("div", "text-sm font-bold text-zinc-300 mt-3 mb-1", t)); arr.forEach((g) => { const row = el("div", "flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl p-2 mb-1"); row.appendChild(el("span", "flex-1 text-sm", "⚪ " + g.whiteName + (g.black ? "  vs  ⚫ " + g.blackName : "  (مستني خصم)") + (g.tc && g.tc !== "0" ? "  ⏱ " + g.tc : ""))); fn(row, g); box.appendChild(row); }); };
       const mineG = gs.filter((g) => g.white === me || g.black === me);
       sec("🎮 لعبك الحالي", mineG, (row, g) => row.appendChild(mkBtn("كمّل", "btn-gold", () => onlineGame(host, g.id))));
       sec("🎯 تحديات ليك", gs.filter((g) => g.status === "waiting" && g.white !== me && g.invited === me), (row, g) => row.appendChild(mkBtn("اقبل", "btn-green", () => join(g))));
@@ -4154,29 +4873,36 @@ const CHESS = (() => {
       if (!box.children.length) box.appendChild(el("div", "text-sm text-zinc-500", "مفيش تحديات دلوقتي. اعمل تحدي مفتوح وانتظر حد ينضم."));
     }, (e) => { box.textContent = "مقدرتش أحمّل اللعب: " + (e.code || e.message); });
     cleanup.push(unsub);
-    function join(g) { updateDoc(doc(db, "games", g.id), { black: me, blackName: currentUserDoc.name, status: "active", updatedAt: serverTimestamp() }).then(() => onlineGame(host, g.id)).catch(showErr); }
+    function join(g) { const jp = { black: me, blackName: currentUserDoc.name, status: "active", updatedAt: serverTimestamp() }; if (g.tc && g.tc !== "0") jp.lastAt = serverTimestamp(); updateDoc(doc(db, "games", g.id), jp).then(() => onlineGame(host, g.id)).catch(showErr); }
     // لعب خلص ولسه ما اتحسبش
     (async () => { for (const side of ["white", "black"]) { try { const s = await getDocs(query(collection(db, "games"), where(side, "==", me), where("status", "==", "finished"), limit(15))); s.forEach((d) => processResult({ moves: [], ...d.data() }, d.id)); } catch (_) {} } })();
   }
   // ---------- تبويب الشطرنج ----------
   function renderChess(body) {
-    runCleanup(); body.innerHTML = "";
+    runCleanup(); body.innerHTML = ""; checkAch();
     const cs = CS(), mb = myBoard;
-    const c = el("div", "rounded-2xl p-4 mb-4 border border-amber-500/40"); c.style.background = "linear-gradient(135deg,#2a2112,#16120a)";
+    const c = el("div", "rounded-2xl p-4 mb-4 border border-amber-500/40"); c.style.background = "var(--hero)";
     c.appendChild(el("div", "text-xs text-amber-300", "♟ مستواك في الشطرنج"));
     const rt = mb ? mb.rating : 0;
     c.appendChild(el("div", "text-2xl font-bold", titleOf(rt) + "  ·  " + rt));
     const nx = TITLES.find(([m]) => m > rt);
     c.appendChild(el("div", "text-[11px] text-zinc-400 mt-1", nx ? "باقي " + (nx[0] - rt) + " نقطة للقب " + nx[1] : "وصلت لأعلى لقب! 🌟"));
-    c.appendChild(el("div", "text-[12px] text-zinc-300 mt-2", "أونلاين: فوز " + (mb ? mb.cw : 0) + " · خسارة " + (mb ? mb.cl : 0) + " · تعادل " + (mb ? mb.cd : 0) + "   |   ضد الكمبيوتر: " + cs.ai.w + " فوز · " + cs.ai.l + " خسارة · " + cs.ai.d + " تعادل"));
+    const sp = el("div", "flex flex-wrap gap-2 mt-2"); [["rbu", "🔫 بوليت"], ["rbl", "⚡ بليتز"], ["rrp", "⏱ رابيد"], ["rdy", "📅 يومي"]].forEach(([k, l]) => sp.appendChild(el("span", "text-[11px] bg-black/40 rounded-full px-2 py-1", l + " " + ((mb && mb[k]) || 0)))); c.appendChild(sp);
+    c.appendChild(el("div", "text-[12px] text-zinc-300 mt-2", "أونلاين: فوز " + (mb ? mb.cw : 0) + " · خسارة " + (mb ? mb.cl : 0) + " · تعادل " + (mb ? mb.cd : 0) + "   |   ضد البوتات: " + cs.ai.w + " فوز · " + cs.ai.l + " خسارة · " + cs.ai.d + " تعادل"));
     body.appendChild(c);
-    const g = el("div", "grid grid-cols-1 gap-2 mb-4");
-    const b1 = el("button", "text-right rounded-xl p-3 border border-zinc-700 bg-zinc-900 hover:border-amber-400"); b1.appendChild(el("div", "font-bold", "🌐 العب أونلاين مع عضو")); b1.appendChild(el("div", "text-[11px] text-zinc-500", "تحدي مفتوح أو لعضو معيّن، وبيأثر على تصنيفك")); b1.onclick = () => lobby(body);
-    g.appendChild(b1); body.appendChild(g);
-    body.appendChild(el("div", "font-bold text-sm text-zinc-300 mb-2", "🤖 ضد الكمبيوتر"));
+    const g = el("div", "grid grid-cols-2 gap-2 mb-4");
+    const wide = (n) => { n.classList.add("col-span-2"); return n; };
+    g.appendChild(wide(card("🌐 العب أونلاين مع عضو", "ساعة، تصنيفات حسب السرعة، تحدي مفتوح أو لعضو معيّن", () => lobby(body))));
+    g.appendChild(card("🎓 مركز التدريب", "دروس، ألغاز، عاصفة، إنهاء، إحداثيات", () => renderTrain(body)));
+    g.appendChild(card("📅 لغز اليوم", "لغز جديد كل يوم · سلسلة " + cs.dstreak + " يوم", () => renderPuzzles(body, { daily: true })));
+    g.appendChild(card("🔬 لوحة التحليل", "حلّل أي وضع، FEN وPGN", () => renderAnalysis(body)));
+    g.appendChild(card("📁 مبارياتي", "أرشيف المباريات + مراجعة", () => renderArchive(body)));
+    g.appendChild(card("📊 إحصائيات وأوسمة", checkAch().length + "/" + ACH.length + " وسام", () => renderStats(body)));
+    g.appendChild(card("⚙ إعدادات اللوحة", "ثيمات، قطع، صوت، ترقية تلقائية", () => renderChessSettings(body)));
+    body.appendChild(g);
+    body.appendChild(el("div", "font-bold text-sm text-zinc-300 mb-2", "🤖 العب ضد بوت (12 شخصية)"));
     const row = el("div", "grid grid-cols-2 gap-2");
-    [1, 2, 3, 4].forEach((lv) => { const b = el("button", "text-right rounded-xl p-3 border border-zinc-700 bg-zinc-900 hover:border-amber-400"); b.appendChild(el("div", "font-bold text-sm", AI_NAMES[lv])); b.appendChild(el("div", "text-[11px] text-zinc-500", cs.beat[lv] ? "فزت " + cs.beat[lv] + " مرة ✅" : "لسه ما كسبتهوش"));
-      b.onclick = () => { const col = confirm("تلعب بالأبيض (تبدأ)؟\nموافق = أبيض ● إلغاء = أسود") ? "w" : "b"; aiGame(body, lv, col); }; row.appendChild(b); });
+    BOTS.forEach((b) => { const x = el("button", "text-right rounded-xl p-3 border border-zinc-700 bg-zinc-900 hover:border-amber-400"); x.appendChild(el("div", "font-bold text-sm", b.av + " " + b.n)); x.appendChild(el("div", "text-[11px] text-zinc-500", "تصنيف " + b.elo + (cs.beat[b.id] ? " · فزت " + cs.beat[b.id] : ""))); x.onclick = () => aiSetup(body, b); row.appendChild(x); });
     body.appendChild(row);
     body.appendChild(el("div", "text-[11px] text-zinc-500 mt-3", "الألقاب بتتحدد بتصنيفك الأونلاين: بيدق ← فارس ← فيل ← قلعة ← وزير ← ملك ← أستاذ كبير ← أسطورة."));
   }
@@ -4249,7 +4975,7 @@ const GENQ = (() => {
     X("مين أكتر واحد تعرفه عنده {}؟", traits), X("إيه موقف اتسببت فيه {}؟", traits), X("بنسبة كام من 10 عندك {}؟", traits),
     X("آخر مرة {} كانت إمتى وإزاي؟", acts),
     X("إيه أكتر حاجة بتخليك {}؟", emos),
-    X("من 10 تدي كام لـ{}؟ وليه؟", things), X("إيه أكتر حاجة تحب تحسنها في {}؟", things), X("مين أحسن منك في {}؟", things),
+    X("قيّم {} من 10، وليه؟", things), X("إيه أكتر حاجة تحب تحسنها في {}؟", things), X("مين أحسن منك في {}؟", things),
     X("لو معاك {} النهاردة هتصرفهم على إيه؟", amounts),
     X("إيه أكتر حاجة بتعملها على {}؟", apps),
     X("إيه أكتر حاجة بتضايقك في {}؟ (قولها بأدب)", persons),
@@ -4272,7 +4998,7 @@ const GENQ = (() => {
     XX("اعمل {2} {1} في 30 ثانية", ["5","10","15","20"], exs).map((x) => x),
     X("ارسم {} في 20 ثانية والباقي يخمنوا", draws),
     XX("قول \"{1}\" بطريقة {2}", phr, emo2),
-    X("اعمل إعلان تجاري لـ{} في 20 ثانية", objs),
+    X("اعمل إعلان تجاري عن {} في 20 ثانية", objs),
     X("احكي نكتة عن {}", topics),
     X("خلّي الباقي يخمنوا أنت بتمثل إيه: {}", draws),
     X("اوصف {} من غير ما تقول اسمه (والباقي يخمنوا)", draws.concat(objs, foods)),
@@ -4330,8 +5056,27 @@ const GENQ = (() => {
   const Q = {};
   ["حقيقة 🗣|truth","تحدي 🔥|dare","محرج 😳|emb","حلو 💛|sweet","هل تفضل 🤔|wyr","سؤال سريع ⚡|quick","جزاء مضحك 🤡|pen"].forEach((kv) => { const [k, g2] = kv.split("|"); Q[k] = [...new Set([...(Q0[k] || []), ...GENQ[g2]])]; });
   const BOTTLE_SVG = '<svg viewBox="0 0 34 104" width="34" height="104"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#14532d"/><stop offset=".45" stop-color="#4ade80"/><stop offset="1" stop-color="#14532d"/></linearGradient></defs><rect x="12" y="0" width="10" height="30" rx="3" fill="url(#bg1)"/><rect x="10" y="0" width="14" height="6" rx="2" fill="#d4a017"/><path d="M12 28 Q2 40 2 56 L2 96 Q2 103 9 103 L25 103 Q32 103 32 96 L32 56 Q32 40 22 28Z" fill="url(#bg1)"/><rect x="2" y="60" width="30" height="26" fill="#f5e6b8"/><text x="17" y="77" font-size="9" text-anchor="middle" fill="#7c2d12" font-family="sans-serif" font-weight="700">VENOM</text><path d="M7 50 L7 92" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></svg>';
-  const CATS = Object.keys(Q); let bag = {};
-  const drawQ = (cat) => { if (!bag[cat] || !bag[cat].length) bag[cat] = shuffle(Q[cat]); return bag[cat].pop(); };
+  const CATS = Object.keys(Q);
+  // سحب عشوائي جدًا: نوع الصيغة بيتغير كل مرة، ومفيش تكرار لحد ما كل الأسئلة تخلص (والذاكرة بتتحفظ بين الجلسات)
+  const famKey = (t) => t.replace(/[\d\u0660-\u0669]+/g, "#").split(/\s+/).slice(0, 3).join(" ");
+  const FAMS = {}, lastFam = {};
+  function drawQ(cat) {
+    if (!FAMS[cat]) { const m = {}; Q[cat].forEach((t) => { (m[famKey(t)] = m[famKey(t)] || []).push(t); }); FAMS[cat] = Object.keys(m).map((k) => ({ k, items: m[k] })); }
+    let used = lsGet("venom_bt_used", {}); used = used && typeof used === "object" ? used : {}; const u = new Set(used[cat] || []);
+    const fs = FAMS[cat], seen = lastFam[cat] || (lastFam[cat] = []);
+    const pickFrom = (avoidSeen) => {
+      const cand = fs.map((f) => ({ f, left: f.items.filter((t) => !u.has(t)) })).filter((c) => c.left.length && (!avoidSeen || !seen.includes(c.f.k)));
+      if (!cand.length) return null;
+      const w = cand.map((c) => Math.sqrt(c.left.length)), tot = w.reduce((a, b) => a + b, 0); let r = rndf() * tot, k = 0;
+      while (k < cand.length - 1 && r >= w[k]) { r -= w[k]; k++; }
+      return { f: cand[k].f, t: cand[k].left[rnd(cand[k].left.length)] };
+    };
+    let pk = pickFrom(true) || pickFrom(false);
+    if (!pk) { u.clear(); pk = pickFrom(true) || pickFrom(false); }
+    seen.push(pk.f.k); while (seen.length > Math.min(10, Math.max(1, fs.length - 1))) seen.shift();
+    u.add(pk.t); used[cat] = [...u].slice(-1500); lsSet("venom_bt_used", used);
+    return pk.t;
+  }
   function renderBottle(body) {
     runCleanup(); body.innerHTML = "";
     let players = lsGet("venom_bt_players", []), scores = lsGet("venom_bt_scores", {}), spinning = false, deg = 0;
@@ -4429,6 +5174,12 @@ const GENQ = (() => {
   // ---------- الصفحة ----------
   const chip = el("button", "text-zinc-300 hover:text-white text-lg px-1"); chip.title = "الساحة: شطرنج وألعاب"; chip.textContent = "♟";
   const anchor = document.querySelector('#sidebar header button[title="الإعدادات"]'); if (anchor) anchor.before(chip);
+  if (anchor && typeof theme !== "undefined" && !document.getElementById("skin-chip")) {
+    const sk = el("button", "text-zinc-300 hover:text-white text-lg px-1"); sk.id = "skin-chip";
+    const paint = () => { const v = (theme.skin || "venom") === "venom"; sk.textContent = v ? "🐍" : "⚫"; sk.title = v ? "ثيم فينوم — اضغط للكلاسيك" : "الثيم الكلاسيك — اضغط لفينوم"; };
+    paint(); sk.onclick = () => { saveTheme({ skin: (theme.skin || "venom") === "venom" ? "classic" : "venom" }); paint(); toast((theme.skin === "venom") ? "🐍 ثيم فينوم" : "⚫ الثيم الكلاسيك"); };
+    anchor.before(sk);
+  }
   const pg = el("div", "page hidden"); pg.id = "page-arena";
   pg.innerHTML = `<header class="bg-zinc-950 border-b border-zinc-800 px-3 py-3 flex items-center gap-3 shrink-0"><button id="ar-close" class="btn btn-gray !px-3">✕</button><h2 class="font-bold text-lg flex-1">🏟 الساحة</h2></header><div id="ar-tabs" class="flex gap-1 px-3 py-2 overflow-x-auto bg-zinc-950 border-b border-zinc-800 shrink-0 text-sm"></div><div class="flex-1 overflow-y-auto"><div id="ar-body" class="max-w-2xl mx-auto p-4"></div></div>`;
   document.body.appendChild(pg);
@@ -4524,6 +5275,12 @@ const SETTINGS = {
   },
 
   appearance(body) {
+    const sk = sect("🐍 ثيم فينوم", "الشكل الأساسي لموقعنا: خلفية حية بألوان سامة وزجاج وتوهج. تقدر ترجع للكلاسيك في أي وقت.");
+    const sr = document.createElement("div"); sr.className = "flex gap-2 flex-wrap mb-2";
+    [["venom", "🐍 فينوم (الأساسي)"], ["classic", "⚫ كلاسيك"]].forEach(([k, l]) => sr.appendChild(mkBtn(l, (theme.skin || "venom") === k ? "btn-gold" : "btn-gray", () => { saveTheme({ skin: k }); renderPage("settings"); })));
+    sk.appendChild(sr);
+    [["aurora", "✨ حركة الخلفية (الشفق)"], ["glass", "🧊 تأثير الزجاج الشفاف"]].forEach(([k, l]) => { const r = document.createElement("label"); r.className = "flex items-center justify-between py-2 text-sm"; r.innerHTML = `<span>${l}</span>`; const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = theme[k] !== false; cb.onchange = () => saveTheme({ [k]: cb.checked }); r.appendChild(cb); sk.appendChild(r); });
+    body.appendChild(sk);
     const s = sect("الوضع");
     const row = document.createElement("div");
     row.className = "flex gap-2";
