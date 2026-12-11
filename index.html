@@ -4182,10 +4182,13 @@ const CHESS = (() => {
         const sg = segs[k]; if (!sg) continue; const a = prof[k], b = prof[k + 1];
         const n0 = nrm(sg, prevSeg(k), a[3]), n1 = nrm(sg, nextSeg(k), b[3]);
         const base = M.m.length;
+        const FL = prof.flute, win = (y) => { if (!FL) return 0; const e = 0.07; return Math.max(0, Math.min(1, (y - FL.y0) / e, (FL.y1 - y) / e)); };
         for (let s = 0; s <= sl; s++) {
           const ang = s / sl * Math.PI * 2, c = Math.cos(ang), sn = Math.sin(ang);
-          vtx(M, ox + a[0] * c * sc, oy + a[1] * sc, oz + a[0] * sn * sc, n0[0] * c, n0[1], n0[0] * sn, sg.m);
-          vtx(M, ox + b[0] * c * sc, oy + b[1] * sc, oz + b[0] * sn * sc, n1[0] * c, n1[1], n1[0] * sn, sg.m);
+          const put = (pt, n) => { let rr = pt[0], tl = 0; if (FL && sg.m === 0) { const w = win(pt[1]); if (w > 0) { const ph = FL.n * ang; rr = pt[0] * (1 - FL.d * w * (0.5 + 0.5 * Math.cos(ph))); tl = FL.d * w * 0.5 * FL.n * Math.sin(ph) * pt[0] / Math.max(rr, 0.05) * -1; } }
+            let nx = n[0] * c - tl * sn * 1.0, nz = n[0] * sn + tl * c * 1.0, ny = n[1], l = Math.hypot(nx, ny, nz) || 1;
+            vtx(M, ox + rr * c * sc, oy + pt[1] * sc, oz + rr * sn * sc, nx / l, ny / l, nz / l, sg.m); };
+          put(a, n0); put(b, n1);
         }
         for (let s = 0; s < sl; s++) { const i = base + s * 2; M.i.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); }
       }
@@ -4198,6 +4201,7 @@ const CHESS = (() => {
     };
     const arc = (prof, cr, cy, R, a0, a1, n, m) => { for (let i = 1; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; prof.push([Math.max(0, cr + R * Math.cos(a)), cy + R * Math.sin(a), m || 0]); } };
     const D = Math.PI / 180;
+    const beadRing = (M, r, y, n, rad, m) => { for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; ball(M, Math.cos(a) * r, y, Math.sin(a) * r, rad, m); } };
     const ball = (M, x, y, z, R, m) => { const pr = [[0, -R, m]]; arc(pr, 0, 0, R, -90 * D, 90 * D, 8, m); lathe(M, pr, 14, x, y, z, 1); };
     // الهلال (مبثوق)
     const crescent = (M, cx, cy, cz, R, th, m) => {
@@ -4218,8 +4222,75 @@ const CHESS = (() => {
       const pr = [[0.215, y0, 0, 1], [0.25, y0 + 0.07, 0], [rim * 0.92, y0 + 0.2, 0], [rim, y0 + 0.28, 0], [rim, y0 + 0.30, 1, 1], [rim - 0.005, y0 + 0.34, 1], [rim - 0.06, y0 + 0.345, 0, 1]];
       lathe(M, pr, 40);
       for (let k = 0; k < points; k++) { const a = k / points * Math.PI * 2, rr = rim - 0.02; const cone = [[0.055, 0, 0, 1], [0.0, 0.17, 0]]; const cx = Math.cos(a) * rr, cz = Math.sin(a) * rr; lathe(M, cone, 10, cx, y0 + 0.335, cz); ball(M, cx, y0 + 0.335 + 0.2, cz, 0.04, 1); }
+      beadRing(M, rim + 0.0, y0 + 0.30, 36, 0.018, 1);
       // قبة داخلية
       const dome = [[rim - 0.06, y0 + 0.345, 0, 1]]; for (let i = 1; i <= 10; i++) { const a = i / 10 * Math.PI / 2; dome.push([(rim - 0.06) * Math.cos(a), y0 + 0.345 + 0.13 * Math.sin(a), 0]); } lathe(M, dome, 32);
+    };
+    // ---- حصان منحوت: حقل مسافات (SDF) + Surface Nets ----
+    const knightSDF = (M) => {
+      const len = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
+      const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+      const smax = (a, b, k) => -smin(-a, -b, k);
+      const sph = (p, c, r) => len(p[0] - c[0], p[1] - c[1], p[2] - c[2]) - r;
+      const rcone = (p, a, b, r1, r2) => {
+        const bx = b[0] - a[0], by = b[1] - a[1], bz = b[2] - a[2], l2 = bx * bx + by * by + bz * bz, rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1 / l2;
+        const px = p[0] - a[0], py = p[1] - a[1], pz = p[2] - a[2], y = px * bx + py * by + pz * bz, z = y - l2;
+        const qx = px * l2 - bx * y, qy = py * l2 - by * y, qz = pz * l2 - bz * y, x2 = qx * qx + qy * qy + qz * qz, y2 = y * y * l2, z2 = z * z * l2, k = Math.sign(rr) * rr * rr * x2;
+        if (Math.sign(z) * a2 * z2 > k) return Math.sqrt(x2 + z2) * il2 - r2;
+        if (Math.sign(y) * a2 * y2 < k) return Math.sqrt(x2 + y2) * il2 - r1;
+        return (Math.sqrt(x2 * a2 * il2) + y * rr) * il2 - r1;
+      };
+      const crest = [[0, 1.52, -0.03], [0, 1.47, 0.05], [0, 1.39, 0.13], [0, 1.29, 0.20], [0, 1.17, 0.25], [0, 1.05, 0.28], [0, 0.93, 0.30], [0, 0.81, 0.31], [0, 0.69, 0.31]];
+      const strands = []; crest.forEach((P, i) => { [-0.05, 0.0, 0.05].forEach((dx, j) => { const L = 0.16 + 0.03 * ((i + j) % 3), cur = 0.06 + 0.025 * (i % 2); strands.push([[P[0] + dx, P[1], P[2]], [P[0] + dx * 1.9, P[1] - L, P[2] + cur + 0.09], 0.056 - 0.004 * j, 0.02]); }); });
+      const A1 = [0, 0.52, 0.12], B1 = [0, 1.2, -0.04], A2 = [0, 1.33, -0.13], B2 = [0, 0.99, -0.51];
+      const body = (p) => {
+        const q = [Math.abs(p[0]), p[1], p[2]], sx = p[0] < 0 ? -1 : 1;
+        let d = rcone(q, A1, B1, 0.30, 0.20);
+        d = smin(d, sph(q, [0, 0.74, -0.17], 0.20), 0.12);
+        d = smin(d, rcone(q, A2, B2, 0.20, 0.108), 0.10);
+        d = smin(d, sph(q, [0, 1.17, -0.16], 0.18), 0.09);
+        d = smin(d, sph(q, [0, 0.93, -0.47], 0.078), 0.04);
+        d = smin(d, sph(q, [0, 0.99, -0.53], 0.092), 0.04);
+        d = smin(d, sph(q, [0.11, 1.42, -0.21], 0.065), 0.05);
+        d = smin(d, sph(q, [0.15, 1.24, -0.15], 0.09), 0.06);
+        d = smin(d, rcone(q, [0.095, 1.50, -0.05], [0.125, 1.70, 0.03], 0.062, 0.016), 0.05);
+        d = smax(d, -sph(q, [0.05, 0.985, -0.60], 0.03), 0.02);
+        d = smax(d, -sph(q, [0.165, 1.35, -0.2], 0.052), 0.025);
+        d = smax(d, -(rcone(q, [0.02, 0.95, -0.56], [0.075, 0.93, -0.33], 0.009, 0.009)), 0.012);
+        d = smax(d, -(rcone(q, [0.125, 1.16, -0.25], [0.15, 1.0, -0.12], 0.007, 0.007)), 0.012);
+        d = smax(d, 0.482 - q[1], 0.02);
+        return d;
+      };
+      const mane = (p) => { if (Math.abs(p[0]) > 0.24 || p[2] < -0.12 || p[1] < 0.55) return 1; let d = 1; for (let i = 0; i < strands.length; i++) { const s = strands[i]; const v = rcone(p, s[0], s[1], s[2], s[3]); d = i ? smin(d, v, 0.035) : v; } return d; };
+      const field = (p) => smin(body(p), mane(p), 0.05);
+      const x0 = -0.4, x1 = 0.4, y0 = 0.46, y1 = 1.8, z0 = -0.72, z1 = 0.47, h = 0.0145;
+      const nx = Math.ceil((x1 - x0) / h) + 1, ny = Math.ceil((y1 - y0) / h) + 1, nz = Math.ceil((z1 - z0) / h) + 1;
+      const F = new Float32Array(nx * ny * nz), gi = (i, j, k) => i + nx * (j + ny * k);
+      for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) F[gi(i, j, k)] = field([x0 + i * h, y0 + j * h, z0 + k * h]);
+      const cv = new Int32Array((nx - 1) * (ny - 1) * (nz - 1)).fill(-1), ci = (i, j, k) => i + (nx - 1) * (j + (ny - 1) * k);
+      const pos = [], cor = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], edges = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+      for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+        const v = cor.map((c) => F[gi(i + c[0], j + c[1], k + c[2])]); let neg = 0; v.forEach((q) => { if (q < 0) neg++; }); if (neg === 0 || neg === 8) continue;
+        let sx = 0, sy = 0, sz = 0, n = 0; edges.forEach(([a, b]) => { if ((v[a] < 0) !== (v[b] < 0)) { const t = v[a] / (v[a] - v[b]); sx += cor[a][0] + t * (cor[b][0] - cor[a][0]); sy += cor[a][1] + t * (cor[b][1] - cor[a][1]); sz += cor[a][2] + t * (cor[b][2] - cor[a][2]); n++; } });
+        cv[ci(i, j, k)] = pos.length / 3; pos.push(x0 + (i + sx / n) * h, y0 + (j + sy / n) * h, z0 + (k + sz / n) * h);
+      }
+      const base = M.m.length, e = 0.004, nv = pos.length / 3;
+      for (let v = 0; v < nv; v++) {
+        const p = [pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]];
+        const gx = field([p[0] + e, p[1], p[2]]) - field([p[0] - e, p[1], p[2]]), gy = field([p[0], p[1] + e, p[2]]) - field([p[0], p[1] - e, p[2]]), gz = field([p[0], p[1], p[2] + e]) - field([p[0], p[1], p[2] - e]), gl = Math.hypot(gx, gy, gz) || 1;
+        const db = body(p), dm = mane(p); let m = Math.max(0, Math.min(1, (db - dm) / 0.03 + 0.5)); m = m * m * (3 - 2 * m);
+        const bx = B2[0] - A2[0], by = B2[1] - A2[1], bz = B2[2] - A2[2], t = ((p[0] - A2[0]) * bx + (p[1] - A2[1]) * by + (p[2] - A2[2]) * bz) / (bx * bx + by * by + bz * bz);
+        { const ss = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); }; if (p[2] < -0.27) m = Math.max(m, ss(0.64, 0.675, t) * (1 - ss(0.745, 0.78, t))); }
+        vtx(M, p[0], p[1], p[2], gx / gl, gy / gl, gz / gl, m);
+      }
+      const quad = (a, b, c, d, dir) => { const A = [pos[a * 3], pos[a * 3 + 1], pos[a * 3 + 2]], B = [pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]], C = [pos[c * 3], pos[c * 3 + 1], pos[c * 3 + 2]]; const nn = V.cross(V.sub(B, A), V.sub(C, A)); const fl = (nn[0] * dir[0] + nn[1] * dir[1] + nn[2] * dir[2]) < 0; if (fl) M.i.push(base + a, base + c, base + b, base + a, base + d, base + c); else M.i.push(base + a, base + b, base + c, base + a, base + c, base + d); };
+      for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+        const f0 = F[gi(i, j, k)], neg0 = f0 < 0;
+        if (i < nx - 1 && (F[gi(i + 1, j, k)] < 0) !== neg0) { const s = neg0 ? 1 : -1; quad(cv[ci(i, j - 1, k - 1)], cv[ci(i, j, k - 1)], cv[ci(i, j, k)], cv[ci(i, j - 1, k)], [s, 0, 0]); }
+        if (j < ny - 1 && (F[gi(i, j + 1, k)] < 0) !== neg0) { const s = neg0 ? 1 : -1; quad(cv[ci(i - 1, j, k - 1)], cv[ci(i, j, k - 1)], cv[ci(i, j, k)], cv[ci(i - 1, j, k)], [0, s, 0]); }
+        if (k < nz - 1 && (F[gi(i, j, k + 1)] < 0) !== neg0) { const s = neg0 ? 1 : -1; quad(cv[ci(i - 1, j - 1, k)], cv[ci(i, j - 1, k)], cv[ci(i, j, k)], cv[ci(i - 1, j, k)], [0, 0, s]); }
+      }
+      [-1, 1].forEach((sg) => { const e2 = [[0, -0.04, 2]]; arc(e2, 0, 0, 0.04, -90 * D, 90 * D, 6, 2); lathe(M, e2, 12, sg * 0.157, 1.35, -0.2); });
     };
     const buildPiece = (t) => {
       const M = newMesh(), pr = baseProf();
@@ -4239,43 +4310,20 @@ const CHESS = (() => {
         const top = t === "K" ? 1.65 : 1.55;
         BODY(pr, [[0.29, 0.38], [0.25, 0.75], [0.2, 1.2], [0.19, top - 0.06], [0.34, top - 0.03, 1, 1], [0.34, top + 0.03, 1], [0.215, top + 0.045, 1, 1]]);
       }
-      lathe(M, pr, 44);
-      if (t === "P") { /* مفيش إضافات */ }
+      if (t === "Q" || t === "K") pr.flute = { y0: 0.44, y1: 1.18, n: 16, d: 0.07 };
+      if (t === "B") pr.flute = { y0: 0.44, y1: 0.98, n: 12, d: 0.06 };
+      if (t === "R") pr.flute = { y0: 0.44, y1: 0.94, n: 12, d: 0.055 };
+      if (t === "P") pr.flute = { y0: 0.4, y1: 0.7, n: 10, d: 0.035 };
+      lathe(M, pr, 64);
+      beadRing(M, 0.425, 0.128, 30, 0.026, 1);
+      if (t === "P") beadRing(M, 0.205, 0.858, 24, 0.018, 1);
+      if (t === "R") { beadRing(M, 0.348, 1.06, 32, 0.02, 1); beadRing(M, 0.302, 1.15, 28, 0.016, 1); }
+      if (t === "B") { beadRing(M, 0.258, 1.155, 26, 0.02, 1); beadRing(M, 0.18, 1.255, 20, 0.014, 1); }
+      if (t === "N") beadRing(M, 0.362, 0.445, 30, 0.018, 1);
+      if (t === "Q" || t === "K") { const tp = t === "K" ? 1.65 : 1.55; beadRing(M, 0.342, tp, 40, 0.022, 1); beadRing(M, 0.222, tp + 0.07, 24, 0.014, 1); }
       if (t === "R") { for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + Math.PI / 8; box(M, Math.cos(a) * 0.255, 1.26 + 0.11, Math.sin(a) * 0.255, 0.1, 0.22, 0.175, -a, 0); } }
       if (t === "B") { ball(M, 0, 1.92, 0, 0.075, 1); }
-      if (t === "N") {
-        const s = 0.043, y0 = 0.485 - 0.03;
-        const W = 260, S = W / 45, cvs = document.createElement("canvas"); cvs.width = cvs.height = W; const cx = cvs.getContext("2d");
-        const sil = new Path2D(KN_HEAD);
-        cx.scale(S, S); cx.fillStyle = "#000"; cx.fill(sil); const mk = cx.getImageData(0, 0, W, W).data;
-        const inside = new Uint8Array(W * W); for (let i = 0; i < W * W; i++) inside[i] = mk[i * 4 + 3] > 127 ? 1 : 0;
-        // قناع العرف الذهبي
-        cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, W); cx.scale(S, S); cx.strokeStyle = "#000"; cx.lineCap = "round"; cx.lineJoin = "round";
-        KN_MANE.forEach(([d, w]) => { cx.lineWidth = w; cx.stroke(new Path2D(d)); });
-        const mm = cx.getImageData(0, 0, W, W).data; const gold = new Float32Array(W * W); for (let i = 0; i < W * W; i++) gold[i] = inside[i] && mm[i * 4 + 3] > 127 ? 1 : 0;
-        // مسافة لأقرب نقطة خارج الشكل
-        const dist = new Float32Array(W * W); for (let i = 0; i < W * W; i++) dist[i] = inside[i] ? 1e9 : 0;
-        for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!inside[i]) continue; dist[i] = Math.min(dist[i], dist[i - 1] + 1, dist[i - W] + 1, dist[i - W - 1] + 1.414, dist[i - W + 1] + 1.414); }
-        for (let y = W - 2; y > 0; y--) for (let x = W - 2; x > 0; x--) { const i = y * W + x; if (!inside[i]) continue; dist[i] = Math.min(dist[i], dist[i + 1] + 1, dist[i + W] + 1, dist[i + W + 1] + 1.414, dist[i + W - 1] + 1.414); }
-        let H = new Float32Array(W * W); const DM = 4.2 * S, T = 0.23;
-        for (let i = 0; i < W * W; i++) if (inside[i]) { const q = Math.min(dist[i] / DM, 1); H[i] = T * (1 - Math.pow(1 - q, 2.3)); }
-        for (let pass = 0; pass < 4; pass++) { const H2 = new Float32Array(W * W); for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!inside[i]) continue; H2[i] = (H[i] * 4 + H[i - 1] + H[i + 1] + H[i - W] + H[i + W]) / 8; } H = H2; }
-        const px = s / S; const idxF = new Int32Array(W * W).fill(-1), idxB = new Int32Array(W * W).fill(-1);
-        const wz = (x) => (x / S - 22.5) * s, wy = (y) => y0 + (34.3 - y / S) * s;
-        for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) {
-          const i = y * W + x; if (!inside[i]) continue;
-          const i2 = (x > 2 && x < W - 3 && y > 2 && y < W - 3) ? 2 : 1, hy = (H[i + i2 * W] - H[i - i2 * W]) / (2 * i2 * px) * -1, hz = (H[i + i2] - H[i - i2]) / (2 * i2 * px); // y الصورة معكوس بالنسبة للعالم
-          const gm = gold[i];
-          let nf = V.norm([1, -hy, -hz]), nb = V.norm([-1, -hy, -hz]);
-          idxF[i] = vtx(M, H[i], wy(y), wz(x), nf[0], nf[1], nf[2], gm); idxB[i] = vtx(M, -H[i], wy(y), wz(x), nb[0], nb[1], nb[2], gm);
-        }
-        for (let y = 1; y < W - 2; y++) for (let x = 1; x < W - 2; x++) {
-          const a = y * W + x, b = a + 1, c = a + W, d = c + 1; if (idxF[a] < 0 || idxF[b] < 0 || idxF[c] < 0 || idxF[d] < 0) continue;
-          M.i.push(idxF[a], idxF[c], idxF[b], idxF[b], idxF[c], idxF[d]); M.i.push(idxB[a], idxB[b], idxB[c], idxB[b], idxB[d], idxB[c]);
-        }
-        // العين
-        const ey = wy(14.6 * S), ez = wz(19.8 * S); [-1, 1].forEach((sg) => { const ex = sg * (H[Math.round(14.6 * S) * W + Math.round(19.8 * S)] || 0.18); const e = [[0, -0.02, 2]]; arc(e, 0, 0, 0.02, -90 * D, 90 * D, 5, 2); lathe(M, e, 10, ex, ey, ez); });
-      }
+      if (t === "N") knightSDF(M);
       if (t === "Q") crown(M, 1.595, 0.34, 8);
       if (t === "K") {
         crown(M, 1.695, 0.34, 4);
@@ -4286,7 +4334,8 @@ const CHESS = (() => {
       return M;
     };
     const KN_HEAD = "M13.2 34.2c-.6-8.5 2-13 6-17-2.3.5-4.6-.6-6.2-2.6l-.4-3.6 3.9-4.7-.3-3.9 4.2 2.7c6.6.4 13.2 5.6 13.7 15.8.2 4.6.1 8.6.1 12.3z";
-    const KN_MANE = [["M22.5 8.7c5.6 1.3 10 5.8 11 13.8", 3.2], ["M21.5 7.2c6.5.8 11.4 6.5 12.6 14", 2.2], ["M27 11c4 2 6 8 6.6 18", 2.6], ["M30 15c1.8 3 2.6 9 2.6 16", 2.2]];
+    const KN_CARVE = [["M14.4 20.7c2.6.9 5.2.6 7.8-.8", 0.5], ["M13 17.4l2 .5", 0.7], ["M21 21.5c2.6 1.6 4.7 4.2 5 8.4", 0.6], ["M18 19.6c1.5 2 2.8 4.5 2.8 8", 0.5], ["M17.6 12.7c1.6-.9 3.4-.7 4.6.4", 0.6], ["M15.2 15.4c.8-.5 1.6-.6 2.4-.4", 0.4]];
+    const KN_MANE = [["M14.2 16.6c2.2-.5 4.4-.2 6 1.1", 1.5], ["M23.2 18.8a1.2 1.2 0 1 0 .01 0", 1.7], ["M22.5 8.7c5.6 1.3 10 5.8 11 13.8", 3.2], ["M21.5 7.2c6.5.8 11.4 6.5 12.6 14", 2.2], ["M27 11c4 2 6 8 6.6 18", 2.6], ["M30 15c1.8 3 2.6 9 2.6 16", 2.2]];
 
     // ---- GL ----
     const VS = "attribute vec3 aP;attribute vec3 aN;attribute float aM;uniform mat4 uVP;uniform mat4 uM;varying vec3 vN;varying vec3 vW;varying float vM;void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=mat3(uM)*aN;vM=aM;gl_Position=uVP*w;}";
@@ -4369,7 +4418,7 @@ const CHESS = (() => {
         // انعكاس القطع على اللوح
         gl.disable(gl.BLEND);
         const pcs = []; for (let i = 0; i < 64; i++) { const p = o.S.b[i]; if (!p) continue; const r = i >> 3, c = i & 7; let x = sx(c), z = sz(r), y = 0; const white = p === p.toUpperCase(); if (o.anim && o.anim.t === i) { const k = o.anim.k, e = k * k * (3 - 2 * k), fr = o.anim.f >> 3, fc = o.anim.f & 7; x = sx(fc) + (x - sx(fc)) * e; z = sz(fr) + (z - sz(fr)) * e; y = Math.sin(k * Math.PI) * 0.5; } if (o.sel === i) y += 0.12; pcs.push({ t: p.toUpperCase(), white, x, y, z, c: (o.anim && o.anim.t === i) ? (o.anim.t & 7) : c }); }
-        const yaw = (w_, q) => (w_ ? 0 : Math.PI) + (q && q.t === 'N' ? (w_ ? 1 : -1) * (q.c < 4 ? -1 : 1) * 55 * D : 0);
+        const yaw = (w_, q) => (o.ky != null && q && q.t === 'N') ? o.ky : (w_ ? 0 : Math.PI) + (q && q.t === 'N' ? (w_ ? 1 : -1) * (q.c < 4 ? -1 : 1) * 55 * D : 0);
         pcs.forEach((q) => drawPiece(q.t, model(q.x, -q.y, q.z, yaw(q.white, q), -1), body[q.white ? 0 : 1], gold, eye, 0.42, q.white ? 0.5 : 0.8, VP));
         // الإطار والجوانب
         const q = [], BW = 4.55, T = 0.45, wood = [0.17, 0.11, 0.08, 1], wood2 = [0.30, 0.19, 0.12, 1], gd = [...gold, 1];
