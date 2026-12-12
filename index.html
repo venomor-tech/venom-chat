@@ -618,7 +618,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const showErr = (e, ctx) => {
   if (e && e.code === "permission-denied") {
     const info = ctx ? "\n\nتفاصيل للمطوّر: " + JSON.stringify(ctx) : "";
-    getDoc(doc(db, "settings", "rv")).then(() => alert("السيرفر رفض العملية (permission-denied).\nقواعد Firebase المنشورة جديدة، يعني المشكلة في شرط معيّن. صوّر الرسالة دي وابعتهالي." + info), () => alert("السيرفر رفض العملية (permission-denied).\nقواعد Firebase المنشورة عندك قديمة. افتح Firebase ← Firestore ← Rules، امسح كل حاجة والصق محتوى firestore.rules الجديد، واضغط Publish (وتأكد إن مفيش رسالة خطأ)." + info));
+    getDoc(doc(db, "settings", "rv")).then(() => alert("السيرفر رفض العملية (permission-denied).\nقواعد Firebase المنشورة آخر نسخة، يعني المشكلة في شرط معيّن. صوّر الرسالة دي وابعتهالي." + info), (e2) => alert("السيرفر رفض العملية (permission-denied).\n" + (e2 && e2.code === "permission-denied" ? "قواعد Firebase المنشورة مش آخر نسخة (ممكن النشر فشل أو انت نشرت نسخة قبل الأخيرة). افتح Firebase ← Firestore ← Rules، امسح كل حاجة والصق محتوى firestore.rules الجديد من أول سطر، واضغط Publish، وتأكد إن مفيش رسالة خطأ حمرا، وإن الصفحة كتبت 'Published'." : "مقدرتش أتأكد من نسخة القواعد (" + (e2 && e2.code) + "). جرب تاني.") + info));
   } else alert("حصلت مشكلة: " + ((e && (e.code || e.message)) || e));
 };
 const tsMs = (t) => (t && typeof t.toMillis === "function") ? t.toMillis() : (t && t.seconds ? t.seconds * 1000 : (typeof t === "number" ? t : 0));
@@ -1011,8 +1011,8 @@ function showLock() {
   const ref = doc(db, "deviceRequests", rid);
   const send = async (mode) => {
     try {
-      const s = await getDoc(ref);
-      if (!s.exists()) await setDoc(ref, { uid: myUid(), deviceId: DEVICE_ID, label: deviceLabel(), mode, status: "pending", createdAt: serverTimestamp() });
+      let s = null; try { s = await getDoc(ref); } catch (_) { s = null; }
+      if (!s || !s.exists()) await setDoc(ref, { uid: myUid(), deviceId: DEVICE_ID, label: deviceLabel(), mode, status: "pending", createdAt: serverTimestamp() });
       else if (s.data().status !== "pending") await updateDoc(ref, { status: "pending" });
     } catch (e) { showErr(e); }
   };
