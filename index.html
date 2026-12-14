@@ -892,7 +892,7 @@ const FB = "https://www.gstatic.com/firebasejs/10.8.0/";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 let db;
-try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }   // حفظ الشاتات على الجهاز + طابور الإرسال أوفلاين
+try { db = initializeFirestore(app, { experimentalForceLongPolling: true, localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }   // حفظ الشاتات على الجهاز + طابور الإرسال أوفلاين
 catch (e) { console.warn("persistence", e); db = getFirestore(app); }
 let rtdb = null, rt = {}, storage = null, st = {};
 
