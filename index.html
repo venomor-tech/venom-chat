@@ -8,7 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>VENOM Chat</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%230c0e0f%22/%3E%3Crect x=%221%22 y=%221%22 width=%2262%22 height=%2262%22 rx=%2215%22 fill=%22none%22 stroke=%22%23455239%22 stroke-width=%222%22/%3E%3Cg transform=%22translate%288 14%29 scale%28.48%29%22 fill=%22%23bcf477%22%3E%3Cpath d=%22M5 8 44 27 46 48 37 57 24 53 13 40 9 23ZM95 8 56 27 54 48 63 57 76 53 87 40 91 23Z%22/%3E%3Cpath d=%22m40 54 4 7 5-3 3 5 5-8-8 1Z%22 opacity=%22.5%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="alternate icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
@@ -516,6 +517,97 @@ body.v3:not(.luxe) #auth-screen input.inp, body.v3:not(.luxe) #auth-screen selec
 .v3-msgmodal > button { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; font-size:13px; color:var(--text); cursor:pointer; text-align:center; }
 .v3-msgmodal > button:hover { border-color:rgba(188,244,119,.5); }
 .v3-msgmodal > button.danger { color:#ff8b8b; background:#2a1517; border-color:#3b1e20; }
+/* ---- تخطيط الكمبيوتر: شريط علوي + عمود التفاصيل ---- */
+#v3-top, #v3-details { display:none; }
+@media (min-width:1000px){
+  body.v3:not(.luxe) #app-screen { padding-top:58px; }
+  body.v3:not(.luxe) .v3-brand { display:none; }
+  #v3-rail { top:58px !important; padding-top:16px !important; }
+  #v3-top { position:fixed; top:0; left:0; right:0; height:58px; z-index:26; background:var(--surface); border-bottom:1px solid var(--line); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 22px; }
+  body.luxe #v3-top { display:none; }
+  #v3-top .tb { display:flex; align-items:center; gap:12px; direction:ltr; justify-self:start; }
+  #v3-top .tb svg { width:34px; height:29px; fill:var(--accent); }
+  #v3-top .tb b { font:800 22px/1 'Barlow Condensed',sans-serif; letter-spacing:2px; transform:skew(-6deg); }
+  #v3-top .tb span { direction:rtl; font-size:10px; color:var(--muted); max-width:240px; line-height:1.6; border-right:1px solid var(--line); padding-right:12px; margin-right:2px; }
+  #v3-top nav { display:flex; gap:30px; height:58px; }
+  #v3-top nav button { color:var(--muted); font-size:12px; position:relative; background:none; border:0; cursor:pointer; padding:0 2px; }
+  #v3-top nav button.on, #v3-top nav button:hover { color:var(--text); }
+  #v3-top nav button.on::after { content:""; position:absolute; bottom:-1px; left:0; right:0; height:2px; background:var(--accent); }
+  #v3-top .tl { display:flex; gap:10px; align-items:center; justify-self:end; }
+  #v3-top .tl button { background:var(--raised); border:1px solid var(--line); color:var(--text); border-radius:9px; padding:6px 13px; font-size:11px; cursor:pointer; }
+  #v3-top .tl button.pri { background:var(--accent); color:#11190b; border:0; font-weight:700; }
+  body.v3:not(.luxe) #v3-details.on { display:flex; }
+  body.v3:not(.luxe) #chat-pane { min-width:0; }
+  #v3-details { flex:0 0 300px; width:300px; flex-direction:column; border-right:1px solid var(--line); background:var(--surface); padding:27px 23px 17px; overflow:auto; min-height:0; box-sizing:border-box; }
+  #v3-details .details-heading { display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:500; color:#969e9a; margin-bottom:28px; }
+  #v3-details .details-heading svg { width:15px; height:15px; stroke:#64716b; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  #v3-details .group-identity { text-align:center; }
+  #v3-details .group-emblem { width:88px; height:88px; background:radial-gradient(ellipse at 60% 15%,#334029,#171d16 65%); border:1px solid #455239; border-radius:27px; display:grid; place-items:center; color:var(--accent); margin:13px auto 14px; position:relative; overflow:hidden; box-shadow:0 5px 30px #9ac46206; }
+  #v3-details .group-emblem::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(120deg,transparent 0 5px,#ffffff03 5px 6px); pointer-events:none; }
+  #v3-details .group-emblem svg { width:57px; height:46px; fill:var(--accent); filter:drop-shadow(0 0 12px #bcf47730); }
+  #v3-details .group-identity h2 { font-size:15px; font-weight:600; margin:0 0 5px; }
+  #v3-details .group-identity p { font-size:10px; color:var(--muted); line-height:1.9; margin:0; }
+  #v3-details .group-meta { font-size:9px; color:#616d66; margin-top:6px; }
+  #v3-details .group-actions { display:flex; justify-content:center; gap:22px; margin-top:21px; }
+  #v3-details .group-action { display:grid; justify-items:center; gap:7px; color:#7b877e; font-size:9px; background:none; border:0; cursor:pointer; }
+  #v3-details .group-action .icon-wrap { width:35px; height:35px; background:var(--raised); border:1px solid var(--line); border-radius:10px; display:grid; place-items:center; }
+  #v3-details .group-action:hover { color:var(--accent); }
+  #v3-details .group-action svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  #v3-details .detail-section { border-top:1px solid var(--line); margin-top:25px; padding-top:20px; }
+  #v3-details .detail-title { display:flex; align-items:center; justify-content:space-between; font-size:11px; margin:0 0 19px; font-weight:500; }
+  #v3-details .detail-title span { color:var(--muted); font-size:9px; font-weight:400; }
+  #v3-details .detail-member { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  #v3-details .detail-member-name { font-size:10px; margin-bottom:2px; }
+  #v3-details .detail-member-state { font-size:8px; color:#63716a; }
+  #v3-details .member-role { margin-right:auto; font-size:8px; color:#a5b196; background:#9fbe7d0d; padding:3px 6px; border-radius:4px; }
+  #v3-details .all-members { font-size:10px; color:var(--accent); display:flex; align-items:center; gap:5px; margin-top:2px; background:none; border:0; cursor:pointer; }
+  #v3-details .shared-media { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  #v3-details .shared-media button { overflow:hidden; aspect-ratio:1; border-radius:7px; padding:0; background:var(--raised); border:0; cursor:pointer; }
+  #v3-details .shared-media img { width:100%; height:100%; object-fit:cover; opacity:.7; transition:opacity .2s,transform .4s; }
+  #v3-details .shared-media button:hover img { opacity:1; transform:scale(1.08); }
+  #v3-details .muted { font-size:10px; color:var(--muted); margin:0; }
+  #v3-details .detail-footer { margin-top:28px; padding:13px 9px; background:#a7d17604; border:1px dashed #2b3525; border-radius:9px; text-align:center; color:#78846e; font-size:9px; display:flex; justify-content:center; gap:7px; align-items:center; }
+  #v3-details .detail-footer svg { width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:1.7; }
+  #v3-top { height:82px !important; grid-template-columns:auto 1fr auto !important; padding:0 29px !important; gap:30px; }
+  #v3-top .tb { gap:13px; }
+  #v3-top .tb svg { width:43px; height:36px; }
+  #v3-top .tb .wm { font:800 34px/.83 'Barlow Condensed',sans-serif; letter-spacing:2px; transform:skew(-6deg); }
+  #v3-top .tb small { display:block; font:500 8px Arial,sans-serif; letter-spacing:7.7px; margin-top:7px; color:var(--muted); padding-left:3px; }
+  #v3-top .tb .pt { direction:rtl; border-right:1px solid var(--line); padding-right:24px; margin-right:14px; font-size:11px; color:var(--muted); line-height:1.8; max-width:none; }
+  #v3-top .tb .pt strong { display:block; font-size:12px; color:#b6bcbc; font-weight:450; }
+  #v3-top nav { height:82px; justify-self:center; gap:25px; }
+  #v3-top nav button { font-size:12px; }
+  #v3-top nav button.on::after { left:5px; right:5px; bottom:0; }
+  #v3-top .tl { gap:12px; }
+  #v3-top .demo { font-size:10px; color:var(--accent); display:flex; align-items:center; gap:6px; }
+  #v3-top .demo::before { content:""; width:5px; height:5px; background:var(--accent); border-radius:50%; animation:v3b 3s infinite; }
+  body.v3:not(.luxe) #app-screen { padding-top:82px !important; }
+  #v3-rail { top:82px !important; }
+
+}
+#v3-sbfoot { display:none; align-items:center; gap:9px; padding:14px 22px; border-top:1px solid var(--line); font-size:10px; color:var(--muted); }
+#v3-sbfoot .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); }
+body.v3:not(.luxe) #v3-sbfoot { display:flex; }
+body.luxe #v3-sbfoot { display:none; }
+@media (max-width:767px){
+  .v3-brand { padding:8px 16px 0 !important; }
+  .v3-brand svg { width:26px !important; height:22px !important; }
+  .v3-brand .wm { font-size:22px !important; }
+  .v3-brand small { display:none !important; }
+  .v3-title { font-size:19px !important; padding:0 18px 2px !important; }
+  body.v3:not(.luxe) #sidebar > header { padding:2px 16px 4px !important; gap:8px !important; min-height:0 !important; }
+  body.v3:not(.luxe) #sidebar > header .btn, body.v3:not(.luxe) #sidebar > header button { min-height:0; padding-top:3px; padding-bottom:3px; }
+  body.v3:not(.luxe) #sidebar > .p-3 { padding:2px 16px 8px !important; }
+  body.v3:not(.luxe) #new-btn { width:34px; height:34px; }
+  body.v3:not(.luxe) #search-input { padding-top:8px !important; padding-bottom:8px !important; }
+  body.v3:not(.luxe) #stories-strip { padding:8px 16px !important; }
+  body.v3:not(.luxe) #tabs { margin:0 16px; }
+  body.v3:not(.luxe) #tabs .btn { padding-bottom:8px !important; }
+  body.v3:not(.luxe) #chat-header { height:58px !important; padding:8px 12px !important; }
+  body.v3:not(.luxe) #chat-header .btn, body.v3:not(.luxe) #chat-header #back-btn { width:32px; height:32px; }
+  body.v3:not(.luxe) .chat-row { padding:11px 10px !important; }
+  #v3-sbfoot { display:none !important; }
+}
 #v3-rail, #v3-rail * { box-sizing:border-box; }
 #v3-rail { position:fixed; z-index:25; background:var(--surface); display:flex; align-items:center; border:0 solid var(--line); }
 body.luxe #v3-rail, body.v3:not(:has(#app-screen:not(.hidden))) #v3-rail { display:none; }
@@ -6630,6 +6722,72 @@ const GENQ = (() => {
     const bb=document.getElementById("back-btn");if(bb)bb.innerHTML='<svg class="v3i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
     const cw=document.getElementById("composer-wrap");
   })();
+  (function(){
+    const mkTop=()=>{
+      if(document.getElementById("v3-top"))return;
+      const t=document.createElement("div");t.id="v3-top";
+      t.innerHTML='<div class="tb">'+EYES+'<div><div class="wm">VENOM</div><small>PRIVATE CHAT</small></div><div class="pt"><strong>مساحتك. ناسك. وعلى مزاجك.</strong>بالدعوة وبس.</div></div><nav></nav><div class="tl"><span class="demo">متصل</span></div>';
+      document.body.appendChild(t);
+      const nav=t.querySelector("nav");
+      [["الرسايل",0],["الساحة",1],["الألعاب",2],["المعمل",3],["ترفيه",4]].forEach(([n,i])=>{const b=document.createElement("button");b.textContent=n;if(i==0)b.classList.add("on");
+        b.onclick=()=>{const rb=document.querySelectorAll("#v3-rail > button")[i];rb&&rb.click();nav.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));};nav.appendChild(b);});
+      const tl=t.querySelector(".tl");
+      const me=document.createElement("button");me.id="v3-me";me.textContent="حسابي";me.onclick=()=>{try{window.openPage("settings")}catch(e){}};tl.appendChild(me);
+      setInterval(()=>{try{const n=(currentUserDoc&&currentUserDoc.name)||"";if(n&&me.textContent!==n)me.textContent=n;}catch(e){}},2000);
+    };
+    mkTop();
+    const app=document.getElementById("app-screen"), main=document.getElementById("chat-pane");
+    if(!app||document.getElementById("v3-details"))return;
+    const d=document.createElement("aside");d.id="v3-details";app.appendChild(d);
+    const ic=(n)=>'<svg viewBox="0 0 24 24">'+IC[n].split("|").map(x=>'<path d="'+x+'"/>').join("")+'</svg>';
+    const clickId=(id)=>()=>{const b=document.getElementById(id);b&&b.click();};
+    let tmr=0;
+    const draw=()=>{ try{ drawIt(); }catch(e){ console.warn("details",e); } };
+    const drawIt=()=>{
+      if(!currentRoomId){d.innerHTML="";d.classList.remove("on");return;}
+      d.classList.add("on");
+      const title=(document.getElementById("ch-title")||{}).textContent||"";
+      const isG=currentRoomType==="group", g=isG?currentGroup():null;
+      d.innerHTML="";
+      const mkEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+      const hd=mkEl("div","details-heading");hd.appendChild(mkEl("span","",isG?"تفاصيل المجموعة":"تفاصيل المحادثة"));hd.insertAdjacentHTML("beforeend",ic("info"));d.appendChild(hd);
+      const idn=mkEl("div","group-identity");const em=mkEl("div","group-emblem");em.innerHTML=EYES;idn.appendChild(em);
+      idn.appendChild(mkEl("h2","",title));
+      idn.appendChild(mkEl("p","",isG?"ناس شبه بعض. كلام من غير فلتر.":"كل الحكاية، بينك وبينه."));
+      idn.appendChild(mkEl("div","group-meta","محادثة خاصة بالأعضاء فقط"));d.appendChild(idn);
+      const acts=mkEl("div","group-actions");
+      [["search","بحث","ch-search-btn"],["info","معلومات","ch-info-btn"],["more","المزيد","ch-menu-btn"]].forEach(([i,t,id])=>{const b=mkEl("button","group-action");b.innerHTML='<span class="icon-wrap">'+ic(i)+'</span><span>'+t+'</span>';b.onclick=clickId(id);acts.appendChild(b);});
+      d.appendChild(acts);
+      if(g&&Array.isArray(g.members)){
+        const sec=mkEl("section","detail-section");const ti=mkEl("h3","detail-title","أعضاء الشلة ");ti.appendChild(mkEl("span","",String(g.members.length)));sec.appendChild(ti);
+        g.members.slice(0,4).forEach(u=>{const r=mkEl("div","detail-member");const av=mkEl("div");av.innerHTML=avatarHtml(u,31);r.appendChild(av);
+          const n=mkEl("div");n.appendChild(mkEl("div","detail-member-name",nameOf(u)));n.appendChild(mkEl("div","detail-member-state","عضو في المجموعة"));r.appendChild(n);
+          if((g.admins&&g.admins.includes&&g.admins.includes(u))||g.createdBy===u||g.owner===u)r.appendChild(mkEl("span","member-role","أدمن"));sec.appendChild(r);});
+        const all=mkEl("button","all-members","كل الأعضاء ←");all.onclick=clickId("ch-info-btn");sec.appendChild(all);d.appendChild(sec);
+      }
+      const md=mkEl("section","detail-section");const mt=mkEl("h3","detail-title","الوسائط المشتركة");md.appendChild(mt);
+      const imgs=(lastMessages||[]).filter(m=>!m.deleted&&m.kind==="image"&&m.media&&!m.viewOnce).slice(-3).reverse();
+      const gr=mkEl("div","shared-media");
+      imgs.forEach(m=>{const src=mediaSrc(m.media);if(!src)return;const b=mkEl("button");const im=document.createElement("img");im.src=src;im.loading="lazy";im.alt="وسائط مشتركة";b.appendChild(im);b.onclick=()=>{const big=document.createElement("img");big.src=src;big.style.maxWidth="100%";big.style.borderRadius="12px";openGen("من حكاياتنا",big);};gr.appendChild(b);});
+      md.appendChild(gr);if(!gr.children.length)md.appendChild(mkEl("p","muted","لسه مفيش صور مشتركة."));d.appendChild(md);
+      const ft=mkEl("div","detail-footer");ft.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/></svg> مساحة خاصة. بدعوة وبس.';d.appendChild(ft);
+    };
+    const sched=()=>{clearTimeout(tmr);tmr=setTimeout(draw,250);};
+    const obs=new MutationObserver(sched);
+    const ct=document.getElementById("ch-title");if(ct)obs.observe(ct,{childList:true,characterData:true,subtree:true});
+    const cm=document.getElementById("chat-messages");if(cm)obs.observe(cm,{childList:true});
+    const cs=document.getElementById("ch-sub");if(cs)obs.observe(cs,{childList:true,characterData:true,subtree:true});
+    sched();
+  })();
+  setTimeout(function(){
+    const rail=document.getElementById("v3-rail"),sp=rail&&rail.querySelector(".sp");if(!rail||!sp)return;
+    const add=(title,inner,fn)=>{const b=document.createElement("button");b.title=title;b.setAttribute("aria-label",title);b.innerHTML='<svg viewBox="0 0 24 24">'+inner+'</svg>';b.onclick=fn;rail.insertBefore(b,sp);};
+    add("الأشخاص",IC.users.split("|").map(d=>'<path d="'+d+'"/>').join(""),()=>{const b=[...document.querySelectorAll("#tabs button")].find(x=>/الأشخاص|أشخاص/.test(x.textContent));b&&b.click();const si=document.getElementById("search-input");si&&si.focus();});
+    add("المحفوظات",'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',()=>{try{openStars()}catch(e){}});
+    const sb=document.getElementById("sidebar");
+    if(sb&&!document.getElementById("v3-sbfoot")){const f=document.createElement("div");f.id="v3-sbfoot";f.innerHTML='<span class="dot"></span><span class="t"></span>';sb.appendChild(f);
+      const t=f.querySelector(".t");setInterval(()=>{try{const n=currentUserDoc&&currentUserDoc.name;t.textContent=n?("أنت داخل باسم "+n):"";}catch(e){}},2000);}
+  },0);
   const mk=document.querySelector(".v2-mark"); if(mk) mk.innerHTML=EYES;
   const sb=document.getElementById("sidebar");
   if(sb && !sb.querySelector(".v3-brand")){
