@@ -252,7 +252,7 @@
   @media (prefers-reduced-motion: reduce) { body.poison::before, body.poison .gold, body.poison #auth-screen > div::before, body.poison #empty-state::before { animation: none !important; } }
 </style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style id="v2-ui">
   /* ===== واجهة v2: دخول + بلاطات + شريط الأزرار + ألوان بنفسجي/ذهبي ===== */
   body.venom { --acc:#a78bfa; --glow:rgba(139,92,246,.42); --gold2:#d8b45a; }
@@ -465,6 +465,57 @@ body.v3:not(.luxe) #send-btn .v3i { width:18px; height:18px; stroke:#16200d; }
 body.luxe .day-separator i { background:#0002; }
 .v3-cfoot { display:flex; align-items:center; justify-content:center; gap:5px; color:#4b5451; font-size:8px; margin-top:10px; }
 body.luxe .v3-cfoot { display:none; }
+/* ---- تقسيم شاشة الدخول نصين ---- */
+body.v3:not(.luxe) #auth-screen { font-family:'Cairo','IBM Plex Sans Arabic',sans-serif; --accent:#39ff88; background:#04040a !important; padding:0 !important; }
+body.v3:not(.luxe) #auth-screen:not(.hidden) { display:grid !important; grid-template-columns:minmax(0,1fr); align-items:stretch; place-items:stretch; }
+.v3-hero { display:none; }
+body.v3:not(.luxe) #auth-screen > .v3-hero { max-width:none !important; width:auto; padding:46px 64px !important; border-radius:0 !important; }
+@media (min-width:900px){
+  body.v3:not(.luxe) #auth-screen:not(.hidden) { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
+  body.v3:not(.luxe) #auth-screen > .v3-hero { display:flex !important; flex-direction:column; justify-content:space-between; padding:46px 64px; background:radial-gradient(ellipse at 20% 100%,rgba(57,255,136,.09),transparent 55%),radial-gradient(ellipse at 100% 0%,rgba(188,244,119,.05),transparent 50%),#090c0b; border-left:1px solid #14181a; }
+  body.v3:not(.luxe) #auth-screen .v3-auth-head .brand { display:none; }
+}
+.v3-hero .hb { display:flex; align-items:center; gap:16px; direction:ltr; justify-content:flex-end; }
+.v3-hero .hb svg { width:46px; height:40px; fill:#39ff88; order:3; }
+.v3-hero .hw { font:700 26px/1 'Cairo',sans-serif; letter-spacing:.28em; color:#eceefa; order:1; }
+.v3-hero .hw small { display:block; font:500 11px Arial,sans-serif; letter-spacing:.4em; color:#7f8cc9; margin-top:6px; }
+.v3-hero .hb i { width:1px; height:38px; background:#2a2f33; order:2; }
+.v3-hero .ht { font-size:11px; color:#8b9296; line-height:1.7; text-align:right; direction:rtl; order:0; }
+.v3-hero .ht span { color:#d99a50; }
+.v3-hero h2 { font:900 clamp(44px,5.6vw,76px)/1.15 'Cairo',sans-serif; margin:0 0 26px; color:#f2f3fa; }
+.v3-hero h2 em { font-style:normal; color:#39ff88; }
+.v3-hero p { color:#8d9496; font-size:14px; line-height:2.1; max-width:480px; margin:0; }
+body.v3:not(.luxe) #auth-screen > div:not(.v3-hero) { display:flex; justify-self:stretch !important; min-width:0; box-sizing:border-box; flex-direction:column; justify-content:safe center; max-width:none !important; width:100%; padding:30px 22px !important; overflow-y:auto; margin:0 auto; }
+@media (min-width:900px){ body.v3:not(.luxe) #auth-screen > div:not(.v3-hero) { padding:40px clamp(40px,7vw,120px) !important; } }
+body.v3:not(.luxe) #auth-screen > div:not(.v3-hero) > *, body.v3:not(.luxe) #auth-screen #register-extra > * { max-width:400px; width:100%; align-self:center; box-sizing:border-box; }
+body.v3:not(.luxe) #register-extra:not(.hidden) { display:contents; }
+body.v3:not(.luxe) #auth-screen .v3-gender { display:none !important; }
+body.v3:not(.luxe) #auth-screen .v3-fl > label.v3-lab { font-size:11px; color:#8fa1ff; }
+body.v3:not(.luxe) #auth-screen .v3-fl:has(#password) > label.v3-lab, body.v3:not(.luxe) #auth-screen .v3-fl:has(#email) > label.v3-lab { color:#aab1c4; }
+body.v3:not(.luxe) #auth-screen .inp, body.v3:not(.luxe) #auth-screen select.inp { background:#1a1730 !important; border:1px solid #2a2545 !important; border-radius:12px !important; padding:14px 16px !important; color:#eceefa !important; }
+body.v3:not(.luxe) #auth-screen .inp:focus { border-color:#39ff88 !important; }
+body.v3:not(.luxe) #auth-screen .v3-auth-head h1 { font:800 32px/1.3 'Cairo',sans-serif; text-align:right; }
+body.v3:not(.luxe) #auth-screen .v3-auth-head p { text-align:right; font-size:13px; margin-bottom:30px; }
+body.v3:not(.luxe) #auth-screen .v3-auth-head { text-align:right; }
+.v3-remember { display:flex; align-items:center; gap:10px; font-size:11px; color:#8e95a8; margin:0 0 18px; cursor:pointer; }
+.v3-remember input { accent-color:#39ff88; width:15px; height:15px; }
+.v3-forgot { color:#39ff88; font-weight:700; font-size:13px; margin:0 0 22px; text-align:right; background:none; border:0; cursor:pointer; }
+.v3-switch { color:#8e95a8; font-size:12px; text-align:center; margin-top:22px; background:none; border:0; cursor:pointer; font-family:inherit; }
+.v3-switch b { color:#39ff88; }
+body.v3:not(.luxe) #auth-screen #auth-btn { background:#39ff88 !important; color:#04210f !important; border-radius:12px !important; min-height:48px; font-weight:800; font-size:14px !important; }
+body.luxe .v3-hero { display:none; }
+body.v3:not(.luxe) #auth-screen input.inp, body.v3:not(.luxe) #auth-screen select.inp, body.v3:not(.luxe) #auth-screen #auth-btn { box-sizing:border-box; width:100%; }
+.msg-main { position:relative; }
+.msg-tools { display:none; position:absolute; top:100%; margin-top:-3px; z-index:4; gap:2px; padding:4px; background:#0e1011; border:1px solid var(--line); border-radius:11px; box-shadow:0 10px 28px #0009; }
+.msg:not(.mine) .msg-tools { right:0; } .msg.mine .msg-tools { left:0; }
+.msg-tools button { width:30px; height:28px; display:grid; place-items:center; color:#8f9798; border-radius:8px; background:none; border:0; cursor:pointer; }
+.msg-tools button:hover { background:var(--raised); color:var(--accent); }
+.msg-tools svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+@media (hover:hover) and (pointer:fine){ .msg:hover .msg-tools { display:flex; } .msg:hover { z-index:3; } }
+.v3-msgmodal { display:grid; gap:12px; }
+.v3-msgmodal > button { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; font-size:13px; color:var(--text); cursor:pointer; text-align:center; }
+.v3-msgmodal > button:hover { border-color:rgba(188,244,119,.5); }
+.v3-msgmodal > button.danger { color:#ff8b8b; background:#2a1517; border-color:#3b1e20; }
 #v3-rail, #v3-rail * { box-sizing:border-box; }
 #v3-rail { position:fixed; z-index:25; background:var(--surface); display:flex; align-items:center; border:0 solid var(--line); }
 body.luxe #v3-rail, body.v3:not(:has(#app-screen:not(.hidden))) #v3-rail { display:none; }
@@ -805,7 +856,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebas
 import {
   getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
   signOut, onAuthStateChanged, sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import {
   getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, query, orderBy, onSnapshot, doc, getDoc, getDocs,
   setDoc, updateDoc, deleteDoc, where, serverTimestamp, limit, arrayUnion, arrayRemove,
@@ -1161,6 +1212,7 @@ window.handleAuth = async function () {
   const password = $("password").value;
   if (!email || !password) { alert("يرجى ملء جميع الحقول!"); return; }
   try {
+    try { const rm = document.getElementById("remember-device"); await setPersistence(auth, rm && !rm.checked ? browserSessionPersistence : browserLocalPersistence); } catch (_) {}
     if (isLoginMode) { await signInWithEmailAndPassword(auth, email, password); return; }
     const name = $("display-name").value.trim().slice(0, 40);
     const code = $("invite-code").value.trim().toUpperCase();
@@ -2411,6 +2463,7 @@ function buildMsg(m) {
     if (e.target.closest("[data-ver]")) { openVersions(m); return; }
     const g = e.target.closest("[data-goto]");
     if (g) { const el = $("chat-messages").querySelector(`[data-mid="${CSS.escape(g.dataset.goto)}"]`); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.classList.add("outline", "outline-2", "outline-amber-400"); setTimeout(() => el.classList.remove("outline", "outline-2", "outline-amber-400"), 1400); } return; }
+    if (matchMedia("(hover:hover) and (pointer:fine)").matches) return;
     const now = Date.now();
     if (lastTap.mid === m.id && now - lastTap.t < 320) { lastTap = { mid: null, t: 0 }; hideMenu(); if (!deleted && canSendNow().ok) setReply(m); return; }   // ضغطتين = رد
     lastTap = { mid: m.id, t: now };
@@ -2419,6 +2472,14 @@ function buildMsg(m) {
   if (nameDiv) col.insertAdjacentHTML("beforeend", nameDiv);
   col.appendChild(b);
   col.appendChild(footNode);
+  if (!deleted) {
+    const tools = document.createElement("div"); tools.className = "msg-tools";
+    const mk = (title, svg, fn) => { const x = document.createElement("button"); x.type = "button"; x.title = title; x.innerHTML = '<svg viewBox="0 0 24 24">' + svg + "</svg>"; x.onclick = (e) => { e.stopPropagation(); fn(x); }; tools.appendChild(x); };
+    mk("المزيد", '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>', (x) => openMsgMenu(m, x, "modal"));
+    mk("تفاعل", '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.2 4.2 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>', (x) => openMsgMenu(m, x, "react"));
+    mk("رد", '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5V17"/>', () => { if (canSendNow().ok) setReply(m); });
+    col.appendChild(tools);
+  }
 
   const rx = m.reactions || {};
   const counts = {};
@@ -2635,7 +2696,7 @@ function openReactionPicker(m) {
   openGen("اختر تفاعل", g);
 }
 
-function openMsgMenu(m, anchor) {
+function openMsgMenu(m, anchor, mode) {
   const me = myUid();
   const mine = m.senderUid === me;
   const deleted = !!m.deleted;
@@ -2668,6 +2729,13 @@ function openMsgMenu(m, anchor) {
   if (isOwnerMe() && (m.edited || deleted)) items.push({ label: "🔍 النسخ الأصلية", fn: () => openVersions(m) });
   if (!mine && !deleted) items.push({ label: "⚑ إبلاغ عن الشخص", danger: true, fn: () => reportUser(m.senderUid) });
   if (!items.length && deleted) return;
+  if (mode === "react") { if (!deleted) showMenu([], anchor.getBoundingClientRect(), row); return; }
+  if (mode === "modal") {
+    const box = document.createElement("div"); box.className = "v3-msgmodal";
+    if (!deleted) { row.className = "flex justify-around items-center px-2 py-2 text-xl"; row.querySelectorAll("button").forEach((b) => { const o = b.onclick; b.onclick = () => { closePanel("gen"); o(); }; }); box.appendChild(row); }
+    items.forEach((it) => { const b = document.createElement("button"); b.className = it.danger ? "danger" : ""; b.textContent = it.label.replace(/^[^\u0600-\u06FFA-Za-z]+/, ""); b.onclick = () => { closePanel("gen"); it.fn(); }; box.appendChild(b); });
+    openGen("الرسالة", box); return;
+  }
   showMenu(items, anchor.getBoundingClientRect(), deleted ? null : row);
 }
 
@@ -6517,9 +6585,9 @@ const GENQ = (() => {
     const btn=document.getElementById("auth-btn");btn.after(lk);
     const tl=document.getElementById("tab-login");
     const sync=()=>{const lg=tl.classList.contains("on");
-      h.querySelector("h1").textContent=lg?"رجعت؟ المكان مكانك.":"اللمة ناقصاك.";
-      h.querySelector("p").textContent=lg?"ناسك، حكاياتك، ومساحتك الخاصة. كلهم هنا.":"عشان تحافظ اللمة على روحها، الدخول بدعوة وموافقة الإدارة.";
-      a.textContent=lg?"معاك دعوة؟ اعمل حساب":"عندي حساب بالفعل";};
+      h.querySelector("h1").textContent=lg?"وحشتنا، ارجع لمكانك.":"نورت اللمة.";
+      h.querySelector("p").textContent=lg?"ادخل بحسابك وكمّل الحكاية.":"دعوة واحدة، وباب لعالمك الخاص.";
+      a.innerHTML=lg?"معاك دعوة؟ <b>اعمل حساب</b>":"عندك حساب بالفعل؟ <b>سجّل دخولك</b>";f.style.display=lg?"":"none";};
     a.onclick=()=>window.setAuthTab(tl.classList.contains("on")?"signup":"login");
     (function(){
       const wrapF=(inp,text)=>{ if(!inp||inp.closest(".v3-fl"))return; const w=document.createElement("div");w.className="v3-fl";const l=document.createElement("label");l.className="v3-lab";l.textContent=text;if(inp.id)l.htmlFor=inp.id;inp.parentNode.insertBefore(w,inp);w.append(l,inp);inp.removeAttribute("placeholder");inp.classList.remove("mb-3","mb-4");};
@@ -6528,8 +6596,29 @@ const GENQ = (() => {
       const g=card.querySelector('input[name="gender"]');
       if(g){const row=g.closest("label").parentElement;if(row&&!row.closest(".v3-fl")){row.classList.add("v3-gender");const w=document.createElement("div");w.className="v3-fl";const l=document.createElement("label");l.className="v3-lab";l.textContent="النوع";row.parentNode.insertBefore(w,row);w.append(l,row);}}
       const ab=document.getElementById("auth-btn");
-      const setBtn=()=>{ab.textContent=tl.classList.contains("on")?"ادخل مساحتك":"خلّيني معاكم";};
+      const setBtn=()=>{ab.textContent=tl.classList.contains("on")?"ادخل عالمك":"ابعت طلب الانضمام";};
       setTimeout(setBtn,0);new MutationObserver(()=>setTimeout(setBtn,0)).observe(tl,{attributes:true,attributeFilter:["class"]});
+    })();
+    (function(){
+      const em=document.getElementById("email"),pw=document.getElementById("password"),ab=document.getElementById("auth-btn");
+      const ord=(el,n)=>{const w=el&&(el.closest(".v3-fl")||el);if(w)w.style.order=n;};
+      ord(document.getElementById("display-name"),1);ord(em,2);ord(pw,3);
+      const gw=card.querySelector(".v3-gender"); if(gw){const w=gw.closest(".v3-fl");w.style.order=4;
+        const sel=document.createElement("select");sel.className="inp";sel.innerHTML='<option value="">اختار</option><option value="m">ذكر</option><option value="f">أنثى</option>';
+        sel.onchange=()=>{const r=card.querySelector('input[name="gender"][value="'+sel.value+'"]');if(r)r.checked=true;else card.querySelectorAll('input[name="gender"]').forEach(x=>x.checked=false);};
+        w.appendChild(sel);}
+      ord(document.getElementById("invite-code"),5);
+      const rm=document.createElement("label");rm.className="v3-remember";rm.style.order=6;
+      rm.innerHTML='<input type="checkbox" id="remember-device" checked><span>ده جهازي الخاص (تذكّر الدخول)</span>';
+      card.appendChild(rm);
+      const lk=card.querySelector(".v3-auth-links"); const forgot=lk&&lk.children[1], sw=lk&&lk.children[0];
+      if(forgot){forgot.className="v3-forgot";forgot.style.order=7;card.appendChild(forgot);}
+      ab.style.order=8; if(sw){sw.className="v3-switch";sw.style.order=9;card.appendChild(sw);} if(lk)lk.remove();
+      card.querySelectorAll(":scope > p, :scope > details").forEach(x=>x.style.order=10);
+      const au=document.getElementById("auth-screen");
+      if(au&&!au.querySelector(".v3-hero")){const hero=document.createElement("div");hero.className="v3-hero";
+        hero.innerHTML='<div class="hb">'+EYES+'<div class="hw">VENOM<small>CHAT</small></div><i></i><div class="ht">عالم خاص،<br><span>بالدعوات بس.</span></div></div><div class="hh"><h2>مش مجرد شات.<br><em>دي لمّتنا.</em></h2><p>مساحة خاصة للناس اللي بتحبهم. كلام من القلب، لعب للصبح، وخصوصية من أول دعوة.</p></div>';
+        au.insertBefore(hero,au.firstChild);}
     })();
     sync();new MutationObserver(sync).observe(tl,{attributes:true,attributeFilter:["class"]});
   })();
