@@ -359,7 +359,7 @@ body.v3:not(.luxe) .chat-row .text-sm { font-size:11px; }
 body.v3:not(.luxe) #chat-pane { background:var(--bg) radial-gradient(#788b6b14 .7px, transparent .7px) 0 0/17px 17px !important; }
 body.v3:not(.luxe) #chat-header { background:#0c0e0fc4 !important; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-color:var(--line) !important; min-height:66px; padding:12px 14px !important; }
 body.v3:not(.luxe) #chat-messages { padding:18px 22px 12px !important; }
-body.v3:not(.luxe) .b-mine { background:var(--mine) !important; color:var(--mine-t) !important; border:1px solid #8186d20c !important; box-shadow:none !important; border-radius:12px 1px 12px 12px !important; }
+body.v3:not(.luxe) .b-mine { background:var(--mine) !important; color:var(--mine-t) !important; border:1px solid rgba(188,244,119,.38) !important; box-shadow:none !important; border-radius:12px 1px 12px 12px !important; }
 body.v3:not(.luxe) .b-other { background:var(--other) !important; color:var(--other-t) !important; border:1px solid #ffffff03 !important; box-shadow:none !important; border-radius:1px 12px 12px 12px !important; }
 body.v3:not(.luxe) .b-mine, body.v3:not(.luxe) .b-other { line-height:1.9; }
 body.v3:not(.luxe) #composer-wrap { background:transparent !important; border:0 !important; padding:0 14px calc(12px + env(safe-area-inset-bottom)); }
@@ -608,6 +608,32 @@ body.luxe #v3-sbfoot { display:none; }
   body.v3:not(.luxe) .chat-row { padding:11px 10px !important; }
   #v3-sbfoot { display:none !important; }
 }
+/* ---- مقاسات الأعمدة حسب عرض الشاشة (زي الملف التالت) ---- */
+@media (min-width:768px){
+  body.v3:not(.luxe) { --rail-w:65px; --side-w:260px; --det-w:0px; }
+  #v3-rail { width:var(--rail-w) !important; }
+  body.v3:not(.luxe) #app-screen { padding-right:var(--rail-w) !important; }
+  body.v3:not(.luxe) #sidebar { width:var(--side-w) !important; flex:0 0 var(--side-w) !important; min-width:0; }
+}
+@media (min-width:1001px){ body.v3:not(.luxe) { --rail-w:70px; --side-w:280px; --det-w:0px; } }
+@media (min-width:1251px){ body.v3:not(.luxe) { --rail-w:76px; --side-w:298px; } }
+@media (min-width:1600px){ body.v3:not(.luxe) { --rail-w:82px; --side-w:330px; } }
+@media (min-width:1000px){
+  body.v3:not(.luxe) #v3-details { flex:0 0 250px !important; width:250px !important; padding:24px 18px 16px !important; }
+}
+@media (min-width:1251px){ body.v3:not(.luxe) #v3-details { flex-basis:266px !important; width:266px !important; padding:27px 23px 17px !important; } }
+@media (min-width:1600px){ body.v3:not(.luxe) #v3-details { flex-basis:290px !important; width:290px !important; } }
+body.v3:not(.luxe) #chat-pane { min-width:0; flex:1 1 0; }
+@media (min-width:768px) and (max-width:1100px){
+  body.v3:not(.luxe) #chat-messages { padding-left:18px !important; padding-right:18px !important; }
+  body.v3:not(.luxe) #composer-wrap { padding-left:14px !important; padding-right:14px !important; }
+  body.v3:not(.luxe) #chat-header { padding-left:14px !important; padding-right:14px !important; }
+  body.v3:not(.luxe) .v3-title { font-size:20px; padding-left:16px; padding-right:16px; }
+  .v3-brand { padding-left:14px !important; padding-right:14px !important; }
+  #v3-top { padding:0 16px !important; gap:14px !important; }
+  #v3-top .tb .pt { display:none; }
+}
+@media (min-width:1000px) and (max-width:1250px){ #v3-top .tb .pt { display:none; } #v3-top nav { gap:18px; } }
 #v3-rail, #v3-rail * { box-sizing:border-box; }
 #v3-rail { position:fixed; z-index:25; background:var(--surface); display:flex; align-items:center; border:0 solid var(--line); }
 body.luxe #v3-rail, body.v3:not(:has(#app-screen:not(.hidden))) #v3-rail { display:none; }
@@ -1189,8 +1215,8 @@ function applyTheme() {
   const dflt = (v, d) => !hexOk(v) || v.toLowerCase() === d;
   const acc = skinV && dflt(theme.accent, "#f59e0b") ? (luxe ? "#a8791d" : sk0 === "poison" ? (mode === "light" ? "#0ea66b" : "#39ff88") : (mode === "light" ? "#2b2f4a" : "#eceefa")) : (hexOk(theme.accent) ? theme.accent : "#f59e0b");
   const bg = hexOk(theme.bg) ? theme.bg : (luxe ? "#faf6ee" : mode === "light" ? "#f4f4f5" : venom ? "#030306" : poison ? "#05030a" : "#000000");
-  const mine = dflt(theme.mine, "#09090b") ? (luxe ? "#f1dfae" : poison ? "#2a1460" : "#1b1e3d") : (hexOk(theme.mine) ? theme.mine : "#09090b");
-  const other = dflt(theme.other, "#ffffff") ? (luxe ? "#ffffff" : poison ? "#1a1430" : "#14151b") : (hexOk(theme.other) ? theme.other : "#ffffff");
+  const mine = dflt(theme.mine, "#09090b") ? (luxe ? "#f1dfae" : poison ? "#2a1460" : "#25361a") : (hexOk(theme.mine) ? theme.mine : "#09090b");
+  const other = dflt(theme.other, "#ffffff") ? (luxe ? "#ffffff" : poison ? "#1a1430" : "#15161b") : (hexOk(theme.other) ? theme.other : "#ffffff");
   s.setProperty("--acc", acc); s.setProperty("--bg", bg);
   s.setProperty("--mine", mine); s.setProperty("--mine-t", lum(mine) > 0.55 ? "#18181b" : "#ffffff");
   s.setProperty("--other", other); s.setProperty("--other-t", lum(other) > 0.55 ? "#18181b" : "#ffffff");
@@ -1456,7 +1482,11 @@ async function routeUser(user) {
   if (!user) { show("auth-screen", true); return; }
   let step = "قراءة الحساب";
   try {
-    let uSnap = await getDoc(doc(db, "users", user.uid));
+    let uSnap;
+    for (let attempt = 1; ; attempt++) {
+      try { uSnap = await getDoc(doc(db, "users", user.uid)); break; }
+      catch (e) { if (attempt >= 4 || (e.code !== "unavailable" && !/offline/i.test(e.message || ""))) throw e; await new Promise((r) => setTimeout(r, 1200 * attempt)); }
+    }
     if (!uSnap.exists()) {
       if (user.email.toLowerCase() === OWNER_EMAIL.toLowerCase()) {
         await setDoc(doc(db, "users", user.uid), { email: user.email, name: OWNER_NAME, role: "owner", status: "approved", createdAt: serverTimestamp() });
