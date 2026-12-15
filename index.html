@@ -647,6 +647,18 @@ body.v3:not(.luxe) #sidebar > header button[title="الإعدادات"] { displa
   body.v3:not(.luxe) #chat-messages { padding-bottom:44px !important; }
 }
 @media (hover:none),(pointer:coarse){ body.v3 .msg { margin-bottom:20px; } body.v3:not(.luxe) #chat-messages { padding-bottom:18px !important; } }
+body.v3 .v3-subrow { display:flex; align-items:center; gap:12px; padding:12px 14px; margin:2px 9px 6px; border-radius:10px; cursor:pointer; color:var(--text); font-size:12px; }
+body.v3 .v3-subrow:hover { background:#ffffff06; }
+body.v3 .v3-subrow svg { width:22px; height:22px; stroke:#8f9798; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+body.v3 .v3-subrow b { font-weight:500; }
+body.v3 .v3-subrow small { margin-right:auto; color:var(--muted); font-size:10px; }
+body.v3 .v3-arch i { margin-right:auto; font-style:normal; min-width:20px; height:20px; padding:0 6px; border-radius:7px; background:var(--accent); color:#11190b; font-size:11px; font-weight:700; display:grid; place-items:center; }
+body.v3 .v3-arch svg { width:40px; height:40px; padding:9px; background:var(--raised); border:1px solid var(--line); border-radius:12px; box-sizing:border-box; }
+#v3-details .det-x { background:none; border:0; color:#64716b; cursor:pointer; width:26px; height:26px; display:grid; place-items:center; border-radius:8px; }
+#v3-details .det-x:hover { background:var(--raised); color:var(--text); }
+#v3-details .det-x svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; }
+#v3-det-toggle { display:none !important; }
+@media (min-width:1000px){ body.v3:not(.luxe) #v3-det-toggle { display:inline-flex !important; align-items:center; justify-content:center; background:none !important; border:0 !important; color:#91999a !important; width:36px; height:36px; min-height:0; padding:0 !important; border-radius:10px; } body.v3:not(.luxe).det-off #v3-det-toggle, body.v3:not(.luxe) #v3-det-toggle:hover { color:var(--accent) !important; } }
 #v3-rail, #v3-rail * { box-sizing:border-box; }
 #v3-rail { position:fixed; z-index:25; background:var(--surface); display:flex; align-items:center; border:0 solid var(--line); }
 body.luxe #v3-rail, body.v3:not(:has(#app-screen:not(.hidden))) #v3-rail { display:none; }
@@ -1540,7 +1552,14 @@ function startApp() {
   try { lastRead = JSON.parse(localStorage.getItem("venom_lr_" + me) || "{}"); } catch (_) { lastRead = {}; }
   try { aiMsgs = JSON.parse(localStorage.getItem("venom_ai_" + me) || "[]"); } catch (_) { aiMsgs = []; }
 
-  $("owner-tools").classList.toggle("hidden", !isPriv());
+  $("owner-tools").classList.toggle("hidden", !(isPriv() || canSupervise()));
+  $("owner-tools").onclick = (e) => {
+    const its = [];
+    if (isPriv()) its.push({ label: "⚙ لوحة التحكم", fn: () => openPage("admin") });
+    if (canSupervise()) its.push({ label: "👁 إشراف على المحادثات", fn: () => { currentTab = "supervise"; renderChatList(); if (window.innerWidth < 768) document.body.dataset.view = "list"; } });
+    if (its.length === 1 && isPriv()) { its[0].fn(); return; }
+    showMenu(its, e.currentTarget.getBoundingClientRect());
+  };
 
   unsubs.push(onSnapshot(doc(db, "users", me), (s) => {
     if (!s.exists()) return;
@@ -1994,6 +2013,12 @@ function renderChatList() {
       });
     }
     const list = items.filter(inTab).sort(sortItems);   // الترتيب: الأحدث رسالة فوق دايمًا
+    const archN = items.filter((i) => i.mine && i.archived).length;
+    if (currentTab === "archived" || currentTab === "supervise") {
+      html += `<div data-act="tab" data-tab="all" class="v3-subrow"><span>→</span><b>${currentTab === "archived" ? "المؤرشفة" : "الإشراف على المحادثات"}</b><small>رجوع</small></div>`;
+    } else if (archN) {
+      html += `<div data-act="tab" data-tab="archived" class="v3-subrow v3-arch"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg><b>المؤرشفة</b><i>${archN}</i></div>`;
+    }
     html += list.map(rowHtml).join("");
     if (!list.length && !groupInvites.length) {
       html += `<div class="p-6 text-center text-zinc-500 text-sm">${currentTab === "archived" ? "مفيش محادثات مؤرشفة" : currentTab === "supervise" ? "مفيش حاجة للإشراف" : "مفيش محادثات هنا"}</div>`;
@@ -2012,7 +2037,7 @@ function sortItems(a, b) {
   return (b.lastAt || 0) - (a.lastAt || 0);
 }
 
-const TABS = [["all", "الكل"], ["unread", "📬 غير مقروء"], ["dm", "خاص"], ["group", "جروبات"], ["archived", "🗄 مؤرشفة"], ["supervise", "👁 إشراف"]];
+const TABS = [["all", "الكل"], ["unread", "غير مقروءة"], ["dm", "خاص"], ["group", "جروب"]];
 function setupTabs() {
   const wrap = $("tabs");
   wrap.innerHTML = "";
@@ -2032,7 +2057,7 @@ function updateTabs(items) {
     const active = id === currentTab;
     b.classList.toggle("btn-gold", active);
     b.classList.toggle("btn-gray", !active);
-    if (id === "unread") { const n = items.filter((i) => i.mine && i.unread && !i.archived).length; b.querySelector("span").textContent = "📬 غير مقروء" + (n ? " (" + n + ")" : ""); b.querySelector("[data-dot]").classList.add("hidden"); return; }
+    if (id === "unread") { const n = items.filter((i) => i.mine && i.unread && !i.archived).length; b.querySelector("span").textContent = "غير مقروءة" + (n ? " (" + n + ")" : ""); b.querySelector("[data-dot]").classList.add("hidden"); return; }
     const has = items.some((it) => it.unread && !it.muted && (id === "supervise" ? false : it.mine && (id === "archived" ? it.archived : (!it.archived && (id === "all" || (id === "dm" ? it.type === "dm" : it.type !== "dm"))))));
     b.querySelector("[data-dot]").classList.toggle("hidden", !(has && !active));
   });
@@ -2044,6 +2069,8 @@ $("chat-list").addEventListener("click", (e) => {
   if (inv) { handleGroupInvite(inv.dataset.inv, inv.dataset.do); return; }
   const menu = e.target.closest("[data-menu]");
   if (menu) { e.stopPropagation(); const row = menu.closest("[data-chat]"); showMenu(chatMenuItems(row.dataset.chat, row.dataset.type), menu.getBoundingClientRect()); return; }
+  const actTab = e.target.closest('[data-act="tab"]');
+  if (actTab) { currentTab = actTab.dataset.tab; renderChatList(); return; }
   const person = e.target.closest("[data-person]");
   if (person) { $("search-input").value = ""; searchQuery = ""; startDm(person.dataset.person); return; }
   const row = e.target.closest("[data-chat]");
@@ -6786,14 +6813,17 @@ const GENQ = (() => {
     const clickId=(id)=>()=>{const b=document.getElementById(id);b&&b.click();};
     let tmr=0;
     const draw=()=>{ try{ drawIt(); }catch(e){ console.warn("details",e); } };
+    let detOff=false;try{detOff=localStorage.getItem("v3_det_off")==="1";}catch(e){}
+    const setDet=(on)=>{detOff=!on;try{localStorage.setItem("v3_det_off",on?"0":"1");}catch(e){}document.body.classList.toggle("det-off",detOff);draw();};
+    document.body.classList.toggle("det-off",detOff);
     const drawIt=()=>{
-      if(!currentRoomId){d.innerHTML="";d.classList.remove("on");return;}
+      if(!currentRoomId||detOff){d.innerHTML="";d.classList.remove("on");return;}
       d.classList.add("on");
       const title=(document.getElementById("ch-title")||{}).textContent||"";
       const isG=currentRoomType==="group", g=isG?currentGroup():null;
       d.innerHTML="";
       const mkEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
-      const hd=mkEl("div","details-heading");hd.appendChild(mkEl("span","",isG?"تفاصيل المجموعة":"تفاصيل المحادثة"));hd.insertAdjacentHTML("beforeend",ic("info"));d.appendChild(hd);
+      const hd=mkEl("div","details-heading");hd.appendChild(mkEl("span","",isG?"تفاصيل المجموعة":"تفاصيل المحادثة"));const xb=document.createElement("button");xb.className="det-x";xb.title="إخفاء التفاصيل";xb.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';xb.onclick=()=>setDet(false);hd.appendChild(xb);d.appendChild(hd);
       const idn=mkEl("div","group-identity");const em=mkEl("div","group-emblem");em.innerHTML=EYES;idn.appendChild(em);
       idn.appendChild(mkEl("h2","",title));
       idn.appendChild(mkEl("p","",isG?"ناس شبه بعض. كلام من غير فلتر.":"كل الحكاية، بينك وبينه."));
@@ -6816,6 +6846,10 @@ const GENQ = (() => {
       const ft=mkEl("div","detail-footer");ft.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/></svg> مساحة خاصة. بدعوة وبس.';d.appendChild(ft);
     };
     const sched=()=>{clearTimeout(tmr);tmr=setTimeout(draw,250);};
+    (function(){const sb=document.getElementById("ch-search-btn");if(!sb||document.getElementById("v3-det-toggle"))return;
+      const t=document.createElement("button");t.id="v3-det-toggle";t.type="button";t.className="btn btn-gray";t.title="إظهار/إخفاء التفاصيل";
+      t.innerHTML='<svg class="v3i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>';
+      t.onclick=()=>setDet(detOff);sb.parentNode.insertBefore(t,sb);})();
     const obs=new MutationObserver(sched);
     const ct=document.getElementById("ch-title");if(ct)obs.observe(ct,{childList:true,characterData:true,subtree:true});
     const cm=document.getElementById("chat-messages");if(cm)obs.observe(cm,{childList:true});
