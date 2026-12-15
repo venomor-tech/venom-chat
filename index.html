@@ -659,6 +659,14 @@ body.v3 .v3-arch svg { width:40px; height:40px; padding:9px; background:var(--ra
 #v3-details .det-x svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; }
 #v3-det-toggle { display:none !important; }
 @media (min-width:1000px){ body.v3:not(.luxe) #v3-det-toggle { display:inline-flex !important; align-items:center; justify-content:center; background:none !important; border:0 !important; color:#91999a !important; width:36px; height:36px; min-height:0; padding:0 !important; border-radius:10px; } body.v3:not(.luxe).det-off #v3-det-toggle, body.v3:not(.luxe) #v3-det-toggle:hover { color:var(--accent) !important; } }
+#v3-arch-btn[data-n]:not([data-n=""])::after { content:attr(data-n); position:absolute; top:3px; right:3px; min-width:16px; height:16px; padding:0 4px; border-radius:6px; background:var(--accent); color:#11190b; font:700 10px/16px sans-serif; text-align:center; box-sizing:border-box; }
+@media (min-width:768px){ body.v3 .v3-arch { display:none !important; } }
+@media (max-width:767px){ #v3-arch-btn { display:none !important; } }
+body.v3:not(.luxe) #stories-strip { display:none !important; }
+body.v3.v3-stories:not(.luxe) #stories-strip { display:flex !important; flex-wrap:wrap; align-content:flex-start; gap:18px 14px; padding:18px 22px !important; border:0; overflow-y:auto; flex:1; min-height:0; }
+body.v3.v3-stories:not(.luxe) #stories-strip::before { content:"الحالات"; flex-basis:100%; font:700 15px/1 'IBM Plex Sans Arabic',sans-serif; color:var(--accent); margin-bottom:2px; }
+body.v3.v3-stories:not(.luxe) #tabs, body.v3.v3-stories:not(.luxe) #chat-list { display:none !important; }
+body.v3.v3-stories:not(.luxe) #sidebar > div.p-3 { display:none; }
 #v3-rail, #v3-rail * { box-sizing:border-box; }
 #v3-rail { position:fixed; z-index:25; background:var(--surface); display:flex; align-items:center; border:0 solid var(--line); }
 body.luxe #v3-rail, body.v3:not(:has(#app-screen:not(.hidden))) #v3-rail { display:none; }
@@ -2014,6 +2022,7 @@ function renderChatList() {
     }
     const list = items.filter(inTab).sort(sortItems);   // الترتيب: الأحدث رسالة فوق دايمًا
     const archN = items.filter((i) => i.mine && i.archived).length;
+    try { const ab = document.getElementById("v3-arch-btn"); if (ab) { ab.dataset.n = archN > 99 ? "99+" : (archN || ""); ab.classList.toggle("on", currentTab === "archived"); } } catch (e) {}
     if (currentTab === "archived" || currentTab === "supervise") {
       html += `<div data-act="tab" data-tab="all" class="v3-subrow"><span>→</span><b>${currentTab === "archived" ? "المؤرشفة" : "الإشراف على المحادثات"}</b><small>رجوع</small></div>`;
     } else if (archN) {
@@ -6864,6 +6873,16 @@ const GENQ = (() => {
       b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 10.7C21 6.4 16.9 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>';
       b.onclick=()=>{const c=document.getElementById("skin-chip");if(c)c.click();};rail.insertBefore(b,st);})();
     add("المحفوظات",'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',()=>{try{openStars()}catch(e){}});
+    add("المؤرشفة",'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/>',()=>{try{currentTab=(currentTab==="archived")?"all":"archived";renderChatList();}catch(e){}});
+    (function(){const ab=rail.querySelector('button[title="المؤرشفة"]');if(ab)ab.id="v3-arch-btn";})();
+    (function(){const b=document.createElement("button");b.id="v3-stories-btn";b.title="الحالات";b.setAttribute("aria-label","الحالات");
+      b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3a9 9 0 0 1 7.8 4.5M21 12a9 9 0 0 1-4.5 7.8M12 21a9 9 0 0 1-7.8-4.5M3 12a9 9 0 0 1 4.5-7.8" stroke-dasharray="4 3"/></svg>';
+      rail.insertBefore(b,rail.children[1]||sp);
+      const off=()=>{document.body.classList.remove("v3-stories");b.classList.remove("on");};
+      b.onclick=()=>{const on=!document.body.classList.contains("v3-stories");if(on){document.body.classList.add("v3-stories");b.classList.add("on");document.body.dataset.view="list";try{renderStoriesStrip()}catch(e){}}else off();};
+      rail.addEventListener("click",e=>{const x=e.target.closest("button");if(x&&x!==b)off();},true);
+      document.addEventListener("click",e=>{if(e.target.closest("#chat-list [data-id],#chat-list .chat-row"))off();},true);
+    })();
     const sb=document.getElementById("sidebar");
     if(sb&&!document.getElementById("v3-sbfoot")){const f=document.createElement("div");f.id="v3-sbfoot";f.innerHTML='<span class="dot"></span><span class="t"></span>';sb.appendChild(f);
       const t=f.querySelector(".t");setInterval(()=>{try{const n=currentUserDoc&&currentUserDoc.name;t.textContent=n?("أنت داخل باسم "+n):"";}catch(e){}},2000);}
