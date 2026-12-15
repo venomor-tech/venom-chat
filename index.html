@@ -634,6 +634,10 @@ body.v3:not(.luxe) #chat-pane { min-width:0; flex:1 1 0; }
   #v3-top .tb .pt { display:none; }
 }
 @media (min-width:1000px) and (max-width:1250px){ #v3-top .tb .pt { display:none; } #v3-top nav { gap:18px; } }
+body.v3:not(.luxe) #sidebar > header button[title="الإعدادات"] { display:none !important; }
+#v3-rail #v3-theme { margin-top:auto; }
+@media (min-width:768px){ #v3-rail .sp { flex:0 0 0 !important; } }
+@media (max-width:767px){ #v3-rail #v3-theme { margin-top:0; } #v3-rail button { width:38px; } }
 #v3-rail, #v3-rail * { box-sizing:border-box; }
 #v3-rail { position:fixed; z-index:25; background:var(--surface); display:flex; align-items:center; border:0 solid var(--line); }
 body.luxe #v3-rail, body.v3:not(:has(#app-screen:not(.hidden))) #v3-rail { display:none; }
@@ -6813,6 +6817,9 @@ const GENQ = (() => {
     const rail=document.getElementById("v3-rail"),sp=rail&&rail.querySelector(".sp");if(!rail||!sp)return;
     const add=(title,inner,fn)=>{const b=document.createElement("button");b.title=title;b.setAttribute("aria-label",title);b.innerHTML='<svg viewBox="0 0 24 24">'+inner+'</svg>';b.onclick=fn;rail.insertBefore(b,sp);};
     add("الأشخاص",IC.users.split("|").map(d=>'<path d="'+d+'"/>').join(""),()=>{const b=[...document.querySelectorAll("#tabs button")].find(x=>/الأشخاص|أشخاص/.test(x.textContent));b&&b.click();const si=document.getElementById("search-input");si&&si.focus();});
+    (function(){const st=rail.lastElementChild;const b=document.createElement("button");b.id="v3-theme";b.title="تغيير الثيم";b.setAttribute("aria-label","تغيير الثيم");
+      b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 10.7C21 6.4 16.9 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>';
+      b.onclick=()=>{const c=document.getElementById("skin-chip");if(c)c.click();};rail.insertBefore(b,st);})();
     add("المحفوظات",'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',()=>{try{openStars()}catch(e){}});
     const sb=document.getElementById("sidebar");
     if(sb&&!document.getElementById("v3-sbfoot")){const f=document.createElement("div");f.id="v3-sbfoot";f.innerHTML='<span class="dot"></span><span class="t"></span>';sb.appendChild(f);
