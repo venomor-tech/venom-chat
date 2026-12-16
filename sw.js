@@ -1,9 +1,9 @@
 // Service worker: يشغّل الموقع بدون نت (الواجهة + المكتبات + الصور المتشافة) والرسايل بتتخزّن وتتبعت لما النت يرجع.
-const V = "v4", CACHE = "venom-" + V, CDN = "venom-cdn-" + V, MEDIA = "venom-media-" + V;
-const CDN_HOSTS = ["www.gstatic.com", "cdn.tailwindcss.com"];
+const V = "v5", CACHE = "venom-" + V, CDN = "venom-cdn-" + V, MEDIA = "venom-media-" + V;
+const CDN_HOSTS = ["www.gstatic.com"];
 const MEDIA_HOSTS = ["res.cloudinary.com"];
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
-const LIBS = ['https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js', 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js', 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js'].concat(["https://cdn.tailwindcss.com"]);
+const LIBS = ['https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js', 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js', 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js'];
 const MEDIA_MAX = 150;
 
 self.addEventListener("install", (e) => {
